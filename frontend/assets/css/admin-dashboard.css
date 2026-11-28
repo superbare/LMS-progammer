@@ -1,4 +1,3 @@
-
 /*
 ================================================================================
 FILE        : frontend/assets/css/admin-dashboard.css
@@ -1228,6 +1227,184 @@ KETERANGAN  : Menggunakan Bootstrap sebagai dasar layout.
     }
 
     .admin-dashboard-page .lms-stat-card-vibrant {
+        padding: 1rem;
+    }
+
+}
+
+
+/* =========================
+   20. CARD TANGGAL HARI INI
+   (di atas card Total Siswa; diisi oleh assets/js/admin-dashboard.js)
+========================= */
+
+.admin-dashboard-page .lms-date-card {
+    min-height: 112px;
+    height: 100%;
+
+    background: var(--lms-card-bg);
+    border: 1px solid var(--lms-border-color);
+    border-radius: var(--lms-card-radius);
+
+    padding: 1.25rem;
+
+    display: flex;
+    align-items: center;
+    gap: 16px;
+
+    box-shadow: 0 2px 8px rgba(15, 23, 42, 0.03);
+}
+
+.admin-dashboard-page .lms-date-card-icon {
+    width: 48px;
+    height: 48px;
+    min-width: 48px;
+
+    border-radius: 12px;
+    background: #e9f0fe;
+    color: var(--lms-primary-blue);
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+
+
+.admin-dashboard-page .lms-date-card {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 6px 8px;
+    width: max-content;
+    white-space: nowrap;
+}
+
+
+.admin-dashboard-page .lms-date-card-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+}
+
+
+.admin-dashboard-page .lms-date-card-icon svg {
+    width: 20px;
+    height: 20px;
+}
+
+
+.admin-dashboard-page .lms-date-card-info p {
+    margin: 0;
+}
+
+
+.admin-dashboard-page .lms-date-card-info .label {
+    font-size: 10px;
+}
+
+
+.admin-dashboard-page .lms-date-card-info .date {
+    font-size: 12px;
+    font-weight: 600;
+}
+
+
+.admin-dashboard-page .lms-date-card-info .day {
+    font-size: 10px;
+}
+
+
+/* =========================
+   21. TABEL KELAS TERBARU
+========================= */
+
+.admin-dashboard-page .lms-card-link-btn {
+    display: inline-flex;
+    align-items: center;
+
+    padding: 8px 14px;
+
+    background-color: #1668e3;
+    color: #ffffff;
+
+    border-radius: 10px;
+
+    font-size: 0.85rem;
+    font-weight: 700;
+
+    text-decoration: none;
+    white-space: nowrap;
+
+    box-shadow: 0 4px 12px rgba(22, 104, 227, 0.28);
+
+    transition: all 0.2s ease;
+}
+
+.admin-dashboard-page .lms-card-link-btn:hover {
+    background-color: #0f52b8;
+    color: #ffffff;
+
+    transform: translateY(-1px);
+
+    box-shadow: 0 6px 16px rgba(22, 104, 227, 0.38);
+}
+
+.admin-dashboard-page .lms-card-body-flush {
+    padding: 0;
+}
+
+.admin-dashboard-page .lms-table {
+    margin-bottom: 0;
+    font-size: 0.92rem;
+}
+
+.admin-dashboard-page .lms-table thead th {
+    padding: 0.75rem 1.25rem;
+
+    background: #f8fafc;
+    color: var(--lms-text-muted);
+
+    font-size: 0.75rem;
+    font-weight: 700;
+
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    white-space: nowrap;
+
+    border-bottom: 1px solid var(--lms-border-color);
+}
+
+.admin-dashboard-page .lms-table tbody td {
+    padding: 0.85rem 1.25rem;
+
+    color: var(--lms-text-dark);
+    vertical-align: middle;
+
+    border-color: var(--lms-border-color);
+}
+
+.admin-dashboard-page .lms-table-link {
+    color: var(--lms-primary-blue);
+    font-weight: 700;
+    text-decoration: none;
+}
+
+.admin-dashboard-page .lms-table-link:hover {
+    text-decoration: underline;
+}
+
+.admin-dashboard-page .lms-table-empty {
+    padding: 2rem 1rem !important;
+
+    text-align: center;
+    color: var(--lms-text-muted);
+}
+
+@media (max-width: 400px) {
+
+    .admin-dashboard-page .lms-date-card {
         padding: 1rem;
     }
 

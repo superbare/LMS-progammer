@@ -1,9 +1,15 @@
-
 <!--
 ================================================================================
 LOKASI FILE : frontend/siswa/dashboard.html
 GUNA FILE   : Beranda siswa setelah login.
               Kelas Saya menjadi pintu masuk ke materi, tugas, kuis, dan absensi.
+              Empat kartu statistik berisi angka dari backend/api/siswa/dashboard/stats.php
+              (diisi assets/js/siswa-dashboard.js):
+                Kuis     : kuis yang sedang dibuka dan belum selesai dikerjakan
+                Materi   : jumlah materi di semua kelas saya
+                Tugas    : tugas yang sedang berlangsung dan belum dikumpulkan
+                Absensi  : sesi absensi terbuka (mode siswa) yang belum saya isi
+              Angka Kuis, Tugas, dan Absensi berkurang setelah dikerjakan/diisi.
               Fungsionalitas JavaScript dari HTML dasar tetap dipertahankan.
 ================================================================================
 -->
@@ -205,26 +211,31 @@ GUNA FILE   : Beranda siswa setelah login.
                     </div>
                 </section>
 
+                <div id="dashboardMessage" class="alert alert-danger" role="alert" hidden></div>
+
                 <!-- Kartu Informasi -->
                 <section class="lms-stats-grid" aria-label="Informasi pembelajaran">
 
-                    <div class="lms-stat-card-vibrant lms-stat-card-blue">
+                    <div class="lms-stat-card-vibrant lms-stat-card-blue"
+                         title="Kuis yang sedang dibuka dan belum Anda selesaikan">
                         <div class="lms-stat-vibrant-icon">
                             <svg width="24" height="24" viewBox="0 0 24 24"
                                 fill="none" stroke="currentColor" stroke-width="2"
                                 stroke-linecap="round" stroke-linejoin="round">
-                                <path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1-2.5-2.5Z"/>
-                                <path d="M6 6h10"/>
+                                <circle cx="12" cy="12" r="10"/>
+                                <path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/>
+                                <line x1="12" x2="12.01" y1="17" y2="17"/>
                             </svg>
                         </div>
 
                         <div class="lms-stat-vibrant-info">
-                            <p class="label">Kelas</p>
-                            <p class="val">Kelas Saya</p>
+                            <p class="label">Kuis</p>
+                            <p class="val" id="statKuis">—</p>
                         </div>
                     </div>
 
-                    <div class="lms-stat-card-vibrant lms-stat-card-green">
+                    <div class="lms-stat-card-vibrant lms-stat-card-green"
+                         title="Jumlah materi di semua kelas Anda">
                         <div class="lms-stat-vibrant-icon">
                             <svg width="24" height="24" viewBox="0 0 24 24"
                                 fill="none" stroke="currentColor" stroke-width="2"
@@ -236,11 +247,12 @@ GUNA FILE   : Beranda siswa setelah login.
 
                         <div class="lms-stat-vibrant-info">
                             <p class="label">Materi</p>
-                            <p class="val">Pembelajaran</p>
+                            <p class="val" id="statMateri">—</p>
                         </div>
                     </div>
 
-                    <div class="lms-stat-card-vibrant lms-stat-card-purple">
+                    <div class="lms-stat-card-vibrant lms-stat-card-purple"
+                         title="Tugas yang sedang berlangsung dan belum Anda kumpulkan">
                         <div class="lms-stat-vibrant-icon">
                             <svg width="24" height="24" viewBox="0 0 24 24"
                                 fill="none" stroke="currentColor" stroke-width="2"
@@ -252,11 +264,12 @@ GUNA FILE   : Beranda siswa setelah login.
 
                         <div class="lms-stat-vibrant-info">
                             <p class="label">Tugas</p>
-                            <p class="val">Pengumpulan</p>
+                            <p class="val" id="statTugas">—</p>
                         </div>
                     </div>
 
-                    <div class="lms-stat-card-vibrant lms-stat-card-gold">
+                    <div class="lms-stat-card-vibrant lms-stat-card-gold"
+                         title="Sesi absensi yang sedang terbuka dan belum Anda isi">
                         <div class="lms-stat-vibrant-icon">
                             <svg width="24" height="24" viewBox="0 0 24 24"
                                 fill="none" stroke="currentColor" stroke-width="2"
@@ -267,8 +280,8 @@ GUNA FILE   : Beranda siswa setelah login.
                         </div>
 
                         <div class="lms-stat-vibrant-info">
-                            <p class="label">Aktivitas</p>
-                            <p class="val">Kuis & Absensi</p>
+                            <p class="label">Absensi</p>
+                            <p class="val" id="statAbsensi">—</p>
                         </div>
                     </div>
 
