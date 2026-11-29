@@ -48,7 +48,8 @@ html, body {
 .lms-sidebar {
     width: var(--lms-sidebar-width);
     min-width: var(--lms-sidebar-width);
-    background: var(--lms-sidebar-gradient);
+    background: linear-gradient(180deg, rgba(7, 25, 59, 0.52) 0%, rgba(7, 25, 59, 0.66) 70%, rgba(7, 25, 59, 0.85) 100%),
+                url("../images/background.jpg") center top / cover no-repeat;
     color: #ffffff;
     display: flex;
     flex-direction: column;
@@ -62,20 +63,9 @@ html, body {
     transition: transform 0.3s ease, margin-left 0.3s ease;
 }
 
-/* Efek Bintang Lembut pada Sidebar */
+/* Efek Bintang Lembut pada Sidebar (digantikan oleh background.jpg) */
 .lms-sidebar-stars {
-    position: absolute;
-    top: 0;
-    left: 0;
-    right: 0;
-    bottom: 0;
-    background-image: radial-gradient(#ffffff 1px, transparent 1px),
-                      radial-gradient(#ffffff 1.5px, transparent 1.5px);
-    background-size: 35px 35px, 70px 70px;
-    background-position: 0 0, 15px 15px;
-    opacity: 0.18;
-    pointer-events: none;
-    z-index: 1;
+    display: none;
 }
 
 .lms-sidebar-inner {
@@ -1419,4 +1409,166 @@ form button[type="submit"]:hover,
     .lms-greeting-title {
         font-size: 1.45rem;
     }
+}
+
+/* ==========================================================================
+   POLISHING TAMBAHAN: DATA CARD, CUSTOM TABLE, LOGOUT SISWA & ACTION BUTTONS
+   ========================================================================== */
+
+/* Tombol Logout Sidebar Siswa (.lms-sidebar-logout-btn) */
+.lms-sidebar-logout-btn {
+    width: 100%;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 10px 14px;
+    border-radius: 9px;
+    border: 1px solid rgba(255, 255, 255, 0.14);
+    background: rgba(255, 255, 255, 0.06);
+    color: rgba(255, 255, 255, 0.9);
+    font-size: 0.92rem;
+    font-weight: 500;
+    cursor: pointer;
+    transition: background 0.18s, border-color 0.18s, color 0.18s;
+}
+
+.lms-sidebar-logout-btn:hover {
+    background: rgba(225, 29, 72, 0.22);
+    border-color: rgba(244, 63, 94, 0.45);
+    color: #ffffff;
+}
+
+/* Card Kontainer Standar (.lms-data-card) */
+.lms-data-card {
+    background: var(--lms-card-bg);
+    border-radius: var(--lms-card-radius);
+    border: 1px solid var(--lms-border-color);
+    box-shadow: 0 4px 14px rgba(15, 23, 42, 0.04);
+    overflow: hidden;
+}
+
+.lms-page-title {
+    font-size: 1.65rem;
+    font-weight: 800;
+    color: var(--lms-text-dark);
+    letter-spacing: -0.02em;
+}
+
+.lms-page-subtitle {
+    font-size: 0.92rem;
+    color: var(--lms-text-muted);
+    margin-bottom: 0;
+}
+
+.lms-card-subtitle {
+    font-size: 0.85rem;
+}
+
+/* Tabel Standar Pengajar & Admin (.lms-custom-table) */
+.lms-custom-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.9rem;
+}
+
+.lms-custom-table thead th {
+    background: #f8fafc;
+    color: var(--lms-text-muted);
+    font-weight: 700;
+    font-size: 0.8rem;
+    text-transform: uppercase;
+    letter-spacing: 0.03em;
+    padding: 13px 16px;
+    text-align: left;
+    border-bottom: 1.5px solid var(--lms-border-color);
+    white-space: nowrap;
+}
+
+.lms-custom-table tbody td {
+    padding: 14px 16px;
+    border-bottom: 1px solid #f1f5f9;
+    color: var(--lms-text-dark);
+    vertical-align: middle;
+}
+
+.lms-custom-table tbody tr:last-child td {
+    border-bottom: none;
+}
+
+.lms-custom-table tbody tr:hover {
+    background: #f8fafc;
+}
+
+/* Grid Form Tambah Kelas / Tahun Ajaran */
+.lms-form-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 1rem;
+}
+
+/* Tombol Aksi Dinamis di Tabel Admin (Atur Tahun Ajaran, Ubah, Status, Hapus) */
+.btn-atur-tahun,
+.btn-ubah-tahun,
+.btn-status-tahun,
+.btn-hapus-tahun,
+.lms-table-link {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 5px 12px;
+    border-radius: 6px;
+    font-size: 0.8rem;
+    font-weight: 600;
+    cursor: pointer;
+    text-decoration: none;
+    transition: background 0.15s, color 0.15s, border-color 0.15s;
+    margin: 2px 2px;
+}
+
+.btn-atur-tahun,
+.lms-table-link {
+    background: #eff6ff;
+    color: #1d4ed8;
+    border: 1px solid #bfdbfe;
+}
+
+.btn-atur-tahun:hover,
+.lms-table-link:hover {
+    background: #1d4ed8;
+    color: #ffffff;
+    border-color: #1d4ed8;
+}
+
+.btn-ubah-tahun {
+    background: #f8fafc;
+    color: #0f172a;
+    border: 1px solid #cbd5e1;
+}
+
+.btn-ubah-tahun:hover {
+    background: #e2e8f0;
+}
+
+.btn-status-tahun {
+    background: #f0fdf4;
+    color: #15803d;
+    border: 1px solid #bbf7d0;
+}
+
+.btn-status-tahun:hover {
+    background: #15803d;
+    color: #ffffff;
+    border-color: #15803d;
+}
+
+.btn-hapus-tahun {
+    background: #fef2f2;
+    color: #b91c1c;
+    border: 1px solid #fecaca;
+}
+
+.btn-hapus-tahun:hover {
+    background: #dc2626;
+    color: #ffffff;
+    border-color: #dc2626;
 }

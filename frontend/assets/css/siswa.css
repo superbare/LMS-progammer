@@ -947,17 +947,13 @@
    SPACING & TOPBAR BREADCRUMB ALIGNMENT (ANTI-COLLISION)
    ========================================================================== */
 
-.lms-main-content {
-    padding-top: 1.5rem !important;
-}
-
 .lms-banner-hero {
-    margin-top: 1rem !important;
+    margin-top: 0.75rem !important;
     margin-bottom: 1.5rem !important;
 }
 
 .lms-content-body {
-    padding: 1.5rem 2rem 2rem 2rem;
+    padding: 1.75rem 2rem 2rem 2rem;
     flex: 1;
 }
 

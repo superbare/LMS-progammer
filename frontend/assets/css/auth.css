@@ -35,15 +35,15 @@ body.auth-page {
     min-height: 100vh;
     display: flex;
     position: relative;
-    background: radial-gradient(circle at 20% 30%, rgba(22, 59, 126, 0.4) 0%, transparent 60%),
-                radial-gradient(circle at 80% 80%, rgba(13, 37, 82, 0.5) 0%, transparent 50%),
-                var(--auth-navy-deep);
+    background: linear-gradient(145deg, rgba(8, 26, 61, 0.62) 0%, rgba(13, 40, 88, 0.52) 60%, rgba(8, 23, 54, 0.72) 100%),
+                url("../images/background.jpg") center bottom / cover no-repeat;
 }
 
 /* Efek bintang / motif edukasi pada latar kiri */
 .auth-hero-section {
     position: relative;
-    background: linear-gradient(145deg, #081a3d 0%, #0d2858 60%, #081736 100%);
+    background: linear-gradient(180deg, rgba(7, 25, 59, 0.72) 0%, rgba(13, 40, 88, 0.35) 55%, rgba(7, 25, 59, 0.15) 100%),
+                url("../images/background.jpg") center bottom / cover no-repeat;
     overflow: hidden;
     display: flex;
     flex-direction: column;
@@ -53,18 +53,7 @@ body.auth-page {
 
 /* Pola bintang / pattern menggunakan CSS background */
 .auth-hero-pattern {
-    position: absolute;
-    top: 0;
-    left: 0;
-    right: 0;
-    bottom: 0;
-    opacity: 0.25;
-    background-image: radial-gradient(#ffffff 1px, transparent 1px),
-                      radial-gradient(#ffffff 1.5px, transparent 1.5px);
-    background-size: 40px 40px, 80px 80px;
-    background-position: 0 0, 20px 20px;
-    pointer-events: none;
-    z-index: 1;
+    display: none;
 }
 
 .auth-hero-content {
