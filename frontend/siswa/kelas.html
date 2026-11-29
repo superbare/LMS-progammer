@@ -1,9 +1,9 @@
 <!--
 ================================================================================
 LOKASI FILE : frontend/siswa/kelas.html
-GUNA FILE   : Daftar kelas yang diikuti siswa. Tombol "Buka Kelas" menuju
-              kelas-detail.html; materi, tugas, kuis, dan absensi dikelola
-              di dalam halaman kelas tersebut.
+GUNA FILE   : Menampilkan daftar kelas yang diikuti siswa.
+              Tampilan tanpa navbar, sidebar, dan topbar.
+              Tombol kembali menuju dashboard siswa.
 ================================================================================
 -->
 <!DOCTYPE html>
@@ -13,47 +13,128 @@ GUNA FILE   : Daftar kelas yang diikuti siswa. Tombol "Buka Kelas" menuju
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="robots" content="noindex, nofollow">
     <title>Kelas Saya - Siswa LMS</title>
-    <link rel="stylesheet" href="../assets/css/kelas-detail.css">
+
+    <!-- CSS Master LMS -->
+    <link rel="stylesheet" href="../assets/css/siswa.css">
+
+    <!-- CSS Khusus Halaman Kelas Siswa -->
+    <link rel="stylesheet" href="../assets/css/siswa-kelas.css">
 </head>
-<body>
 
-    <header>
-        <h1>Kelas Saya</h1>
-        <p id="welcomeText">Memuat...</p>
-        <button type="button" id="logoutButton">Keluar</button>
-    </header>
+<body class="siswa-kelas-page">
 
-    <nav>
-        <a href="dashboard.html">Dashboard</a>
-        <a href="kelas.html">Kelas</a>
-    </nav>
+    <main class="siswa-kelas-container">
 
-    <main>
-        <section>
-            <h2>Daftar Kelas</h2>
+        <!-- Header Halaman -->
+        <header class="siswa-kelas-header">
 
-            <div id="kelasMessage" class="message" role="alert" aria-live="polite" hidden></div>
+            <div class="siswa-kelas-header__top">
+                <a href="dashboard.html" class="siswa-kelas-back-button">
+                    <svg viewBox="0 0 24 24" aria-hidden="true">
+                        <path d="M19 12H5"></path>
+                        <path d="m12 19-7-7 7-7"></path>
+                    </svg>
+                    <span>Kembali ke Dashboard</span>
+                </a>
 
-            <table border="1" cellpadding="6" cellspacing="0">
-                <thead>
-                    <tr>
-                        <th>No</th>
-                        <th>Nama Kelas</th>
-                        <th>Aksi</th>
-                    </tr>
-                </thead>
-                <tbody id="kelasTableBody">
-                    <tr>
-                        <td colspan="3">Memuat data...</td>
-                    </tr>
-                </tbody>
-            </table>
+                <button type="button" id="logoutButton" class="siswa-kelas-logout-button">
+                    Keluar
+                </button>
+            </div>
+
+            <div class="siswa-kelas-heading">
+                <div class="siswa-kelas-heading__icon">
+                    <svg viewBox="0 0 24 24" aria-hidden="true">
+                        <path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5Z"></path>
+                        <path d="M6 6h10"></path>
+                        <path d="M6 10h10"></path>
+                        <path d="M6 14h7"></path>
+                    </svg>
+                </div>
+
+                <div class="siswa-kelas-heading__text">
+                    <span class="siswa-kelas-eyebrow">PORTAL PEMBELAJARAN</span>
+                    <h1>Kelas Saya</h1>
+                    <p>
+                        Pilih kelas untuk melihat dan mengikuti kegiatan pembelajaran.
+                    </p>
+                </div>
+            </div>
+
+            <div class="siswa-kelas-welcome">
+                <div class="siswa-kelas-welcome__avatar">
+                    <svg viewBox="0 0 24 24" aria-hidden="true">
+                        <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
+                        <circle cx="12" cy="7" r="4"></circle>
+                    </svg>
+                </div>
+
+                <div>
+                    <span class="siswa-kelas-welcome__label">Selamat datang,</span>
+                    <p id="welcomeText">Memuat...</p>
+                </div>
+            </div>
+
+        </header>
+
+        <!-- Konten Daftar Kelas -->
+        <section class="siswa-kelas-content">
+
+            <div id="kelasMessage"
+                 class="message"
+                 role="alert"
+                 aria-live="polite"
+                 hidden></div>
+
+            <div class="siswa-kelas-section-heading">
+                <div>
+                    <h2>Daftar Kelas</h2>
+                    <p>Kelas yang tersedia untuk akun pembelajaran Anda.</p>
+                </div>
+            </div>
+
+            <!--
+                Tabel dipertahankan agar kompatibel dengan
+                siswa-kelas-list.js. CSS akan mengubah tampilannya
+                menjadi kumpulan card.
+            -->
+            <div class="siswa-kelas-list-wrapper">
+                <table class="siswa-kelas-table">
+                    <thead>
+                        <tr>
+                            <th>No</th>
+                            <th>Nama Kelas</th>
+                            <th>Aksi</th>
+                        </tr>
+                    </thead>
+
+                    <tbody id="kelasTableBody">
+                        <tr>
+                            <td colspan="3">
+                                <div class="siswa-kelas-loading">
+                                    <span class="siswa-kelas-loading__spinner"></span>
+                                    <span>Memuat daftar kelas...</span>
+                                </div>
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
         </section>
+
+        <footer class="siswa-kelas-footer">
+            <span>Learning Management System</span>
+            <span>Portal Pembelajaran Siswa</span>
+        </footer>
+
     </main>
 
+    <!-- Script Siswa: urutan dipertahankan -->
     <script src="../assets/js/api.js"></script>
     <script src="../assets/js/auth.js"></script>
     <script src="../assets/js/siswa-common.js"></script>
     <script src="../assets/js/siswa-kelas-list.js"></script>
+
 </body>
 </html>

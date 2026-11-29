@@ -1,0 +1,608 @@
+/*
+================================================================================
+LOKASI FILE : frontend/assets/css/siswa-kelas.css
+GUNA FILE   : Styling khusus halaman daftar kelas siswa.
+              Mengikuti tema visual master LMS.
+================================================================================
+*/
+
+/* =========================================================
+   1. DASAR HALAMAN
+   ========================================================= */
+
+.siswa-kelas-page {
+    min-height: 100vh;
+    background: #f1f5f9;
+    color: #0f172a;
+}
+
+.siswa-kelas-page [hidden] {
+    display: none !important;
+}
+
+.siswa-kelas-container {
+    width: min(100% - 48px, 1320px);
+    margin: 0 auto;
+    padding: 32px 0 24px;
+}
+
+/* =========================================================
+   2. HEADER HALAMAN
+   ========================================================= */
+
+.siswa-kelas-header {
+    position: relative;
+    overflow: hidden;
+    padding: 28px 32px;
+    margin-bottom: 28px;
+    background: #ffffff;
+    border: 1px solid #e2e8f0;
+    border-radius: 18px;
+    box-shadow: 0 4px 18px rgba(15, 23, 42, 0.045);
+}
+
+.siswa-kelas-header::after {
+    content: "";
+    position: absolute;
+    width: 230px;
+    height: 230px;
+    right: -85px;
+    top: -125px;
+    border-radius: 50%;
+    background: rgba(37, 99, 235, 0.055);
+    pointer-events: none;
+}
+
+.siswa-kelas-header__top {
+    position: relative;
+    z-index: 1;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    margin-bottom: 30px;
+}
+
+.siswa-kelas-back-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 9px;
+    min-height: 40px;
+    padding: 9px 15px;
+    border: 1px solid #dbe4f0;
+    border-radius: 9px;
+    background: #ffffff;
+    color: #334155;
+    font-size: 0.88rem;
+    font-weight: 600;
+    text-decoration: none;
+    transition: all 0.2s ease;
+}
+
+.siswa-kelas-back-button svg {
+    width: 17px;
+    height: 17px;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 2;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
+.siswa-kelas-back-button:hover {
+    color: #1d4ed8;
+    border-color: #93c5fd;
+    background: #eff6ff;
+    transform: translateX(-2px);
+}
+
+.siswa-kelas-logout-button {
+    min-height: 40px;
+    padding: 9px 17px;
+    border: 1px solid #fecaca;
+    border-radius: 9px;
+    background: #fffafa;
+    color: #dc2626;
+    font-size: 0.88rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.siswa-kelas-logout-button:hover {
+    background: #fee2e2;
+    border-color: #fca5a5;
+}
+
+/* =========================================================
+   3. JUDUL HALAMAN
+   ========================================================= */
+
+.siswa-kelas-heading {
+    position: relative;
+    z-index: 1;
+    display: flex;
+    align-items: center;
+    gap: 18px;
+}
+
+.siswa-kelas-heading__icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 62px;
+    height: 62px;
+    flex-shrink: 0;
+    border-radius: 15px;
+    background: linear-gradient(135deg, #1e40af, #2563eb);
+    color: #ffffff;
+    box-shadow: 0 6px 15px rgba(37, 99, 235, 0.2);
+}
+
+.siswa-kelas-heading__icon svg {
+    width: 30px;
+    height: 30px;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.7;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
+.siswa-kelas-eyebrow {
+    display: block;
+    margin-bottom: 5px;
+    color: #2563eb;
+    font-size: 0.72rem;
+    font-weight: 800;
+    letter-spacing: 1.2px;
+}
+
+.siswa-kelas-heading__text h1 {
+    margin: 0 0 5px;
+    color: #0f172a;
+    font-size: clamp(1.45rem, 3vw, 1.85rem);
+    font-weight: 800;
+    letter-spacing: -0.5px;
+}
+
+.siswa-kelas-heading__text p {
+    margin: 0;
+    color: #64748b;
+    font-size: 0.92rem;
+    line-height: 1.6;
+}
+
+/* =========================================================
+   4. INFORMASI PENGGUNA
+   ========================================================= */
+
+.siswa-kelas-welcome {
+    position: relative;
+    z-index: 1;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    width: fit-content;
+    max-width: 100%;
+    margin-top: 25px;
+    padding: 11px 16px;
+    border: 1px solid #dbeafe;
+    border-radius: 12px;
+    background: #f0f7ff;
+}
+
+.siswa-kelas-welcome__avatar {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 39px;
+    height: 39px;
+    flex-shrink: 0;
+    border-radius: 50%;
+    background: #dbeafe;
+    color: #1d4ed8;
+}
+
+.siswa-kelas-welcome__avatar svg {
+    width: 21px;
+    height: 21px;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.8;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
+.siswa-kelas-welcome__label {
+    display: block;
+    margin-bottom: 2px;
+    color: #64748b;
+    font-size: 0.75rem;
+}
+
+.siswa-kelas-welcome p {
+    margin: 0;
+    color: #1e3a8a;
+    font-size: 0.9rem;
+    font-weight: 700;
+    overflow-wrap: anywhere;
+}
+
+/* =========================================================
+   5. KONTEN DAFTAR KELAS
+   ========================================================= */
+
+.siswa-kelas-content {
+    padding: 28px;
+    border: 1px solid #e2e8f0;
+    border-radius: 18px;
+    background: #ffffff;
+    box-shadow: 0 4px 18px rgba(15, 23, 42, 0.035);
+}
+
+.siswa-kelas-section-heading {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 15px;
+    margin-bottom: 24px;
+}
+
+.siswa-kelas-section-heading h2 {
+    margin: 0 0 5px;
+    color: #0f172a;
+    font-size: 1.2rem;
+    font-weight: 800;
+}
+
+.siswa-kelas-section-heading p {
+    margin: 0;
+    color: #64748b;
+    font-size: 0.87rem;
+}
+
+/* =========================================================
+   6. PESAN / ALERT
+   ========================================================= */
+
+.siswa-kelas-page .message {
+    margin-bottom: 20px;
+    padding: 13px 16px;
+    border: 1px solid #bfdbfe;
+    border-radius: 10px;
+    background: #eff6ff;
+    color: #1e40af;
+    font-size: 0.9rem;
+    line-height: 1.6;
+}
+
+/* =========================================================
+   7. TABEL DIUBAH MENJADI GRID CARD
+   ========================================================= */
+
+.siswa-kelas-list-wrapper {
+    width: 100%;
+}
+
+.siswa-kelas-table {
+    display: block;
+    width: 100%;
+    border: 0;
+    border-collapse: separate;
+    border-spacing: 0;
+}
+
+.siswa-kelas-table thead {
+    display: none;
+}
+
+.siswa-kelas-table tbody {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 18px;
+    width: 100%;
+}
+
+.siswa-kelas-table tbody tr {
+    display: grid;
+    grid-template-columns: 42px minmax(0, 1fr);
+    align-content: start;
+    gap: 0 13px;
+    min-width: 0;
+    padding: 21px;
+    border: 1px solid #e2e8f0;
+    border-radius: 15px;
+    background: #ffffff;
+    box-shadow: 0 3px 10px rgba(15, 23, 42, 0.035);
+    transition:
+        transform 0.2s ease,
+        border-color 0.2s ease,
+        box-shadow 0.2s ease;
+}
+
+.siswa-kelas-table tbody tr:hover {
+    transform: translateY(-3px);
+    border-color: #93c5fd;
+    box-shadow: 0 9px 22px rgba(37, 99, 235, 0.09);
+}
+
+.siswa-kelas-table tbody td {
+    min-width: 0;
+    padding: 0;
+    border: 0;
+    background: transparent;
+    color: #334155;
+    font-size: 0.9rem;
+    vertical-align: middle;
+}
+
+/* Nomor kelas */
+.siswa-kelas-table tbody td:first-child {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 42px;
+    height: 42px;
+    grid-column: 1;
+    grid-row: 1;
+    border-radius: 11px;
+    background: #eff6ff;
+    color: #1d4ed8;
+    font-size: 0.95rem;
+    font-weight: 800;
+}
+
+/* Nama kelas */
+.siswa-kelas-table tbody td:nth-child(2) {
+    display: flex;
+    align-items: center;
+    min-height: 42px;
+    grid-column: 2;
+    grid-row: 1;
+    color: #0f172a;
+    font-size: 1rem;
+    font-weight: 750;
+    line-height: 1.5;
+    overflow-wrap: anywhere;
+}
+
+/* Kolom aksi */
+.siswa-kelas-table tbody td:nth-child(3) {
+    display: flex;
+    align-items: center;
+    grid-column: 1 / -1;
+    grid-row: 2;
+    margin-top: 19px;
+    padding-top: 15px;
+    border-top: 1px solid #edf2f7;
+}
+
+/* Tombol atau link aksi yang dibuat oleh JavaScript */
+.siswa-kelas-table tbody td:nth-child(3) a,
+.siswa-kelas-table tbody td:nth-child(3) button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    width: 100%;
+    min-height: 42px;
+    padding: 10px 15px;
+    border: 1px solid #1d4ed8;
+    border-radius: 9px;
+    background: #1d4ed8;
+    color: #ffffff;
+    font-size: 0.87rem;
+    font-weight: 700;
+    line-height: 1.3;
+    text-align: center;
+    text-decoration: none;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.siswa-kelas-table tbody td:nth-child(3) a:hover,
+.siswa-kelas-table tbody td:nth-child(3) button:hover {
+    border-color: #1e40af;
+    background: #1e40af;
+    color: #ffffff;
+    box-shadow: 0 4px 10px rgba(29, 78, 216, 0.18);
+}
+
+/* Jika tombol aksi memiliki class Bootstrap */
+.siswa-kelas-table tbody td:nth-child(3) .btn {
+    width: 100%;
+}
+
+/* =========================================================
+   8. KONDISI LOADING / KOSONG
+   ========================================================= */
+
+.siswa-kelas-table tbody tr:has(td[colspan]) {
+    display: block;
+    grid-column: 1 / -1;
+    padding: 25px;
+    text-align: center;
+    background: #f8fafc;
+    border-style: dashed;
+    box-shadow: none;
+}
+
+.siswa-kelas-table tbody td[colspan] {
+    display: block;
+    width: 100%;
+    text-align: center;
+}
+
+.siswa-kelas-loading {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 11px;
+    color: #64748b;
+    font-size: 0.9rem;
+}
+
+.siswa-kelas-loading__spinner {
+    width: 19px;
+    height: 19px;
+    border: 2px solid #dbeafe;
+    border-top-color: #2563eb;
+    border-radius: 50%;
+    animation: siswa-kelas-spin 0.8s linear infinite;
+}
+
+@keyframes siswa-kelas-spin {
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+/* =========================================================
+   9. FOOTER
+   ========================================================= */
+
+.siswa-kelas-footer {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 18px 4px 0;
+    color: #94a3b8;
+    font-size: 0.78rem;
+}
+
+/* =========================================================
+   10. RESPONSIVE TABLET
+   ========================================================= */
+
+@media (max-width: 991.98px) {
+    .siswa-kelas-container {
+        width: min(100% - 36px, 900px);
+        padding-top: 24px;
+    }
+
+    .siswa-kelas-content {
+        padding: 24px;
+    }
+
+    .siswa-kelas-table tbody {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 14px;
+    }
+}
+
+/* =========================================================
+   11. RESPONSIVE MOBILE
+   ========================================================= */
+
+@media (max-width: 650px) {
+    .siswa-kelas-container {
+        width: calc(100% - 24px);
+        padding-top: 12px;
+    }
+
+    .siswa-kelas-header {
+        padding: 20px;
+        margin-bottom: 16px;
+        border-radius: 14px;
+    }
+
+    .siswa-kelas-header__top {
+        margin-bottom: 24px;
+    }
+
+    .siswa-kelas-back-button {
+        min-height: 38px;
+        padding: 8px 11px;
+        font-size: 0.8rem;
+    }
+
+    .siswa-kelas-logout-button {
+        min-height: 38px;
+        padding: 8px 12px;
+        font-size: 0.8rem;
+    }
+
+    .siswa-kelas-heading {
+        align-items: flex-start;
+        gap: 13px;
+    }
+
+    .siswa-kelas-heading__icon {
+        width: 48px;
+        height: 48px;
+        border-radius: 12px;
+    }
+
+    .siswa-kelas-heading__icon svg {
+        width: 24px;
+        height: 24px;
+    }
+
+    .siswa-kelas-heading__text h1 {
+        font-size: 1.4rem;
+    }
+
+    .siswa-kelas-heading__text p {
+        font-size: 0.82rem;
+    }
+
+    .siswa-kelas-welcome {
+        width: 100%;
+        margin-top: 21px;
+    }
+
+    .siswa-kelas-content {
+        padding: 19px 15px;
+        border-radius: 14px;
+    }
+
+    .siswa-kelas-section-heading {
+        margin-bottom: 18px;
+    }
+
+    .siswa-kelas-section-heading h2 {
+        font-size: 1.08rem;
+    }
+
+    .siswa-kelas-table tbody {
+        grid-template-columns: 1fr;
+        gap: 13px;
+    }
+
+    .siswa-kelas-table tbody tr {
+        padding: 17px;
+    }
+
+    .siswa-kelas-footer {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 5px;
+        padding: 15px 3px 0;
+    }
+}
+
+@media (max-width: 380px) {
+    .siswa-kelas-header__top {
+        align-items: stretch;
+        flex-direction: column;
+    }
+
+    .siswa-kelas-back-button,
+    .siswa-kelas-logout-button {
+        justify-content: center;
+        width: 100%;
+    }
+}
+
+/* =========================================================
+   12. AKSESIBILITAS
+   ========================================================= */
+
+.siswa-kelas-page a:focus-visible,
+.siswa-kelas-page button:focus-visible {
+    outline: 3px solid rgba(59, 130, 246, 0.35);
+    outline-offset: 3px;
+}

@@ -1,10 +1,10 @@
+
 <!--
 ================================================================================
 LOKASI FILE : frontend/siswa/tugas-detail.html
-GUNA FILE   : Halaman detail satu tugas (siswa): info tugas, unduh soal, status
-              pengumpulan saya, dan formulir kumpul / kirim ulang / hapus file.
-              Dibuka dari card tugas di kelas-detail.html:
-                  tugas-detail.html?id_tugas=1&id_kelas=2
+GUNA FILE   : Halaman detail satu tugas (siswa).
+              Menampilkan informasi tugas, lampiran soal, pengumpulan siswa,
+              serta formulir untuk mengirim atau mengirim ulang tugas.
               Logika: assets/js/siswa-tugas-detail.js
 ================================================================================
 -->
@@ -15,62 +15,350 @@ GUNA FILE   : Halaman detail satu tugas (siswa): info tugas, unduh soal, status
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="robots" content="noindex, nofollow">
     <title>Detail Tugas - Siswa LMS</title>
+
     <link rel="stylesheet" href="../assets/css/kelas-detail.css">
     <link rel="stylesheet" href="../assets/css/kelas-feed.css">
+    <link rel="stylesheet" href="../assets/css/siswa-tugas-detail.css">
 </head>
-<body>
 
-    <header>
-        <h1>Detail Tugas</h1>
-        <p id="welcomeText">Memuat...</p>
-        <button type="button" id="logoutButton">Keluar</button>
-    </header>
+<body class="siswa-tugas-detail-page">
 
-    <nav>
-        <a id="backToKelasLink" href="kelas.html">Kembali ke kelas</a>
-    </nav>
+    <div class="siswa-tugas-wrapper">
 
-    <main>
-        <div id="pageMessage" class="message" role="alert" aria-live="polite" hidden></div>
+        <!-- Header Halaman -->
+        <header class="siswa-tugas-header">
+            <div class="siswa-tugas-header-info">
+                <span class="siswa-tugas-eyebrow">PORTAL BELAJAR SISWA</span>
+                <h1>Detail Tugas</h1>
+                <p id="welcomeText">Memuat...</p>
+            </div>
 
-        <section id="detailSection" hidden>
-            <h2 id="dJudul">-</h2>
-            <dl class="detail-list">
-                <dt>Kelas</dt><dd id="dKelas">-</dd>
-                <dt>Dibuat</dt><dd id="dDibuat">-</dd>
-                <dt>Waktu mulai</dt><dd id="dMulai">-</dd>
-                <dt>Deadline</dt><dd id="dDeadline">-</dd>
-                <dt>Status tugas</dt><dd id="dStatus">-</dd>
-                <dt>Deskripsi</dt><dd id="dDeskripsi" class="detail-deskripsi">-</dd>
-                <dt>Soal / lampiran</dt><dd id="dLampiran">-</dd>
-                <dt>Pengumpulan saya</dt><dd id="dPengumpulan">-</dd>
-            </dl>
-        </section>
+            <button type="button" id="logoutButton" class="siswa-tugas-logout">
+                <svg width="18" height="18" viewBox="0 0 24 24"
+                    fill="none" stroke="currentColor" stroke-width="2"
+                    stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/>
+                    <polyline points="16 17 21 12 16 7"/>
+                    <line x1="21" y1="12" x2="9" y2="12"/>
+                </svg>
+                <span>Keluar</span>
+            </button>
+        </header>
 
-        <section id="submitSection" hidden>
-            <h2 id="submitTitle">Kumpulkan Tugas</h2>
-            <div id="uploadMessage" class="message" role="alert" aria-live="polite" hidden></div>
+        <!-- Navigasi Kembali -->
+        <div class="siswa-tugas-navigation">
+            <a href="dashboard.html" class="siswa-tugas-back-dashboard">
+                <svg width="17" height="17" viewBox="0 0 24 24"
+                    fill="none" stroke="currentColor" stroke-width="2"
+                    stroke-linecap="round" stroke-linejoin="round">
+                    <rect x="3" y="3" width="7" height="9" rx="1"/>
+                    <rect x="14" y="3" width="7" height="5" rx="1"/>
+                    <rect x="14" y="12" width="7" height="9" rx="1"/>
+                    <rect x="3" y="16" width="7" height="5" rx="1"/>
+                </svg>
+                Dashboard
+            </a>
 
-            <form id="uploadTugasForm" enctype="multipart/form-data" novalidate>
-                <div class="form-field">
-                    <label for="uploadTeks">Jawaban teks (opsional)</label>
-                    <textarea id="uploadTeks" name="teks" rows="4" maxlength="5000"></textarea>
+            <span class="siswa-tugas-nav-separator">/</span>
+
+            <a href="tugas.html" id="backToKelasLink">
+                Tugas
+            </a>
+
+            <span class="siswa-tugas-nav-separator">/</span>
+
+            <span class="siswa-tugas-nav-active">Detail Tugas</span>
+        </div>
+
+        <main class="siswa-tugas-main">
+
+            <!-- Pesan Sistem -->
+            <div id="pageMessage"
+                class="message siswa-tugas-page-message"
+                role="alert"
+                aria-live="polite"
+                hidden>
+            </div>
+
+            <!-- Informasi Detail Tugas -->
+            <section id="detailSection" class="siswa-tugas-detail-card" hidden>
+
+                <div class="siswa-tugas-card-heading">
+                    <div>
+                        <span class="siswa-tugas-section-label">
+                            INFORMASI TUGAS
+                        </span>
+                        <h2 id="dJudul">-</h2>
+                    </div>
+
+                    <div class="siswa-tugas-heading-icon">
+                        <svg width="25" height="25" viewBox="0 0 24 24"
+                            fill="none" stroke="currentColor" stroke-width="1.8"
+                            stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/>
+                            <path d="M15 2H9a1 1 0 0 0-1 1v2a1 1 0 0 0 1 1h6a1 1 0 0 0 1-1V3a1 1 0 0 0-1-1Z"/>
+                            <path d="M9 11h6"/>
+                            <path d="M9 15h4"/>
+                        </svg>
+                    </div>
                 </div>
-                <div class="form-field">
-                    <label for="uploadFile">File (opsional)</label>
-                    <input type="file" id="uploadFile" name="file"
-                        accept=".pdf,.doc,.docx,.ppt,.pptx,.xls,.xlsx,.zip,.jpg,.jpeg,.png">
-                </div>
-                <button type="submit" id="uploadTugasButton">Kirim Pengumpulan</button>
-            </form>
-            <p><small>Minimal isi teks atau unggah file. Anda bisa mengirim ulang selama tugas masih terbuka; bagian yang dikosongkan tetap memakai isi pengumpulan sebelumnya.</small></p>
-        </section>
-    </main>
 
+                <!-- Informasi Tugas -->
+                <div class="siswa-tugas-meta-grid">
+
+                    <div class="siswa-tugas-meta-item">
+                        <div class="siswa-tugas-meta-icon">
+                            <svg width="19" height="19" viewBox="0 0 24 24"
+                                fill="none" stroke="currentColor" stroke-width="1.8"
+                                stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/>
+                                <circle cx="12" cy="7" r="4"/>
+                            </svg>
+                        </div>
+                        <div>
+                            <span class="siswa-tugas-meta-label">Kelas</span>
+                            <strong id="dKelas">-</strong>
+                        </div>
+                    </div>
+
+                    <div class="siswa-tugas-meta-item">
+                        <div class="siswa-tugas-meta-icon">
+                            <svg width="19" height="19" viewBox="0 0 24 24"
+                                fill="none" stroke="currentColor" stroke-width="1.8"
+                                stroke-linecap="round" stroke-linejoin="round">
+                                <circle cx="12" cy="12" r="10"/>
+                                <path d="M12 6v6l4 2"/>
+                            </svg>
+                        </div>
+                        <div>
+                            <span class="siswa-tugas-meta-label">Dibuat</span>
+                            <strong id="dDibuat">-</strong>
+                        </div>
+                    </div>
+
+                    <div class="siswa-tugas-meta-item">
+                        <div class="siswa-tugas-meta-icon">
+                            <svg width="19" height="19" viewBox="0 0 24 24"
+                                fill="none" stroke="currentColor" stroke-width="1.8"
+                                stroke-linecap="round" stroke-linejoin="round">
+                                <rect x="3" y="4" width="18" height="18" rx="2"/>
+                                <path d="M16 2v4M8 2v4M3 10h18"/>
+                            </svg>
+                        </div>
+                        <div>
+                            <span class="siswa-tugas-meta-label">Waktu Mulai</span>
+                            <strong id="dMulai">-</strong>
+                        </div>
+                    </div>
+
+                    <div class="siswa-tugas-meta-item">
+                        <div class="siswa-tugas-meta-icon siswa-tugas-deadline-icon">
+                            <svg width="19" height="19" viewBox="0 0 24 24"
+                                fill="none" stroke="currentColor" stroke-width="1.8"
+                                stroke-linecap="round" stroke-linejoin="round">
+                                <circle cx="12" cy="12" r="10"/>
+                                <path d="M12 6v6l4 2"/>
+                            </svg>
+                        </div>
+                        <div>
+                            <span class="siswa-tugas-meta-label">Deadline</span>
+                            <strong id="dDeadline">-</strong>
+                        </div>
+                    </div>
+
+                </div>
+
+                <!-- Status Tugas -->
+                <div class="siswa-tugas-status-row">
+                    <div class="siswa-tugas-status-info">
+                        <span class="siswa-tugas-status-dot"></span>
+                        <span>Status Tugas</span>
+                    </div>
+                    <strong id="dStatus">-</strong>
+                </div>
+
+                <div class="siswa-tugas-content-divider"></div>
+
+                <!-- Deskripsi -->
+                <div class="siswa-tugas-content-section">
+                    <div class="siswa-tugas-content-title">
+                        <span class="siswa-tugas-content-title-icon">
+                            <svg width="19" height="19" viewBox="0 0 24 24"
+                                fill="none" stroke="currentColor" stroke-width="1.8"
+                                stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/>
+                                <path d="M14 2v6h6M8 13h8M8 17h8"/>
+                            </svg>
+                        </span>
+                        <h3>Deskripsi Tugas</h3>
+                    </div>
+
+                    <div id="dDeskripsi" class="siswa-tugas-description">
+                        -
+                    </div>
+                </div>
+
+                <!-- Lampiran Soal -->
+                <div class="siswa-tugas-content-section">
+                    <div class="siswa-tugas-content-title">
+                        <span class="siswa-tugas-content-title-icon siswa-tugas-file-title-icon">
+                            <svg width="19" height="19" viewBox="0 0 24 24"
+                                fill="none" stroke="currentColor" stroke-width="1.8"
+                                stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/>
+                                <path d="M14 2v6h6"/>
+                                <path d="M8 13h8M8 17h5"/>
+                            </svg>
+                        </span>
+                        <h3>Soal / Lampiran</h3>
+                    </div>
+
+                    <div id="dLampiran" class="siswa-tugas-attachment">
+                        -
+                    </div>
+                </div>
+
+                <!-- Pengumpulan Siswa -->
+                <div class="siswa-tugas-content-section siswa-tugas-submission-section">
+                    <div class="siswa-tugas-content-title">
+                        <span class="siswa-tugas-content-title-icon siswa-tugas-submission-title-icon">
+                            <svg width="19" height="19" viewBox="0 0 24 24"
+                                fill="none" stroke="currentColor" stroke-width="1.8"
+                                stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+                                <path d="m17 8-5-5-5 5M12 3v12"/>
+                            </svg>
+                        </span>
+                        <h3>Pengumpulan Saya</h3>
+                    </div>
+
+                    <div id="dPengumpulan" class="siswa-tugas-submission-content">
+                        -
+                    </div>
+                </div>
+
+            </section>
+
+            <!-- Formulir Pengumpulan Tugas -->
+            <section id="submitSection" class="siswa-tugas-submit-card" hidden>
+
+                <div class="siswa-tugas-submit-heading">
+                    <div>
+                        <span class="siswa-tugas-section-label">
+                            PENGUMPULAN TUGAS
+                        </span>
+                        <h2 id="submitTitle">Kumpulkan Tugas</h2>
+                        <p>
+                            Isi jawaban atau unggah file tugas yang akan dikumpulkan.
+                        </p>
+                    </div>
+
+                    <div class="siswa-tugas-submit-icon">
+                        <svg width="25" height="25" viewBox="0 0 24 24"
+                            fill="none" stroke="currentColor" stroke-width="1.8"
+                            stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+                            <path d="m17 8-5-5-5 5M12 3v12"/>
+                        </svg>
+                    </div>
+                </div>
+
+                <div id="uploadMessage"
+                    class="message siswa-tugas-upload-message"
+                    role="alert"
+                    aria-live="polite"
+                    hidden>
+                </div>
+
+                <form id="uploadTugasForm"
+                    class="siswa-tugas-upload-form"
+                    enctype="multipart/form-data"
+                    novalidate>
+
+                    <div class="siswa-tugas-form-field">
+                        <label for="uploadTeks">
+                            Jawaban Teks
+                            <span class="siswa-tugas-optional-label">Opsional</span>
+                        </label>
+
+                        <textarea
+                            id="uploadTeks"
+                            name="teks"
+                            rows="5"
+                            maxlength="5000"
+                            placeholder="Tuliskan jawaban tugas Anda di sini...">
+                        </textarea>
+
+                        <span class="siswa-tugas-field-hint">
+                            Maksimal 5.000 karakter.
+                        </span>
+                    </div>
+
+                    <div class="siswa-tugas-form-field">
+                        <label for="uploadFile">
+                            File Jawaban
+                            <span class="siswa-tugas-optional-label">Opsional</span>
+                        </label>
+
+                        <div class="siswa-tugas-file-input-wrap">
+                            <input
+                                type="file"
+                                id="uploadFile"
+                                name="file"
+                                accept=".pdf,.doc,.docx,.ppt,.pptx,.xls,.xlsx,.zip,.jpg,.jpeg,.png">
+                        </div>
+
+                        <span class="siswa-tugas-field-hint">
+                            Format yang didukung: PDF, DOC, DOCX, PPT, PPTX,
+                            XLS, XLSX, ZIP, JPG, JPEG, dan PNG.
+                        </span>
+                    </div>
+
+                    <div class="siswa-tugas-submit-note">
+                        <svg width="18" height="18" viewBox="0 0 24 24"
+                            fill="none" stroke="currentColor" stroke-width="2"
+                            stroke-linecap="round" stroke-linejoin="round">
+                            <circle cx="12" cy="12" r="10"/>
+                            <path d="M12 16v-4M12 8h.01"/>
+                        </svg>
+                        <p>
+                            Minimal isi jawaban teks atau unggah file.
+                            Pengiriman ulang dapat dilakukan selama tugas masih
+                            terbuka. Bagian yang dikosongkan tetap menggunakan
+                            isi pengumpulan sebelumnya.
+                        </p>
+                    </div>
+
+                    <div class="siswa-tugas-submit-actions">
+                        <button type="submit" id="uploadTugasButton">
+                            <svg width="18" height="18" viewBox="0 0 24 24"
+                                fill="none" stroke="currentColor" stroke-width="2"
+                                stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+                                <path d="m17 8-5-5-5 5M12 3v12"/>
+                            </svg>
+                            Kirim Pengumpulan
+                        </button>
+                    </div>
+
+                </form>
+            </section>
+
+        </main>
+
+        <footer class="siswa-tugas-footer">
+            <span>Learning Management System</span>
+            <span>Portal Belajar Siswa</span>
+        </footer>
+
+    </div>
+
+    <!-- Script Logika Siswa: Urutan dipertahankan -->
     <script src="../assets/js/api.js"></script>
     <script src="../assets/js/auth.js"></script>
     <script src="../assets/js/siswa-common.js"></script>
     <script src="../assets/js/pengajar-kelas-download.js"></script>
     <script src="../assets/js/siswa-tugas-detail.js"></script>
+
 </body>
 </html>

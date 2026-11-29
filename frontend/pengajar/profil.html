@@ -1,80 +1,310 @@
-<!--
-================================================================================
-LOKASI FILE : frontend/pengajar/profil.html
-GUNA FILE   : Halaman profil Pengajar. Dibuka dari tombol "Profil" di dashboard.html.
-              Untuk sementara hanya berisi satu pengaturan: ganti email.
-              Email baru yang dimasukkan akan menimpa email lama.
-              - Logika halaman : assets/js/profil.js (dipakai bersama oleh admin,
-                                 pengajar, dan siswa; peran dibaca dari data-role di <body>)
-              - Backend        : backend/api/profil/get.php dan update_email.php
-              Tampilan memakai assets/css/kelas-detail.css.
-================================================================================
--->
+
 <!DOCTYPE html>
 <html lang="id">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="robots" content="noindex, nofollow">
-    <title>Profil - Pengajar LMS</title>
-    <link rel="stylesheet" href="../assets/css/kelas-detail.css">
+
+    <title>Profil Saya - Pengajar LMS</title>
+
+    <!-- Bootstrap 5 Lokal -->
+    <link rel="stylesheet" href="../assets/bootstrap/css/bootstrap.min.css">
+
+    <!-- Master CSS LMS -->
+    <link rel="stylesheet" href="../assets/css/kelas-detail.css?v=4">
+
+    <!-- CSS Khusus Halaman Profil Pengajar -->
+    <link rel="stylesheet" href="../assets/css/pengajar-profil.css">
 </head>
-<body data-role="pengajar">
 
-    <header>
-        <h1>Profil</h1>
-        <p id="welcomeText">Memuat...</p>
-        <button type="button" id="logoutButton">Keluar</button>
-    </header>
+<body data-role="pengajar" class="pengajar-profil-page">
 
-    <nav>
-        <a href="dashboard.html">Dashboard</a>
-        <a href="profil.html">Profil</a>
-    </nav>
+    <div class="lms-main-content">
 
-    <main>
-        <div id="profilMessage" class="message" role="alert" aria-live="polite" hidden></div>
+        <!-- TOMBOL KEMBALI KE DASHBOARD -->
+        <div class="kelas-detail-navigation">
+            <a href="dashboard.html" class="kelas-detail-back-button">
+                <svg width="17" height="17" viewBox="0 0 24 24"
+                    fill="none" stroke="currentColor" stroke-width="2"
+                    stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M19 12H5"/>
+                    <path d="m12 19-7-7 7-7"/>
+                </svg>
+                <span>Kembali ke Dashboard</span>
+            </a>
+        </div>
 
-        <section class="kelas-panel__section">
-            <h2>Informasi Akun</h2>
-            <dl>
-                <dt>Nama</dt>
-                <dd id="profilNama">Memuat...</dd>
-                <dt>Kode</dt>
-                <dd id="profilKode">Memuat...</dd>
-                <dt>Peran</dt>
-                <dd id="profilRole">Memuat...</dd>
-                <dt>Email saat ini</dt>
-                <dd id="profilEmailSaatIni">Memuat...</dd>
-            </dl>
-        </section>
+        <!-- KOMPATIBILITAS JAVASCRIPT PROFIL -->
+        <span id="welcomeText" hidden></span>
+        <button type="button" id="logoutButton" hidden></button>
 
-        <section class="kelas-panel__section">
-            <h2>Ganti Email</h2>
-            <form id="emailForm" novalidate>
-                <div class="form-field">
-                    <label for="profilEmail">Email baru</label>
-                    <input type="email" id="profilEmail" name="email" required maxlength="100"
-                        autocomplete="email" placeholder="nama@contoh.com">
+        <!-- KONTEN UTAMA -->
+        <main class="lms-body-area">
+
+            <!-- HEADING -->
+            <div class="pengajar-profil-heading">
+                <h1 class="lms-page-title mb-1">Profil Pengajar</h1>
+                <p class="lms-page-subtitle">
+                    Kelola informasi data diri, alamat email akun, dan keamanan kata sandi Anda.
+                </p>
+            </div>
+
+            <!-- PESAN PROFIL -->
+            <div id="profilMessage" class="alert"
+                role="alert" aria-live="polite" hidden></div>
+
+            <!-- INFORMASI AKUN -->
+            <section class="pengajar-profil-hero">
+
+                <div class="pengajar-profil-avatar">
+                    <svg width="48" height="48" viewBox="0 0 24 24"
+                        fill="none" stroke="currentColor" stroke-width="1.7"
+                        stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/>
+                        <circle cx="12" cy="7" r="4"/>
+                    </svg>
                 </div>
-                <button type="submit" id="saveEmailButton">Simpan Email</button>
-            </form>
-            <p><small>Email baru akan menggantikan email lama.</small></p>
-        </section>
 
+                <div class="pengajar-profil-info">
 
-                <section class="kelas-panel__section">
-            <h2>Ganti Password</h2>
-            <div id="passwordMessage" class="message" role="alert" aria-live="polite" hidden></div>
-            <p>Untuk keamanan, password diganti lewat tautan yang dikirim ke email akun Anda.</p>
-            <button type="button" id="requestPasswordButton">Kirim Tautan ke Email Saya</button>
-            <p><small>Pastikan email sudah diisi di bagian Ganti Email di atas. Tautan berlaku 15 menit dan hanya bisa dipakai sekali.</small></p>
-        </section>
-    </main>
+                    <span class="pengajar-profil-eyebrow">
+                        INFORMASI AKUN
+                    </span>
 
+                    <h2 id="profilNama">Memuat Nama...</h2>
+
+                    <span class="pengajar-profil-role">
+                        <span class="pengajar-profil-role-dot"></span>
+                        <span id="profilRole">Memuat...</span>
+                    </span>
+
+                    <div class="pengajar-profil-meta">
+
+                        <div>
+                            <span class="meta-label">NIP / Kode</span>
+                            <strong id="profilKode">Memuat...</strong>
+                        </div>
+
+                        <div>
+                            <span class="meta-label">Email saat ini</span>
+                            <strong id="profilEmailSaatIni">Memuat...</strong>
+                        </div>
+
+                    </div>
+                </div>
+            </section>
+
+            <!-- PENGATURAN AKUN -->
+            <section class="pengajar-profil-card">
+
+                <div class="pengajar-profil-card-header">
+                    <div>
+                        <h2>Pengaturan Akun</h2>
+                        <p>Atur informasi akun dan keamanan login Anda.</p>
+                    </div>
+                </div>
+
+                <!-- TAB NAVIGASI -->
+                <div class="pengajar-profil-tabs"
+                    role="tablist"
+                    aria-label="Pengaturan profil">
+
+                    <button type="button"
+                        class="pengajar-profil-tab active"
+                        id="tabBtnPribadi"
+                        role="tab"
+                        aria-selected="true"
+                        aria-controls="contentTabPribadi">
+
+                        <svg width="17" height="17" viewBox="0 0 24 24"
+                            fill="none" stroke="currentColor" stroke-width="2"
+                            stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/>
+                            <circle cx="12" cy="7" r="4"/>
+                        </svg>
+
+                        Informasi Pribadi & Email
+                    </button>
+
+                    <button type="button"
+                        class="pengajar-profil-tab"
+                        id="tabBtnKeamanan"
+                        role="tab"
+                        aria-selected="false"
+                        aria-controls="contentTabKeamanan">
+
+                        <svg width="17" height="17" viewBox="0 0 24 24"
+                            fill="none" stroke="currentColor" stroke-width="2"
+                            stroke-linecap="round" stroke-linejoin="round">
+                            <rect width="18" height="11" x="3" y="11" rx="2"/>
+                            <path d="M7 11V7a5 5 0 0 1 10 0v4"/>
+                        </svg>
+
+                        Keamanan & Password
+                    </button>
+
+                </div>
+
+                <div class="pengajar-profil-tab-content">
+
+                    <!-- TAB INFORMASI PRIBADI DAN EMAIL -->
+                    <div id="contentTabPribadi"
+                        class="pengajar-profil-tab-panel"
+                        role="tabpanel"
+                        aria-labelledby="tabBtnPribadi">
+
+                        <div class="pengajar-profil-section-heading">
+                            <h3>Perbarui Email Akun</h3>
+                            <p>
+                                Email baru akan digunakan untuk login serta menerima
+                                tautan reset kata sandi.
+                            </p>
+                        </div>
+
+                        <form id="emailForm"
+                            novalidate
+                            class="pengajar-profil-form">
+
+                            <div class="form-field mb-3">
+
+                                <label for="profilEmail" class="form-label">
+                                    Email Baru
+                                    <span class="text-danger">*</span>
+                                </label>
+
+                                <input
+                                    type="email"
+                                    id="profilEmail"
+                                    name="email"
+                                    required
+                                    maxlength="100"
+                                    autocomplete="email"
+                                    placeholder="nama@contoh.com"
+                                    class="form-control">
+
+                            </div>
+
+                            <button type="submit"
+                                id="saveEmailButton"
+                                class="pengajar-profil-save-btn">
+                                Simpan Perubahan Email
+                            </button>
+
+                        </form>
+                    </div>
+
+                    <!-- TAB KEAMANAN DAN PASSWORD -->
+                    <div id="contentTabKeamanan"
+                        class="pengajar-profil-tab-panel"
+                        role="tabpanel"
+                        aria-labelledby="tabBtnKeamanan"
+                        hidden>
+
+                        <div class="pengajar-profil-section-heading">
+                            <h3>Atur Ulang Kata Sandi</h3>
+                            <p>
+                                Penggantian kata sandi dilakukan melalui tautan
+                                verifikasi yang dikirim ke email akun terdaftar.
+                            </p>
+                        </div>
+
+                        <!-- PESAN PASSWORD -->
+                        <div id="passwordMessage"
+                            class="alert"
+                            role="alert"
+                            aria-live="polite"
+                            hidden></div>
+
+                        <!-- INFORMASI KEAMANAN -->
+                        <div class="pengajar-profil-security-info">
+
+                            <div class="security-info-icon">
+                                <svg width="21" height="21" viewBox="0 0 24 24"
+                                    fill="none" stroke="currentColor" stroke-width="2"
+                                    stroke-linecap="round" stroke-linejoin="round">
+                                    <rect width="18" height="11" x="3" y="11" rx="2"/>
+                                    <path d="M7 11V7a5 5 0 0 1 10 0v4"/>
+                                </svg>
+                            </div>
+
+                            <div>
+                                <strong>Perlindungan Akun</strong>
+                                <p>
+                                    Tautan reset password berlaku selama
+                                    <strong>15 menit</strong> dan hanya dapat
+                                    digunakan satu kali.
+                                </p>
+                            </div>
+
+                        </div>
+
+                        <button type="button"
+                            id="requestPasswordButton"
+                            class="pengajar-profil-reset-btn">
+                            Kirim Tautan Reset ke Email Saya
+                        </button>
+
+                    </div>
+
+                </div>
+            </section>
+
+        </main>
+    </div>
+
+    <!-- MODAL LOGOUT -->
+    <div class="lms-modal-backdrop" id="logoutModalBackdrop">
+
+        <div class="lms-modal-card"
+            role="dialog"
+            aria-modal="true"
+            aria-labelledby="logoutModalTitle">
+
+            <div class="lms-modal-icon">
+                <svg width="28" height="28" viewBox="0 0 24 24"
+                    fill="none" stroke="currentColor" stroke-width="2"
+                    stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/>
+                    <polyline points="16 17 21 12 16 7"/>
+                    <line x1="21" y1="12" x2="9" y2="12"/>
+                </svg>
+            </div>
+
+            <h3 class="lms-modal-title" id="logoutModalTitle">
+                Konfirmasi Keluar
+            </h3>
+
+            <p class="lms-modal-desc">
+                Apakah Anda yakin ingin keluar dari akun Pengajar LMS?
+            </p>
+
+            <div class="lms-modal-buttons">
+
+                <button type="button"
+                    class="btn-modal-cancel"
+                    id="btnBatalLogout">
+                    Batal
+                </button>
+
+                <button type="button"
+                    class="btn-modal-confirm"
+                    id="btnKonfirmasiLogout">
+                    Ya, Keluar
+                </button>
+
+            </div>
+        </div>
+    </div>
+
+    <!-- JAVASCRIPT UTAMA LMS: URUTAN DIPERTAHANKAN -->
     <script src="../assets/js/api.js"></script>
     <script src="../assets/js/auth.js"></script>
     <script src="../assets/js/profil.js"></script>
-     <script src="../assets/js/profil-password.js"></script>
+    <script src="../assets/js/profil-password.js"></script>
+
+    <!-- JAVASCRIPT KHUSUS TAMPILAN -->
+    <script src="../assets/js_style/pengajar-profil-style.js"></script>
+
 </body>
 </html>

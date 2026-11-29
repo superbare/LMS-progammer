@@ -1,0 +1,485 @@
+
+/*
+================================================================================
+LOKASI FILE : frontend/assets/css/pengajar-profil.css
+GUNA FILE   : Styling khusus halaman Profil Pengajar LMS.
+================================================================================
+*/
+
+.pengajar-profil-page {
+    background: #f5f7fb;
+    color: #1e293b;
+}
+
+.pengajar-profil-page [hidden] {
+    display: none !important;
+}
+
+/* Heading halaman */
+.pengajar-profil-page .pengajar-profil-heading {
+    margin-bottom: 24px;
+}
+
+.pengajar-profil-page .lms-page-title {
+    color: #172554;
+    font-size: clamp(1.45rem, 2vw, 1.8rem);
+    font-weight: 750;
+}
+
+.pengajar-profil-page .lms-page-subtitle {
+    color: #64748b;
+    font-size: 0.92rem;
+    line-height: 1.6;
+}
+
+/* Hero profil */
+.pengajar-profil-page .pengajar-profil-hero {
+    position: relative;
+    display: flex;
+    align-items: center;
+    gap: 24px;
+    overflow: hidden;
+    padding: 30px;
+    margin-bottom: 25px;
+    border: 1px solid #dbeafe;
+    border-radius: 18px;
+    background:
+        radial-gradient(circle at 90% 15%, rgba(96, 165, 250, .22), transparent 32%),
+        linear-gradient(120deg, #ffffff 0%, #eff6ff 100%);
+    box-shadow: 0 8px 24px rgba(15, 23, 42, .045);
+}
+
+.pengajar-profil-page .pengajar-profil-avatar {
+    display: flex;
+    flex: 0 0 92px;
+    width: 92px;
+    height: 92px;
+    align-items: center;
+    justify-content: center;
+    color: #2563eb;
+    background: #dbeafe;
+    border: 4px solid #ffffff;
+    border-radius: 50%;
+    box-shadow: 0 4px 14px rgba(37, 99, 235, .12);
+}
+
+.pengajar-profil-page .pengajar-profil-info {
+    min-width: 0;
+}
+
+.pengajar-profil-page .pengajar-profil-eyebrow {
+    display: inline-block;
+    margin-bottom: 6px;
+    color: #2563eb;
+    font-size: .7rem;
+    font-weight: 800;
+    letter-spacing: 1.2px;
+}
+
+.pengajar-profil-page .pengajar-profil-info h2 {
+    margin: 0 0 9px;
+    color: #172554;
+    font-size: 1.45rem;
+    font-weight: 750;
+    overflow-wrap: anywhere;
+}
+
+.pengajar-profil-page .pengajar-profil-role {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    padding: 5px 11px;
+    color: #1d4ed8;
+    background: #dbeafe;
+    border-radius: 30px;
+    font-size: .78rem;
+    font-weight: 700;
+}
+
+.pengajar-profil-page .pengajar-profil-role-dot {
+    width: 7px;
+    height: 7px;
+    background: #2563eb;
+    border-radius: 50%;
+}
+
+.pengajar-profil-page .pengajar-profil-meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 25px;
+    margin-top: 20px;
+}
+
+.pengajar-profil-page .pengajar-profil-meta > div {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    min-width: 130px;
+}
+
+.pengajar-profil-page .pengajar-profil-meta .meta-label {
+    color: #64748b;
+    font-size: .75rem;
+}
+
+.pengajar-profil-page .pengajar-profil-meta strong {
+    color: #334155;
+    font-size: .86rem;
+    font-weight: 650;
+    overflow-wrap: anywhere;
+}
+
+/* Card pengaturan */
+.pengajar-profil-page .pengajar-profil-card {
+    overflow: hidden;
+    background: #ffffff;
+    border: 1px solid #e2e8f0;
+    border-radius: 16px;
+    box-shadow: 0 6px 20px rgba(15, 23, 42, .035);
+}
+
+.pengajar-profil-page .pengajar-profil-card-header {
+    padding: 23px 26px 18px;
+    border-bottom: 1px solid #edf1f7;
+}
+
+.pengajar-profil-page .pengajar-profil-card-header h2 {
+    margin: 0 0 5px;
+    color: #172554;
+    font-size: 1.05rem;
+    font-weight: 750;
+}
+
+.pengajar-profil-page .pengajar-profil-card-header p {
+    margin: 0;
+    color: #64748b;
+    font-size: .84rem;
+}
+
+/* Tab navigasi */
+.pengajar-profil-page .pengajar-profil-tabs {
+    display: flex;
+    gap: 8px;
+    padding: 0 26px;
+    border-bottom: 1px solid #e2e8f0;
+}
+
+.pengajar-profil-page .pengajar-profil-tab {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 9px;
+    padding: 16px 14px;
+    color: #64748b;
+    background: transparent;
+    border: 0;
+    border-bottom: 3px solid transparent;
+    font-size: .86rem;
+    font-weight: 650;
+    cursor: pointer;
+    transition: color .2s ease, border-color .2s ease;
+}
+
+.pengajar-profil-page .pengajar-profil-tab:hover {
+    color: #2563eb;
+}
+
+.pengajar-profil-page .pengajar-profil-tab.active {
+    color: #1d4ed8;
+    border-bottom-color: #2563eb;
+}
+
+.pengajar-profil-page .pengajar-profil-tab:focus-visible {
+    outline: 3px solid rgba(37, 99, 235, .2);
+    outline-offset: -3px;
+}
+
+/* Isi tab */
+.pengajar-profil-page .pengajar-profil-tab-content {
+    padding: 27px 26px 30px;
+}
+
+.pengajar-profil-page .pengajar-profil-section-heading {
+    margin-bottom: 22px;
+}
+
+.pengajar-profil-page .pengajar-profil-section-heading h3 {
+    margin: 0 0 7px;
+    color: #1e293b;
+    font-size: 1rem;
+    font-weight: 750;
+}
+
+.pengajar-profil-page .pengajar-profil-section-heading p {
+    max-width: 620px;
+    margin: 0;
+    color: #64748b;
+    font-size: .85rem;
+    line-height: 1.65;
+}
+
+.pengajar-profil-page .pengajar-profil-form {
+    max-width: 540px;
+}
+
+.pengajar-profil-page .pengajar-profil-form .form-label {
+    margin-bottom: 8px;
+    color: #334155;
+    font-size: .85rem;
+    font-weight: 700;
+}
+
+.pengajar-profil-page .pengajar-profil-form .form-control {
+    min-height: 46px;
+    padding: 10px 13px;
+    color: #1e293b;
+    background: #ffffff;
+    border: 1px solid #cbd5e1;
+    border-radius: 9px;
+    font-size: .88rem;
+    box-shadow: none;
+}
+
+.pengajar-profil-page .pengajar-profil-form .form-control:focus {
+    border-color: #60a5fa;
+    box-shadow: 0 0 0 3px rgba(59, 130, 246, .12);
+}
+
+.pengajar-profil-page .pengajar-profil-form .form-control::placeholder {
+    color: #94a3b8;
+}
+
+/* Tombol simpan */
+.pengajar-profil-page .pengajar-profil-save-btn,
+.pengajar-profil-page .pengajar-profil-reset-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    min-height: 43px;
+    padding: 10px 18px;
+    color: #ffffff;
+    background: #2563eb;
+    border: 1px solid #2563eb;
+    border-radius: 9px;
+    font-size: .84rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition: background .2s ease, transform .2s ease, box-shadow .2s ease;
+}
+
+.pengajar-profil-page .pengajar-profil-save-btn:hover,
+.pengajar-profil-page .pengajar-profil-reset-btn:hover {
+    color: #ffffff;
+    background: #1d4ed8;
+    border-color: #1d4ed8;
+    box-shadow: 0 5px 12px rgba(37, 99, 235, .16);
+    transform: translateY(-1px);
+}
+
+.pengajar-profil-page .pengajar-profil-save-btn:focus-visible,
+.pengajar-profil-page .pengajar-profil-reset-btn:focus-visible {
+    outline: 3px solid rgba(37, 99, 235, .25);
+    outline-offset: 3px;
+}
+
+.pengajar-profil-page .pengajar-profil-save-btn:disabled,
+.pengajar-profil-page .pengajar-profil-reset-btn:disabled {
+    opacity: .65;
+    cursor: not-allowed;
+    transform: none;
+}
+
+/* Informasi keamanan */
+.pengajar-profil-page .pengajar-profil-security-info {
+    display: flex;
+    align-items: flex-start;
+    gap: 13px;
+    max-width: 600px;
+    padding: 17px;
+    margin-bottom: 18px;
+    background: #eff6ff;
+    border: 1px solid #bfdbfe;
+    border-radius: 11px;
+}
+
+.pengajar-profil-page .security-info-icon {
+    display: flex;
+    flex: 0 0 38px;
+    width: 38px;
+    height: 38px;
+    align-items: center;
+    justify-content: center;
+    color: #2563eb;
+    background: #dbeafe;
+    border-radius: 9px;
+}
+
+.pengajar-profil-page .pengajar-profil-security-info strong {
+    display: block;
+    margin-bottom: 5px;
+    color: #1e40af;
+    font-size: .86rem;
+}
+
+.pengajar-profil-page .pengajar-profil-security-info p {
+    margin: 0;
+    color: #475569;
+    font-size: .82rem;
+    line-height: 1.65;
+}
+
+/* Overlay sidebar mobile */
+.pengajar-profil-page .pengajar-profil-sidebar-overlay {
+    position: fixed;
+    z-index: 998;
+    inset: 0;
+    display: none;
+    background: rgba(15, 23, 42, .48);
+}
+
+.pengajar-profil-page .pengajar-profil-sidebar-overlay.is-visible {
+    display: block;
+}
+
+/* Modal logout */
+.pengajar-profil-page #logoutModalBackdrop {
+    display: none;
+}
+
+.pengajar-profil-page #logoutModalBackdrop.is-visible {
+    display: flex;
+}
+
+/* Responsif */
+@media (max-width: 767.98px) {
+    .pengajar-profil-page .lms-body-area {
+        padding-left: 16px;
+        padding-right: 16px;
+    }
+
+    .pengajar-profil-page .pengajar-profil-hero {
+        align-items: flex-start;
+        gap: 16px;
+        padding: 21px 18px;
+    }
+
+    .pengajar-profil-page .pengajar-profil-avatar {
+        flex-basis: 65px;
+        width: 65px;
+        height: 65px;
+    }
+
+    .pengajar-profil-page .pengajar-profil-avatar svg {
+        width: 36px;
+        height: 36px;
+    }
+
+    .pengajar-profil-page .pengajar-profil-info h2 {
+        font-size: 1.15rem;
+    }
+
+    .pengajar-profil-page .pengajar-profil-meta {
+        gap: 13px 20px;
+        margin-top: 15px;
+    }
+
+    .pengajar-profil-page .pengajar-profil-card-header {
+        padding: 19px 18px 15px;
+    }
+
+    .pengajar-profil-page .pengajar-profil-tabs {
+        gap: 0;
+        padding: 0 12px;
+    }
+
+    .pengajar-profil-page .pengajar-profil-tab {
+        flex: 1;
+        gap: 6px;
+        padding: 14px 7px;
+        font-size: .76rem;
+    }
+
+    .pengajar-profil-page .pengajar-profil-tab svg {
+        flex-shrink: 0;
+    }
+
+    .pengajar-profil-page .pengajar-profil-tab-content {
+        padding: 22px 18px;
+    }
+}
+
+@media (max-width: 420px) {
+    .pengajar-profil-page .pengajar-profil-hero {
+        flex-direction: column;
+    }
+
+    .pengajar-profil-page .pengajar-profil-meta {
+        flex-direction: column;
+        gap: 11px;
+    }
+
+    .pengajar-profil-page .pengajar-profil-tab {
+        flex-direction: column;
+        text-align: center;
+        font-size: .7rem;
+    }
+
+    .pengajar-profil-page .pengajar-profil-save-btn,
+    .pengajar-profil-page .pengajar-profil-reset-btn {
+        width: 100%;
+    }
+}
+
+
+/* =========================================
+   NAVIGASI KEMBALI KE DASHBOARD
+========================================= */
+
+.pengajar-profil-page .kelas-detail-navigation {
+    display: flex;
+    align-items: center;
+    width: 100%;
+    margin-bottom: 20px;
+}
+
+.pengajar-profil-page .kelas-detail-back-button {
+    display: inline-flex;
+    align-items: center;
+    gap: 9px;
+    min-height: 40px;
+    padding: 9px 15px;
+
+    color: #1e40af;
+    background: #ffffff;
+    border: 1px solid #dbeafe;
+    border-radius: 9px;
+
+    font-size: 13px;
+    font-weight: 650;
+    text-decoration: none;
+
+    transition: all .2s ease;
+}
+
+.pengajar-profil-page .kelas-detail-back-button:hover {
+    color: #ffffff;
+    background: #1e40af;
+    border-color: #1e40af;
+}
+
+.pengajar-profil-page .kelas-detail-back-button svg {
+    flex-shrink: 0;
+}
+
+.pengajar-profil-page .kelas-detail-back-button:focus-visible {
+    outline: 3px solid rgba(59, 130, 246, .25);
+    outline-offset: 3px;
+}
+
+/* Pastikan elemen tersembunyi tidak muncul */
+.pengajar-profil-page [hidden] {
+    display: none !important;
+}
+

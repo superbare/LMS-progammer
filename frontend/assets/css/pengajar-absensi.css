@@ -1,0 +1,323 @@
+
+/*
+================================================================================
+LOKASI FILE : frontend/assets/css/pengajar-absensi.css
+GUNA FILE   : Styling khusus halaman absensi pengajar.
+              Mengikuti master layout LMS.
+================================================================================
+*/
+
+.pengajar-absensi-page {
+    background: #f5f7fb;
+}
+
+/* =========================================================
+   CARD
+========================================================= */
+
+.pengajar-absensi-page .lms-data-card {
+    background: #ffffff;
+    border: 1px solid #e8edf5;
+    border-radius: 14px;
+    box-shadow: 0 3px 14px rgba(15, 23, 42, 0.035);
+    overflow: hidden;
+}
+
+.pengajar-absensi-page .lms-card-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    padding: 20px 24px;
+    border-bottom: 1px solid #edf0f5;
+}
+
+.pengajar-absensi-page .lms-card-title {
+    color: #172b4d;
+    font-size: 1.05rem;
+    font-weight: 700;
+}
+
+.pengajar-absensi-page .lms-card-subtitle {
+    color: #8491a5;
+    font-size: 0.84rem;
+    line-height: 1.5;
+}
+
+.pengajar-absensi-page .absensi-card-icon {
+    width: 44px;
+    height: 44px;
+    flex: 0 0 44px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 12px;
+}
+
+.pengajar-absensi-page .absensi-icon-blue {
+    color: #2563eb;
+    background: #eff6ff;
+}
+
+.pengajar-absensi-page .absensi-icon-red {
+    color: #dc2626;
+    background: #fef2f2;
+}
+
+/* =========================================================
+   FORM
+========================================================= */
+
+.pengajar-absensi-page .form-field {
+    width: 100%;
+}
+
+.pengajar-absensi-page .form-field .form-label {
+    display: block;
+    margin-bottom: 8px;
+    color: #334155;
+    font-size: 0.88rem;
+}
+
+.pengajar-absensi-page .form-field .form-control,
+.pengajar-absensi-page .form-field .form-select {
+    min-height: 44px;
+    border: 1px solid #dce3ed;
+    border-radius: 8px;
+    color: #334155;
+    font-size: 0.9rem;
+    box-shadow: none;
+}
+
+.pengajar-absensi-page .form-field .form-control:focus,
+.pengajar-absensi-page .form-field .form-select:focus {
+    border-color: #5b8def;
+    box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.11);
+}
+
+.pengajar-absensi-page .absensi-form-footer {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 14px;
+    margin-top: 8px;
+}
+
+.pengajar-absensi-page .absensi-helper-text {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    margin: 0;
+    color: #8491a5;
+    font-size: 0.82rem;
+}
+
+.pengajar-absensi-page .absensi-helper-text svg {
+    flex: 0 0 16px;
+    color: #64748b;
+}
+
+.pengajar-absensi-page .absensi-note {
+    color: #8a96a8;
+    font-size: 0.78rem;
+    line-height: 1.6;
+}
+
+/* =========================================================
+   TOMBOL
+========================================================= */
+
+.pengajar-absensi-page .btn-lms-simpan {
+    min-height: 42px;
+    min-width: 155px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 10px 18px;
+    border: 0;
+    border-radius: 8px;
+    background: #2563eb;
+    color: #ffffff;
+    font-size: 0.88rem;
+    font-weight: 700;
+    transition: background 0.2s ease, transform 0.2s ease;
+}
+
+.pengajar-absensi-page .btn-lms-simpan:hover {
+    background: #1d4ed8;
+    color: #ffffff;
+}
+
+.pengajar-absensi-page .btn-lms-simpan:disabled {
+    cursor: not-allowed;
+    opacity: 0.65;
+}
+
+.pengajar-absensi-page .absensi-close-button {
+    min-height: 42px;
+    border-radius: 8px;
+}
+
+/* =========================================================
+   ALERT
+   Atribut hidden tetap dikendalikan JavaScript utama.
+========================================================= */
+
+.pengajar-absensi-page .alert[hidden],
+.pengajar-absensi-page #attendanceInfo[hidden] {
+    display: none !important;
+}
+
+.pengajar-absensi-page .alert:not([hidden]) {
+    display: block;
+    border-radius: 8px;
+    font-size: 0.88rem;
+}
+
+/* =========================================================
+   INFORMASI DAN STATISTIK
+========================================================= */
+
+.pengajar-absensi-page .absensi-info-panel {
+    background: #f8fafc;
+    border: 1px solid #e2e8f0;
+}
+
+.pengajar-absensi-page .absensi-info-title {
+    margin-bottom: 8px;
+    color: #2563eb;
+    font-size: 0.9rem;
+    font-weight: 700;
+}
+
+.pengajar-absensi-page .absensi-stat-title {
+    color: #15803d;
+}
+
+/* =========================================================
+   TABEL KEHADIRAN
+========================================================= */
+
+.pengajar-absensi-page .table-responsive {
+    width: 100%;
+    overflow-x: auto;
+    border: 1px solid #e8edf5;
+    border-radius: 10px;
+}
+
+.pengajar-absensi-page .lms-custom-table {
+    width: 100%;
+    min-width: 680px;
+    margin: 0;
+    border-collapse: collapse;
+    background: #ffffff;
+}
+
+.pengajar-absensi-page .lms-custom-table thead th {
+    padding: 14px 16px;
+    border-bottom: 1px solid #e8edf5;
+    background: #f8fafc;
+    color: #64748b;
+    font-size: 0.77rem;
+    font-weight: 700;
+    text-align: left;
+    white-space: nowrap;
+}
+
+.pengajar-absensi-page .lms-custom-table tbody td {
+    padding: 14px 16px;
+    border-bottom: 1px solid #edf1f6;
+    color: #475569;
+    font-size: 0.84rem;
+    vertical-align: middle;
+}
+
+.pengajar-absensi-page .lms-custom-table tbody tr:last-child td {
+    border-bottom: 0;
+}
+
+.pengajar-absensi-page .lms-custom-table tbody tr:hover {
+    background: #f8fafc;
+}
+
+/* =========================================================
+   LINK REKAP
+========================================================= */
+
+.pengajar-absensi-page .absensi-report-link {
+    border-radius: 8px;
+    white-space: nowrap;
+}
+
+/* =========================================================
+   RESPONSIVE
+========================================================= */
+
+@media (max-width: 767.98px) {
+    .pengajar-absensi-page .lms-card-header {
+        padding: 17px;
+    }
+
+    .pengajar-absensi-page .absensi-form-footer {
+        align-items: stretch;
+        flex-direction: column;
+    }
+
+    .pengajar-absensi-page .absensi-form-footer .btn-lms-simpan {
+        width: 100%;
+    }
+
+    .pengajar-absensi-page .absensi-helper-text {
+        align-items: flex-start;
+        line-height: 1.5;
+    }
+
+    .pengajar-absensi-page .absensi-attendance-header {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .pengajar-absensi-page .absensi-report-link {
+        width: 100%;
+        text-align: center;
+        padding: 9px 12px;
+    }
+
+    .pengajar-absensi-page .lms-body-area {
+        padding: 16px;
+    }
+
+    .pengajar-absensi-page .lms-card-title {
+        font-size: 0.98rem;
+    }
+}
+
+@media (max-width: 575.98px) {
+    .pengajar-absensi-page .lms-custom-table {
+        min-width: 620px;
+    }
+
+    .pengajar-absensi-page .absensi-card-icon {
+        width: 40px;
+        height: 40px;
+        flex-basis: 40px;
+    }
+}
+
+/* =========================================================
+   JUDUL HALAMAN
+========================================================= */
+
+.pengajar-absensi-page .lms-page-title {
+    color: #172b4d;
+    font-size: 1.65rem;
+    font-weight: 800;
+    letter-spacing: -0.4px;
+}
+
+.pengajar-absensi-page .lms-page-subtitle {
+    color: #8491a5;
+    font-size: 0.9rem;
+    line-height: 1.6;
+}

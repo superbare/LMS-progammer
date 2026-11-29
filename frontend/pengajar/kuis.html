@@ -1,119 +1,508 @@
-<!--
-================================================================================
-LOKASI FILE : frontend/pengajar/kuis.html
-GUNA FILE   : Daftar kuis pengajar + form buat kuis + publish.
-================================================================================
--->
+
 <!DOCTYPE html>
 <html lang="id">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="robots" content="noindex, nofollow">
-    <title>Kuis - Pengajar LMS</title>
+
+    <title>Kelola Kuis - Pengajar LMS</title>
+
+    <!-- Bootstrap 5 CSS Lokal -->
+    <link rel="stylesheet" href="../assets/bootstrap/css/bootstrap.min.css">
+
+    <!-- CSS Khusus Halaman Kelola Kuis -->
+    <link rel="stylesheet" href="../assets/css/pengajar-kuis.css">
 </head>
-<body>
 
-    <header>
-        <h1>Kelola Kuis</h1>
-        <p id="welcomeText">Memuat...</p>
-        <button type="button" id="logoutButton">Keluar</button>
-    </header>
+<body class="pengajar-kuis-page">
 
-    <nav>
-        <a href="dashboard.html">Dashboard</a>
-        <a href="materi.html">Materi</a>
-        <a href="tugas.html">Tugas</a>
-        <a href="absensi.html">Absensi</a>
-        <a href="kuis.html">Kuis</a>
-    </nav>
+    <div class="lms-app-wrapper">
 
-    <main>
-        <section>
-            <h2>Buat Kuis Baru</h2>
-            <div id="createKuisMessage" role="alert" aria-live="polite" hidden
-                 style="margin: 8px 0; padding: 10px; border: 1px solid #ccc;"></div>
+        <!-- SIDEBAR -->
+        <aside class="lms-sidebar" id="appSidebar">
+            <div class="lms-sidebar-stars"></div>
 
-            <form id="createKuisForm" novalidate>
-                <div>
-                    <label for="kuisKelas">Kelas</label><br>
-                    <select id="kuisKelas" required>
-                        <option value="">-- Memuat kelas --</option>
-                    </select>
+            <div class="lms-sidebar-inner">
+
+                <!-- Profil Pengajar -->
+                <a href="profil.html" class="lms-sidebar-user">
+                    <div class="lms-sidebar-avatar">
+                        <svg width="24" height="24" viewBox="0 0 24 24"
+                            fill="none" stroke="currentColor" stroke-width="2"
+                            stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/>
+                            <circle cx="12" cy="7" r="4"/>
+                        </svg>
+                    </div>
+
+                    <div class="lms-sidebar-userinfo">
+                        <p class="lms-sidebar-username" id="welcomeText">Memuat...</p>
+                        <p class="lms-sidebar-role">Pengajar LMS</p>
+                    </div>
+                </a>
+
+                <!-- Navigasi -->
+                <nav>
+                    <ul class="lms-sidebar-nav">
+
+                        <li>
+                            <a href="dashboard.html" class="lms-sidebar-link">
+                                <span class="lms-sidebar-icon">
+                                    <svg width="18" height="18" viewBox="0 0 24 24"
+                                        fill="none" stroke="currentColor" stroke-width="2"
+                                        stroke-linecap="round" stroke-linejoin="round">
+                                        <rect width="7" height="9" x="3" y="3" rx="1"/>
+                                        <rect width="7" height="5" x="14" y="3" rx="1"/>
+                                        <rect width="7" height="9" x="14" y="12" rx="1"/>
+                                        <rect width="7" height="5" x="3" y="16" rx="1"/>
+                                    </svg>
+                                </span>
+                                <span>Dashboard</span>
+                            </a>
+                        </li>
+
+                        <li>
+                            <a href="materi.html" class="lms-sidebar-link">
+                                <span class="lms-sidebar-icon">
+                                    <svg width="18" height="18" viewBox="0 0 24 24"
+                                        fill="none" stroke="currentColor" stroke-width="2"
+                                        stroke-linecap="round" stroke-linejoin="round">
+                                        <path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1-2.5-2.5Z"/>
+                                        <path d="M6 6h10"/>
+                                        <path d="M6 10h10"/>
+                                    </svg>
+                                </span>
+                                <span>Materi</span>
+                            </a>
+                        </li>
+
+                        <li>
+                            <a href="tugas.html" class="lms-sidebar-link">
+                                <span class="lms-sidebar-icon">
+                                    <svg width="18" height="18" viewBox="0 0 24 24"
+                                        fill="none" stroke="currentColor" stroke-width="2"
+                                        stroke-linecap="round" stroke-linejoin="round">
+                                        <path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/>
+                                        <path d="M15 2H9a1 1 0 0 0-1 1v2a1 1 0 0 0 1 1h6a1 1 0 0 0 1-1V3a1 1 0 0 0-1-1Z"/>
+                                        <path d="M9 11h6"/>
+                                        <path d="M9 15h4"/>
+                                    </svg>
+                                </span>
+                                <span>Tugas</span>
+                            </a>
+                        </li>
+
+                        <li>
+                            <a href="kuis.html" class="lms-sidebar-link active" aria-current="page">
+                                <span class="lms-sidebar-icon">
+                                    <svg width="18" height="18" viewBox="0 0 24 24"
+                                        fill="none" stroke="currentColor" stroke-width="2"
+                                        stroke-linecap="round" stroke-linejoin="round">
+                                        <rect width="18" height="18" x="3" y="3" rx="2"/>
+                                        <path d="m9 12 2 2 4-4"/>
+                                    </svg>
+                                </span>
+                                <span>Kuis</span>
+                            </a>
+                        </li>
+
+                        <li>
+                            <a href="absensi.html" class="lms-sidebar-link">
+                                <span class="lms-sidebar-icon">
+                                    <svg width="18" height="18" viewBox="0 0 24 24"
+                                        fill="none" stroke="currentColor" stroke-width="2"
+                                        stroke-linecap="round" stroke-linejoin="round">
+                                        <rect width="18" height="18" x="3" y="4" rx="2"/>
+                                        <line x1="16" x2="16" y1="2" y2="6"/>
+                                        <line x1="8" x2="8" y1="2" y2="6"/>
+                                        <line x1="3" x2="21" y1="10" y2="10"/>
+                                    </svg>
+                                </span>
+                                <span>Absensi</span>
+                            </a>
+                        </li>
+
+                    </ul>
+                </nav>
+
+                <!-- Logout -->
+                <div class="lms-sidebar-footer">
+                    <button type="button" class="lms-logout-btn" id="openLogoutModal">
+                        <svg width="18" height="18" viewBox="0 0 24 24"
+                            fill="none" stroke="currentColor" stroke-width="2"
+                            stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/>
+                            <polyline points="16 17 21 12 16 7"/>
+                            <line x1="21" y1="12" x2="9" y2="12"/>
+                        </svg>
+                        <span>Keluar</span>
+                    </button>
+
+                    <!-- Tombol logout asli untuk JavaScript utama -->
+                    <button type="button" id="logoutButton" class="d-none">
+                        Keluar
+                    </button>
                 </div>
-                <br>
-                <div>
-                    <label for="kuisJudul">Judul</label><br>
-                    <input type="text" id="kuisJudul" required maxlength="200" autocomplete="off">
-                </div>
-                <br>
-                <div>
-                    <label for="kuisDeskripsi">Deskripsi (opsional)</label><br>
-                    <textarea id="kuisDeskripsi" rows="2" maxlength="5000"></textarea>
-                </div>
-                <br>
-                <div>
-                    <label for="kuisDurasi">Durasi (menit)</label><br>
-                    <input type="number" id="kuisDurasi" required min="1" max="600" value="30">
-                </div>
-                <br>
-                <div>
-                    <label for="kuisWaktuMulai">Waktu mulai (opsional)</label><br>
-                    <input type="datetime-local" id="kuisWaktuMulai">
-                </div>
-                <br>
-                <div>
-                    <label for="kuisWaktuSelesai">Waktu selesai (opsional)</label><br>
-                    <input type="datetime-local" id="kuisWaktuSelesai">
-                </div>
-                <br>
-                <button type="submit" id="createKuisButton">Simpan sebagai Draft</button>
-            </form>
-        </section>
 
-        <hr>
-
-        <section>
-            <h2>Daftar Kuis</h2>
-            <div id="kuisListMessage" role="alert" aria-live="polite" hidden
-                 style="margin: 8px 0; padding: 10px; border: 1px solid #ccc;"></div>
-
-            <div>
-                <label for="filterKelasKuis">Filter Kelas</label>
-                <select id="filterKelasKuis">
-                    <option value="">Semua kelas</option>
-                </select>
             </div>
-            <br>
+        </aside>
 
-            <table border="1" cellpadding="6" cellspacing="0">
-                <thead>
-                    <tr>
-                        <th>No</th>
-                        <th>Judul</th>
-                        <th>Kelas</th>
-                        <th>Durasi</th>
-                        <th>Status</th>
-                        <th>Soal</th>
-                        <th>Aksi</th>
-                    </tr>
-                </thead>
-                <tbody id="kuisTableBody">
-                    <tr>
-                        <td colspan="7">Memuat data...</td>
-                    </tr>
-                </tbody>
-            </table>
-        </section>
-    </main>
+        <!-- OVERLAY SIDEBAR MOBILE -->
+        <div class="sidebar-overlay" id="sidebarOverlay"></div>
 
+        <!-- AREA KONTEN -->
+        <div class="lms-main-content">
+
+            <!-- TOPBAR -->
+            <header class="lms-topbar">
+
+                <div class="lms-topbar-left">
+                    <button type="button" class="lms-menu-toggle"
+                        id="menuToggle" aria-label="Buka menu navigasi"
+                        aria-controls="appSidebar" aria-expanded="false">
+                        <svg width="24" height="24" viewBox="0 0 24 24"
+                            fill="none" stroke="currentColor" stroke-width="2"
+                            stroke-linecap="round" stroke-linejoin="round">
+                            <line x1="4" x2="20" y1="12" y2="12"/>
+                            <line x1="4" x2="20" y1="6" y2="6"/>
+                            <line x1="4" x2="20" y1="18" y2="18"/>
+                        </svg>
+                    </button>
+
+                    <span class="lms-topbar-meta">
+                        Kelola Kuis Daring &bull; Portal Pengajar LMS
+                    </span>
+                </div>
+
+                <div class="lms-topbar-right">
+                    <a href="profil.html" class="lms-topbar-avatar"
+                        title="Lihat Profil" aria-label="Lihat Profil">
+                        <svg width="22" height="22" viewBox="0 0 24 24"
+                            fill="none" stroke="currentColor" stroke-width="2"
+                            stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/>
+                            <circle cx="12" cy="7" r="4"/>
+                        </svg>
+                    </a>
+                </div>
+
+            </header>
+
+            <!-- KONTEN UTAMA -->
+            <main class="lms-body-area">
+
+                <!-- JUDUL HALAMAN -->
+                <div class="kuis-page-heading">
+                    <h1 class="lms-page-title mb-1">Kelola Kuis</h1>
+                    <p class="lms-page-subtitle">
+                        Rancang kuis online, tentukan batas waktu pengerjaan,
+                        dan publikasikan untuk siswa.
+                    </p>
+                </div>
+
+                <div class="row g-4">
+
+                    <!-- KOLOM KIRI -->
+                    <div class="col-lg-8">
+
+                        <!-- FORM BUAT KUIS -->
+                        <section class="lms-data-card mb-4">
+
+                            <div class="lms-card-header">
+                                <h2 class="lms-card-title mb-1">Buat Kuis Baru</h2>
+                                <p class="lms-card-subtitle text-muted mb-0">
+                                    Isi parameter kuis, durasi, dan jadwal pengerjaan.
+                                </p>
+                            </div>
+
+                            <div id="createKuisMessage"
+                                class="alert mx-3 mt-3"
+                                role="alert" aria-live="polite" hidden></div>
+
+                            <div class="kuis-form-content">
+                                <form id="createKuisForm" novalidate>
+
+                                    <div class="form-field mb-3">
+                                        <label for="kuisJudul" class="form-label fw-bold">
+                                            Judul Kuis <span class="text-danger">*</span>
+                                        </label>
+
+                                        <input
+                                            type="text"
+                                            id="kuisJudul"
+                                            required
+                                            maxlength="200"
+                                            autocomplete="off"
+                                            placeholder="Contoh: Kuis Menghitung Nilai Sudut Istimewa"
+                                            class="form-control">
+                                    </div>
+
+                                    <div class="row g-3 mb-3">
+
+                                        <div class="col-md-6">
+                                            <div class="form-field">
+                                                <label for="kuisKelas" class="form-label fw-bold">
+                                                    Kelas <span class="text-danger">*</span>
+                                                </label>
+
+                                                <select id="kuisKelas" required class="form-select">
+                                                    <option value="">-- Memuat kelas --</option>
+                                                </select>
+                                            </div>
+                                        </div>
+
+                                        <div class="col-md-6">
+                                            <div class="form-field">
+                                                <label for="kuisDurasi" class="form-label fw-bold">
+                                                    Durasi Pengerjaan (Menit)
+                                                    <span class="text-danger">*</span>
+                                                </label>
+
+                                                <input
+                                                    type="number"
+                                                    id="kuisDurasi"
+                                                    required
+                                                    min="1"
+                                                    max="600"
+                                                    value="30"
+                                                    class="form-control">
+                                            </div>
+                                        </div>
+
+                                    </div>
+
+                                    <div class="row g-3 mb-3">
+
+                                        <div class="col-md-6">
+                                            <div class="form-field">
+                                                <label for="kuisWaktuMulai" class="form-label fw-bold">
+                                                    Waktu Mulai (Opsional)
+                                                </label>
+
+                                                <input
+                                                    type="datetime-local"
+                                                    id="kuisWaktuMulai"
+                                                    class="form-control">
+                                            </div>
+                                        </div>
+
+                                        <div class="col-md-6">
+                                            <div class="form-field">
+                                                <label for="kuisWaktuSelesai" class="form-label fw-bold">
+                                                    Waktu Selesai (Opsional)
+                                                </label>
+
+                                                <input
+                                                    type="datetime-local"
+                                                    id="kuisWaktuSelesai"
+                                                    class="form-control">
+                                            </div>
+                                        </div>
+
+                                    </div>
+
+                                    <div class="form-field mb-4">
+                                        <label for="kuisDeskripsi" class="form-label fw-bold">
+                                            Deskripsi & Petunjuk Kuis (Opsional)
+                                        </label>
+
+                                        <textarea
+                                            id="kuisDeskripsi"
+                                            rows="3"
+                                            maxlength="5000"
+                                            placeholder="Petunjuk teknis pengerjaan bagi siswa..."
+                                            class="form-control"></textarea>
+                                    </div>
+
+                                    <div class="kuis-form-actions">
+                                        <button type="submit" id="createKuisButton"
+                                            class="btn-lms-simpan">
+                                            Simpan sebagai Draft
+                                        </button>
+                                    </div>
+
+                                </form>
+                            </div>
+
+                        </section>
+
+                        <!-- DAFTAR KUIS -->
+                        <section class="lms-data-card">
+
+                            <div class="lms-card-header">
+                                <h2 class="lms-card-title mb-1">Daftar Kuis</h2>
+                                <p class="lms-card-subtitle text-muted mb-0">
+                                    Kelola kuis yang telah dibuat. Anda dapat
+                                    mengatur soal, mempublikasikan, atau menghapus kuis.
+                                </p>
+                            </div>
+
+                            <div id="kuisListMessage"
+                                class="alert mx-3 mt-3"
+                                role="alert" aria-live="polite" hidden></div>
+
+                            <div class="table-responsive kuis-table-wrapper">
+                                <table class="lms-custom-table">
+                                    <thead>
+                                        <tr>
+                                            <th style="width: 55px;">No</th>
+                                            <th>Judul Kuis</th>
+                                            <th>Kelas</th>
+                                            <th>Durasi</th>
+                                            <th>Status</th>
+                                            <th>Soal</th>
+                                            <th class="kuis-action-heading">Aksi</th>
+                                        </tr>
+                                    </thead>
+
+                                    <tbody id="kuisTableBody">
+                                        <tr>
+                                            <td colspan="7" class="text-center py-4 text-muted">
+                                                Memuat daftar kuis daring...
+                                            </td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+
+                        </section>
+
+                    </div>
+
+                    <!-- KOLOM KANAN -->
+                    <div class="col-lg-4">
+
+                        <!-- FILTER KELAS -->
+                        <section class="lms-widget-card mb-4">
+
+                            <h3 class="lms-widget-title">
+                                <svg width="18" height="18" viewBox="0 0 24 24"
+                                    fill="none" stroke="currentColor" stroke-width="2"
+                                    stroke-linecap="round" stroke-linejoin="round">
+                                    <polygon points="22 3 2 3 10 12.46 10 19 14 21 14 12.46 22 3"/>
+                                </svg>
+                                Filter Kelas
+                            </h3>
+
+                            <div>
+                                <label for="filterKelasKuis"
+                                    class="form-label text-muted small fw-semibold">
+                                    Pilih Kelas
+                                </label>
+
+                                <select id="filterKelasKuis" class="form-select">
+                                    <option value="">Semua kelas</option>
+                                </select>
+                            </div>
+
+                        </section>
+
+                        <!-- TIPS KUIS -->
+                        <section class="lms-widget-card mb-4">
+
+                            <h3 class="lms-widget-title">
+                                <svg width="18" height="18" viewBox="0 0 24 24"
+                                    fill="none" stroke="#2563eb" stroke-width="2"
+                                    stroke-linecap="round" stroke-linejoin="round">
+                                    <circle cx="12" cy="12" r="10"/>
+                                    <line x1="12" x2="12" y1="8" y2="12"/>
+                                    <line x1="12" x2="12.01" y1="16" y2="16"/>
+                                </svg>
+                                Tips Kuis Online
+                            </h3>
+
+                            <div class="lms-tips-box">
+                                <ul class="lms-tips-list">
+                                    <li>Pastikan judul kuis mudah dipahami siswa.</li>
+                                    <li>Sesuaikan durasi dengan jumlah soal.</li>
+                                    <li>Periksa kelas tujuan sebelum menyimpan kuis.</li>
+                                    <li>Perhatikan jadwal mulai dan selesai sebelum memublikasikan kuis.</li>
+                                </ul>
+                            </div>
+
+                        </section>
+
+                        <!-- INFORMASI -->
+                        <section class="lms-widget-card">
+
+                            <h3 class="lms-widget-title">
+                                <svg width="18" height="18" viewBox="0 0 24 24"
+                                    fill="none" stroke="currentColor" stroke-width="2"
+                                    stroke-linecap="round" stroke-linejoin="round">
+                                    <circle cx="12" cy="12" r="10"/>
+                                    <path d="M12 16v-4"/>
+                                    <path d="M12 8h.01"/>
+                                </svg>
+                                Informasi Pengelolaan
+                            </h3>
+
+                            <p class="kuis-info-text">
+                                Gunakan daftar kuis untuk memantau kuis yang telah
+                                dibuat dan melakukan tindakan sesuai kebutuhan.
+                            </p>
+
+                        </section>
+
+                    </div>
+
+                </div>
+
+            </main>
+
+        </div>
+
+    </div>
+
+    <!-- MODAL KONFIRMASI LOGOUT -->
+    <div class="lms-modal-backdrop" id="logoutModalBackdrop"
+        role="dialog" aria-modal="true" aria-labelledby="logoutModalTitle"
+        aria-describedby="logoutModalDescription">
+
+        <div class="lms-modal-card">
+
+            <div class="lms-modal-icon">
+                <svg width="28" height="28" viewBox="0 0 24 24"
+                    fill="none" stroke="currentColor" stroke-width="2"
+                    stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/>
+                    <polyline points="16 17 21 12 16 7"/>
+                    <line x1="21" y1="12" x2="9" y2="12"/>
+                </svg>
+            </div>
+
+            <h3 class="lms-modal-title" id="logoutModalTitle">
+                Konfirmasi Keluar
+            </h3>
+
+            <p class="lms-modal-desc" id="logoutModalDescription">
+                Apakah Anda yakin ingin keluar dari akun Pengajar LMS?
+            </p>
+
+            <div class="lms-modal-buttons">
+                <button type="button" class="btn-modal-cancel" id="btnBatalLogout">
+                    Batal
+                </button>
+
+                <button type="button" class="btn-modal-confirm" id="btnKonfirmasiLogout">
+                    Ya, Keluar
+                </button>
+            </div>
+
+        </div>
+    </div>
+
+    <!-- JAVASCRIPT UTAMA LMS: URUTAN ASLI DIPERTAHANKAN -->
     <script src="../assets/js/api.js"></script>
     <script src="../assets/js/auth.js"></script>
     <script src="../assets/js/pengajar-common.js"></script>
     <script src="../assets/js/pengajar-kuis-list.js"></script>
     <script src="../assets/js/pengajar-kuis-create.js"></script>
     <script src="../assets/js/pengajar-kuis-publish.js"></script>
-       
     <script src="../assets/js/pengajar-kuis-delete.js"></script>
+
+    <!-- JavaScript Khusus Efek Tampilan -->
+    <script src="../assets/js_style/pengajar-kuis-style.js"></script>
+
 </body>
 </html>

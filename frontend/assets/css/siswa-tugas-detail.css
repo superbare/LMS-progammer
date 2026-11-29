@@ -1,0 +1,808 @@
+
+/* ==========================================================================
+   LMS SISWA - DETAIL TUGAS
+   Lokasi: frontend/assets/css/siswa-tugas-detail.css
+   Tema: Navy Blue / White / Modern Dashboard
+   ========================================================================== */
+
+.siswa-tugas-detail-page {
+    --tugas-primary: #0878e8;
+    --tugas-primary-dark: #075fc0;
+    --tugas-navy: #102a5c;
+    --tugas-text: #172b4d;
+    --tugas-muted: #64748b;
+    --tugas-border: #e2e8f0;
+    --tugas-surface: #ffffff;
+    --tugas-background: #f4f7fb;
+
+    min-height: 100vh;
+    background: var(--tugas-background);
+    color: var(--tugas-text);
+    font-family: inherit;
+}
+
+.siswa-tugas-detail-page *,
+.siswa-tugas-detail-page *::before,
+.siswa-tugas-detail-page *::after {
+    box-sizing: border-box;
+}
+
+.siswa-tugas-detail-page [hidden] {
+    display: none !important;
+}
+
+.siswa-tugas-wrapper {
+    width: 100%;
+    max-width: 1440px;
+    min-height: 100vh;
+    margin: 0 auto;
+    padding: 0 2.5rem;
+    display: flex;
+    flex-direction: column;
+}
+
+/* ==========================================================================
+   1. HEADER
+   ========================================================================== */
+
+.siswa-tugas-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 20px;
+    padding: 2rem 0 1.5rem;
+    border-bottom: 1px solid #e3eaf3;
+}
+
+.siswa-tugas-header-info {
+    min-width: 0;
+}
+
+.siswa-tugas-eyebrow,
+.siswa-tugas-section-label {
+    display: block;
+    color: var(--tugas-primary);
+    font-size: 0.72rem;
+    font-weight: 800;
+    letter-spacing: 1.1px;
+    margin-bottom: 0.45rem;
+}
+
+.siswa-tugas-header h1 {
+    color: var(--tugas-navy);
+    font-size: 1.65rem;
+    font-weight: 800;
+    margin: 0 0 0.35rem;
+}
+
+.siswa-tugas-header p {
+    color: var(--tugas-muted);
+    font-size: 0.88rem;
+    margin: 0;
+}
+
+.siswa-tugas-logout {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 9px;
+    padding: 0.7rem 1.15rem;
+    border: 1px solid #fecaca;
+    border-radius: 9px;
+    background: #fff;
+    color: #dc2626;
+    font-size: 0.88rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition: 0.2s ease;
+    flex-shrink: 0;
+}
+
+.siswa-tugas-logout:hover {
+    background: #fef2f2;
+    border-color: #f87171;
+    color: #b91c1c;
+}
+
+/* ==========================================================================
+   2. NAVIGASI
+   ========================================================================== */
+
+.siswa-tugas-navigation {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px;
+    padding: 1.35rem 0;
+    color: var(--tugas-muted);
+    font-size: 0.87rem;
+}
+
+.siswa-tugas-navigation a {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    color: #64748b;
+    text-decoration: none;
+    font-weight: 600;
+    transition: color 0.2s ease;
+}
+
+.siswa-tugas-navigation a:hover {
+    color: var(--tugas-primary);
+}
+
+.siswa-tugas-back-dashboard {
+    color: var(--tugas-primary) !important;
+}
+
+.siswa-tugas-nav-separator {
+    color: #cbd5e1;
+}
+
+.siswa-tugas-nav-active {
+    color: var(--tugas-navy);
+    font-weight: 700;
+}
+
+/* ==========================================================================
+   3. MAIN CONTENT
+   ========================================================================== */
+
+.siswa-tugas-main {
+    width: 100%;
+    max-width: 1050px;
+    margin: 0 auto;
+    flex: 1;
+}
+
+.siswa-tugas-detail-card,
+.siswa-tugas-submit-card {
+    background: var(--tugas-surface);
+    border: 1px solid var(--tugas-border);
+    border-radius: 15px;
+    padding: 2rem;
+    box-shadow: 0 4px 18px rgba(15, 42, 84, 0.045);
+    margin-bottom: 1.5rem;
+}
+
+/* ==========================================================================
+   4. JUDUL DETAIL TUGAS
+   ========================================================================== */
+
+.siswa-tugas-card-heading,
+.siswa-tugas-submit-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 20px;
+    padding-bottom: 1.5rem;
+    border-bottom: 1px solid #edf1f6;
+    margin-bottom: 1.5rem;
+}
+
+.siswa-tugas-card-heading h2,
+.siswa-tugas-submit-heading h2 {
+    color: var(--tugas-navy);
+    font-size: 1.45rem;
+    font-weight: 800;
+    line-height: 1.4;
+    margin: 0;
+    overflow-wrap: anywhere;
+}
+
+.siswa-tugas-heading-icon,
+.siswa-tugas-submit-icon {
+    width: 52px;
+    height: 52px;
+    border-radius: 12px;
+    background: #eaf4ff;
+    color: var(--tugas-primary);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+}
+
+/* ==========================================================================
+   5. META INFORMATION
+   ========================================================================== */
+
+.siswa-tugas-meta-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1rem;
+    margin-bottom: 1.25rem;
+}
+
+.siswa-tugas-meta-item {
+    display: flex;
+    align-items: center;
+    gap: 13px;
+    min-width: 0;
+    padding: 1rem;
+    border: 1px solid #e8edf4;
+    border-radius: 10px;
+    background: #fbfcfe;
+}
+
+.siswa-tugas-meta-icon {
+    width: 40px;
+    height: 40px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 9px;
+    background: #eaf4ff;
+    color: var(--tugas-primary);
+    flex-shrink: 0;
+}
+
+.siswa-tugas-deadline-icon {
+    background: #fff7ed;
+    color: #ea580c;
+}
+
+.siswa-tugas-meta-item > div:last-child {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+    gap: 4px;
+}
+
+.siswa-tugas-meta-label {
+    color: var(--tugas-muted);
+    font-size: 0.78rem;
+    font-weight: 500;
+}
+
+.siswa-tugas-meta-item strong {
+    color: var(--tugas-text);
+    font-size: 0.9rem;
+    font-weight: 700;
+    overflow-wrap: anywhere;
+}
+
+/* ==========================================================================
+   6. STATUS TUGAS
+   ========================================================================== */
+
+.siswa-tugas-status-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+    padding: 1rem 1.15rem;
+    border-radius: 10px;
+    background: #f0fdf4;
+    border: 1px solid #dcfce7;
+}
+
+.siswa-tugas-status-info {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    color: #475569;
+    font-size: 0.88rem;
+    font-weight: 600;
+}
+
+.siswa-tugas-status-dot {
+    width: 9px;
+    height: 9px;
+    border-radius: 50%;
+    background: #22c55e;
+    box-shadow: 0 0 0 4px rgba(34, 197, 94, 0.12);
+    flex-shrink: 0;
+}
+
+.siswa-tugas-status-row > strong {
+    color: #15803d;
+    font-size: 0.88rem;
+    font-weight: 800;
+    text-align: right;
+    overflow-wrap: anywhere;
+}
+
+/* ==========================================================================
+   7. PEMISAH DAN BAGIAN KONTEN
+   ========================================================================== */
+
+.siswa-tugas-content-divider {
+    height: 1px;
+    width: 100%;
+    background: #edf1f6;
+    margin: 1.7rem 0;
+}
+
+.siswa-tugas-content-section {
+    margin-bottom: 1.7rem;
+}
+
+.siswa-tugas-content-section:last-child {
+    margin-bottom: 0;
+}
+
+.siswa-tugas-content-title {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 0.9rem;
+}
+
+.siswa-tugas-content-title-icon {
+    width: 35px;
+    height: 35px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 8px;
+    background: #eaf4ff;
+    color: var(--tugas-primary);
+    flex-shrink: 0;
+}
+
+.siswa-tugas-file-title-icon {
+    background: #fff1f2;
+    color: #dc2626;
+}
+
+.siswa-tugas-submission-title-icon {
+    background: #ecfdf5;
+    color: #059669;
+}
+
+.siswa-tugas-content-title h3 {
+    color: var(--tugas-navy);
+    font-size: 1rem;
+    font-weight: 750;
+    margin: 0;
+}
+
+/* ==========================================================================
+   8. DESKRIPSI TUGAS
+   ========================================================================== */
+
+.siswa-tugas-description {
+    padding: 1rem 1.15rem;
+    border-radius: 9px;
+    background: #f8fafc;
+    border: 1px solid #edf1f6;
+    color: #475569;
+    font-size: 0.91rem;
+    line-height: 1.8;
+    overflow-wrap: anywhere;
+    white-space: pre-wrap;
+}
+
+/* ==========================================================================
+   9. LAMPIRAN SOAL
+   ========================================================================== */
+
+.siswa-tugas-attachment {
+    min-width: 0;
+    color: #475569;
+    font-size: 0.9rem;
+    overflow-wrap: anywhere;
+}
+
+.siswa-tugas-attachment a {
+    color: var(--tugas-primary);
+    font-weight: 600;
+    text-decoration: none;
+}
+
+.siswa-tugas-attachment a:hover {
+    color: var(--tugas-primary-dark);
+    text-decoration: underline;
+}
+
+.siswa-tugas-attachment .lms-file-soal-card {
+    max-width: 100%;
+}
+
+/* ==========================================================================
+   10. PENGUMPULAN SAYA
+   ========================================================================== */
+
+.siswa-tugas-submission-section {
+    padding: 1.25rem;
+    background: #fbfdff;
+    border: 1px solid #e5edf7;
+    border-radius: 11px;
+}
+
+.siswa-tugas-submission-content {
+    min-width: 0;
+    color: #475569;
+    font-size: 0.9rem;
+    line-height: 1.7;
+    overflow-wrap: anywhere;
+}
+
+.siswa-tugas-submission-content a {
+    color: var(--tugas-primary);
+    font-weight: 600;
+    text-decoration: none;
+}
+
+.siswa-tugas-submission-content a:hover {
+    text-decoration: underline;
+}
+
+/* ==========================================================================
+   11. FORM PENGUMPULAN
+   ========================================================================== */
+
+.siswa-tugas-submit-card {
+    border-top: 4px solid var(--tugas-primary);
+}
+
+.siswa-tugas-submit-heading {
+    align-items: center;
+}
+
+.siswa-tugas-submit-heading p {
+    color: var(--tugas-muted);
+    font-size: 0.88rem;
+    line-height: 1.6;
+    margin: 0.5rem 0 0;
+}
+
+.siswa-tugas-upload-form {
+    display: flex;
+    flex-direction: column;
+    gap: 1.35rem;
+}
+
+.siswa-tugas-form-field {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    min-width: 0;
+}
+
+.siswa-tugas-form-field > label {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 8px;
+    color: var(--tugas-navy);
+    font-size: 0.9rem;
+    font-weight: 700;
+}
+
+.siswa-tugas-optional-label {
+    padding: 3px 8px;
+    border-radius: 5px;
+    background: #f1f5f9;
+    color: #64748b;
+    font-size: 0.7rem;
+    font-weight: 600;
+}
+
+.siswa-tugas-form-field textarea {
+    width: 100%;
+    min-height: 135px;
+    padding: 13px 15px;
+    border: 1px solid #cbd5e1;
+    border-radius: 9px;
+    outline: none;
+    background: #fff;
+    color: var(--tugas-text);
+    font: inherit;
+    font-size: 0.9rem;
+    line-height: 1.7;
+    resize: vertical;
+    transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.siswa-tugas-form-field textarea:focus {
+    border-color: var(--tugas-primary);
+    box-shadow: 0 0 0 3px rgba(8, 120, 232, 0.11);
+}
+
+.siswa-tugas-form-field textarea::placeholder {
+    color: #94a3b8;
+}
+
+.siswa-tugas-file-input-wrap {
+    padding: 1rem;
+    border: 1px dashed #a9bfd8;
+    border-radius: 9px;
+    background: #f8fbff;
+}
+
+.siswa-tugas-file-input-wrap input[type="file"] {
+    width: 100%;
+    max-width: 100%;
+    color: #475569;
+    font-size: 0.86rem;
+}
+
+.siswa-tugas-file-input-wrap input[type="file"]::file-selector-button {
+    padding: 0.55rem 0.9rem;
+    margin-right: 12px;
+    border: 1px solid #bfdbfe;
+    border-radius: 7px;
+    background: #eaf4ff;
+    color: #075fc0;
+    font-weight: 700;
+    cursor: pointer;
+    transition: 0.2s ease;
+}
+
+.siswa-tugas-file-input-wrap input[type="file"]::file-selector-button:hover {
+    background: #dbeafe;
+}
+
+.siswa-tugas-field-hint {
+    color: #94a3b8;
+    font-size: 0.77rem;
+    line-height: 1.5;
+}
+
+/* ==========================================================================
+   12. CATATAN PENGUMPULAN
+   ========================================================================== */
+
+.siswa-tugas-submit-note {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    padding: 0.9rem 1rem;
+    border-radius: 9px;
+    background: #eff6ff;
+    color: #1d4ed8;
+}
+
+.siswa-tugas-submit-note svg {
+    flex-shrink: 0;
+    margin-top: 2px;
+}
+
+.siswa-tugas-submit-note p {
+    margin: 0;
+    font-size: 0.81rem;
+    line-height: 1.65;
+}
+
+/* ==========================================================================
+   13. TOMBOL KIRIM
+   ========================================================================== */
+
+.siswa-tugas-submit-actions {
+    display: flex;
+    justify-content: flex-end;
+    padding-top: 1.25rem;
+    border-top: 1px solid #edf1f6;
+}
+
+.siswa-tugas-submit-actions button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 9px;
+    min-height: 45px;
+    padding: 0.75rem 1.5rem;
+    border: none;
+    border-radius: 9px;
+    background: var(--tugas-primary);
+    color: #fff;
+    font-size: 0.9rem;
+    font-weight: 750;
+    cursor: pointer;
+    transition: background 0.2s ease, transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.siswa-tugas-submit-actions button:hover {
+    background: var(--tugas-primary-dark);
+    box-shadow: 0 5px 14px rgba(8, 120, 232, 0.2);
+    transform: translateY(-1px);
+}
+
+.siswa-tugas-submit-actions button:disabled {
+    opacity: 0.65;
+    cursor: not-allowed;
+    transform: none;
+    box-shadow: none;
+}
+
+/* ==========================================================================
+   14. PESAN SISTEM
+   ========================================================================== */
+
+.siswa-tugas-page-message,
+.siswa-tugas-upload-message {
+    margin-bottom: 1.25rem;
+    overflow-wrap: anywhere;
+}
+
+/* ==========================================================================
+   15. FOOTER
+   ========================================================================== */
+
+.siswa-tugas-footer {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+    padding: 1.5rem 0;
+    margin-top: 1rem;
+    border-top: 1px solid #e3eaf3;
+    color: #94a3b8;
+    font-size: 0.78rem;
+}
+
+/* ==========================================================================
+   16. RESPONSIVE TABLET
+   ========================================================================== */
+
+@media (max-width: 768px) {
+    .siswa-tugas-wrapper {
+        padding: 0 1.25rem;
+    }
+
+    .siswa-tugas-header {
+        padding-top: 1.5rem;
+    }
+
+    .siswa-tugas-header h1 {
+        font-size: 1.45rem;
+    }
+
+    .siswa-tugas-detail-card,
+    .siswa-tugas-submit-card {
+        padding: 1.5rem;
+    }
+
+    .siswa-tugas-card-heading h2,
+    .siswa-tugas-submit-heading h2 {
+        font-size: 1.25rem;
+    }
+}
+
+/* ==========================================================================
+   17. RESPONSIVE MOBILE
+   ========================================================================== */
+
+@media (max-width: 575.98px) {
+    .siswa-tugas-wrapper {
+        padding: 0 1rem;
+    }
+
+    .siswa-tugas-header {
+        align-items: flex-start;
+        padding: 1.25rem 0;
+    }
+
+    .siswa-tugas-header h1 {
+        font-size: 1.25rem;
+    }
+
+    .siswa-tugas-header p {
+        font-size: 0.8rem;
+    }
+
+    .siswa-tugas-eyebrow {
+        font-size: 0.65rem;
+    }
+
+    .siswa-tugas-logout {
+        padding: 0.6rem 0.75rem;
+        font-size: 0.8rem;
+    }
+
+    .siswa-tugas-logout svg {
+        width: 16px;
+        height: 16px;
+    }
+
+    .siswa-tugas-navigation {
+        gap: 7px;
+        padding: 1rem 0;
+        font-size: 0.79rem;
+    }
+
+    .siswa-tugas-detail-card,
+    .siswa-tugas-submit-card {
+        padding: 1.15rem;
+        border-radius: 12px;
+    }
+
+    .siswa-tugas-card-heading,
+    .siswa-tugas-submit-heading {
+        gap: 10px;
+        padding-bottom: 1.15rem;
+        margin-bottom: 1.15rem;
+    }
+
+    .siswa-tugas-card-heading h2,
+    .siswa-tugas-submit-heading h2 {
+        font-size: 1.1rem;
+    }
+
+    .siswa-tugas-heading-icon,
+    .siswa-tugas-submit-icon {
+        width: 42px;
+        height: 42px;
+    }
+
+    .siswa-tugas-meta-grid {
+        grid-template-columns: 1fr;
+        gap: 0.7rem;
+    }
+
+    .siswa-tugas-meta-item {
+        padding: 0.8rem;
+    }
+
+    .siswa-tugas-status-row {
+        align-items: flex-start;
+        padding: 0.85rem;
+    }
+
+    .siswa-tugas-status-info,
+    .siswa-tugas-status-row > strong {
+        font-size: 0.8rem;
+    }
+
+    .siswa-tugas-content-title h3 {
+        font-size: 0.93rem;
+    }
+
+    .siswa-tugas-description {
+        padding: 0.85rem;
+        font-size: 0.85rem;
+    }
+
+    .siswa-tugas-submission-section {
+        padding: 0.9rem;
+    }
+
+    .siswa-tugas-submit-actions {
+        justify-content: stretch;
+    }
+
+    .siswa-tugas-submit-actions button {
+        width: 100%;
+    }
+
+    .siswa-tugas-footer {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 5px;
+        font-size: 0.72rem;
+    }
+}
+
+/* ==========================================================================
+   18. RESPONSIVE LAYAR SANGAT KECIL
+   ========================================================================== */
+
+@media (max-width: 360px) {
+    .siswa-tugas-wrapper {
+        padding: 0 0.75rem;
+    }
+
+    .siswa-tugas-logout span {
+        display: none;
+    }
+
+    .siswa-tugas-logout {
+        width: 38px;
+        height: 38px;
+        padding: 0;
+    }
+
+    .siswa-tugas-detail-card,
+    .siswa-tugas-submit-card {
+        padding: 0.9rem;
+    }
+
+    .siswa-tugas-heading-icon,
+    .siswa-tugas-submit-icon {
+        width: 36px;
+        height: 36px;
+    }
+}
