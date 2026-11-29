@@ -265,6 +265,9 @@ GUNA FILE   : Halaman utama beranda siswa setelah login.
             <!-- Isi Halaman Dashboard Siswa -->
             <main class="lms-body-area">
 
+                <!-- Alert Pesan Dashboard -->
+                <div id="dashboardMessage" class="message mb-3" role="alert" aria-live="polite" hidden></div>
+
                 <!-- Header Sambutan & Widget Hari Ini -->
                 <div class="lms-greeting-section">
                     <div>
@@ -297,8 +300,8 @@ GUNA FILE   : Halaman utama beranda siswa setelah login.
                             </svg>
                         </div>
                         <div class="lms-stat-vibrant-info">
-                            <span class="lms-stat-number-large text-white">4</span>
-                            <p class="label mb-0">Kelas Terdaftar</p>
+                            <span class="lms-stat-number-large text-white" id="statKuis">—</span>
+                            <p class="label mb-0">Kuis Berlangsung</p>
                         </div>
                     </div>
 
@@ -311,7 +314,7 @@ GUNA FILE   : Halaman utama beranda siswa setelah login.
                             </svg>
                         </div>
                         <div class="lms-stat-vibrant-info">
-                            <span class="lms-stat-number-large text-white">18</span>
+                            <span class="lms-stat-number-large text-white" id="statMateri">—</span>
                             <p class="label mb-0">Materi Tersedia</p>
                         </div>
                     </div>
@@ -325,8 +328,8 @@ GUNA FILE   : Halaman utama beranda siswa setelah login.
                             </svg>
                         </div>
                         <div class="lms-stat-vibrant-info">
-                            <span class="lms-stat-number-large text-white">3</span>
-                            <p class="label mb-0">Tugas Aktif</p>
+                            <span class="lms-stat-number-large text-white" id="statTugas">—</span>
+                            <p class="label mb-0">Tugas Berlangsung</p>
                         </div>
                     </div>
 
@@ -339,8 +342,8 @@ GUNA FILE   : Halaman utama beranda siswa setelah login.
                             </svg>
                         </div>
                         <div class="lms-stat-vibrant-info">
-                            <span class="lms-stat-number-large text-white">95%</span>
-                            <p class="label mb-0">Absensi Presensi</p>
+                            <span class="lms-stat-number-large text-white" id="statAbsensi">—</span>
+                            <p class="label mb-0">Absensi Terbuka</p>
                         </div>
                     </div>
                 </div>
