@@ -1,0 +1,694 @@
+
+/* ==========================================================================
+   SISWA KUIS DETAIL
+   Lokasi: frontend/assets/css/siswa-kuis-detail.css
+   Mengikuti tema master kelas-detail.css
+   ========================================================================== */
+
+.siswa-kuis-detail-page {
+    min-height: 100vh;
+    background: #f3f6fb;
+    color: #1e293b;
+    font-family: inherit;
+}
+
+.siswa-kuis-detail-page [hidden] {
+    display: none !important;
+}
+
+/* ==========================================================================
+   1. HEADER HALAMAN
+   ========================================================================== */
+
+.siswa-kuis-detail-page .kuis-page-header {
+    background: linear-gradient(120deg, #07193b 0%, #102e62 65%, #1e4282 100%);
+    color: #ffffff;
+    min-height: 116px;
+    padding: 1.4rem 3rem;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1.5rem;
+    position: relative;
+    overflow: hidden;
+}
+
+.siswa-kuis-detail-page .kuis-page-header::after {
+    content: "";
+    position: absolute;
+    width: 260px;
+    height: 260px;
+    border: 1px solid rgba(255,255,255,.08);
+    border-radius: 50%;
+    right: 15%;
+    top: -170px;
+    pointer-events: none;
+}
+
+.siswa-kuis-detail-page .kuis-header-content,
+.siswa-kuis-detail-page .kuis-header-user {
+    display: flex;
+    align-items: center;
+    position: relative;
+    z-index: 1;
+}
+
+.siswa-kuis-detail-page .kuis-header-content {
+    gap: 1rem;
+}
+
+.siswa-kuis-detail-page .kuis-header-icon {
+    width: 52px;
+    height: 52px;
+    border-radius: 13px;
+    background: rgba(255,255,255,.13);
+    border: 1px solid rgba(255,255,255,.2);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+}
+
+.siswa-kuis-detail-page .kuis-header-label {
+    display: block;
+    font-size: .68rem;
+    font-weight: 700;
+    letter-spacing: 1.4px;
+    color: #93c5fd;
+    margin-bottom: 3px;
+}
+
+.siswa-kuis-detail-page .kuis-header-text h1 {
+    color: #ffffff;
+    font-size: 1.4rem;
+    font-weight: 800;
+    margin: 0 0 3px;
+}
+
+.siswa-kuis-detail-page .kuis-header-text p {
+    color: #cbd5e1;
+    font-size: .84rem;
+    margin: 0;
+}
+
+.siswa-kuis-detail-page .kuis-header-user {
+    gap: .8rem;
+}
+
+.siswa-kuis-detail-page .kuis-user-avatar {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    background: rgba(255,255,255,.14);
+    border: 1px solid rgba(255,255,255,.2);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.siswa-kuis-detail-page .kuis-user-info {
+    min-width: 0;
+}
+
+.siswa-kuis-detail-page .kuis-user-label {
+    color: #93c5fd;
+    font-size: .7rem;
+}
+
+.siswa-kuis-detail-page .kuis-user-info p {
+    color: #ffffff;
+    font-size: .85rem;
+    font-weight: 700;
+    margin: 2px 0 0;
+    max-width: 180px;
+    overflow-wrap: anywhere;
+}
+
+.siswa-kuis-detail-page .kuis-logout-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 7px;
+    padding: 9px 14px;
+    border: 1px solid rgba(255,255,255,.25);
+    border-radius: 8px;
+    color: #ffffff;
+    background: rgba(255,255,255,.09);
+    font-size: .83rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: .2s ease;
+}
+
+.siswa-kuis-detail-page .kuis-logout-btn:hover {
+    background: #ffffff;
+    color: #102a5c;
+}
+
+/* ==========================================================================
+   2. KONTEN UTAMA
+   ========================================================================== */
+
+.siswa-kuis-detail-page .kuis-content {
+    width: 100%;
+    max-width: 1250px;
+    margin: 0 auto;
+    padding: 2rem 2.5rem 2.5rem;
+}
+
+.siswa-kuis-detail-page .kuis-navigation {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    margin-bottom: 1.5rem;
+}
+
+.siswa-kuis-detail-page .kuis-breadcrumb {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 9px;
+    font-size: .84rem;
+    color: #94a3b8;
+}
+
+.siswa-kuis-detail-page .kuis-breadcrumb a {
+    color: #64748b;
+    text-decoration: none;
+    transition: color .2s ease;
+}
+
+.siswa-kuis-detail-page .kuis-breadcrumb a:hover {
+    color: #0088ff;
+}
+
+.siswa-kuis-detail-page .kuis-breadcrumb-active {
+    color: #0f172a;
+    font-weight: 700;
+}
+
+.siswa-kuis-detail-page .kuis-back-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    color: #475569;
+    text-decoration: none;
+    font-size: .85rem;
+    font-weight: 600;
+    padding: 9px 13px;
+    border: 1px solid #dbe3ed;
+    background: #ffffff;
+    border-radius: 8px;
+    transition: .2s ease;
+    white-space: nowrap;
+}
+
+.siswa-kuis-detail-page .kuis-back-btn:hover {
+    color: #0078e8;
+    border-color: #93c5fd;
+    background: #eff6ff;
+}
+
+/* ==========================================================================
+   3. HERO CARD
+   ========================================================================== */
+
+.siswa-kuis-detail-page .kuis-hero-card {
+    background: #ffffff;
+    border: 1px solid #e2e8f0;
+    border-radius: 14px;
+    padding: 1.8rem;
+    margin-bottom: 1.25rem;
+    box-shadow: 0 3px 12px rgba(15, 23, 42, .035);
+}
+
+.siswa-kuis-detail-page .kuis-hero-top {
+    display: flex;
+    align-items: flex-start;
+    gap: 1.15rem;
+}
+
+.siswa-kuis-detail-page .kuis-hero-icon {
+    width: 62px;
+    height: 62px;
+    flex-shrink: 0;
+    border-radius: 13px;
+    background: linear-gradient(135deg, #087cf0, #0055c9);
+    color: #ffffff;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 5px 12px rgba(0, 112, 230, .2);
+}
+
+.siswa-kuis-detail-page .kuis-hero-heading {
+    min-width: 0;
+    flex: 1;
+}
+
+.siswa-kuis-detail-page .kuis-section-label {
+    display: block;
+    color: #0088ff;
+    font-size: .68rem;
+    font-weight: 800;
+    letter-spacing: 1.1px;
+    margin-bottom: 5px;
+}
+
+.siswa-kuis-detail-page .kuis-hero-heading h2 {
+    color: #0f172a;
+    font-size: 1.35rem;
+    font-weight: 800;
+    line-height: 1.4;
+    margin: 0 0 9px;
+    overflow-wrap: anywhere;
+}
+
+.siswa-kuis-detail-page .kuis-class-badge {
+    display: inline-flex;
+    align-items: center;
+    width: fit-content;
+    padding: 5px 11px;
+    border-radius: 6px;
+    background: #eaf4ff;
+    border: 1px solid #bfdbfe;
+    color: #0759ad;
+    font-size: .77rem;
+    font-weight: 700;
+}
+
+.siswa-kuis-detail-page .kuis-hero-description {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    margin-top: 1.5rem;
+    padding: 1rem 1.1rem;
+    background: #f8fafc;
+    border: 1px solid #e8eef5;
+    border-radius: 10px;
+}
+
+.siswa-kuis-detail-page .kuis-description-icon {
+    color: #0284c7;
+    margin-top: 2px;
+    flex-shrink: 0;
+}
+
+.siswa-kuis-detail-page .kuis-hero-description span {
+    display: block;
+    color: #334155;
+    font-size: .81rem;
+    font-weight: 700;
+    margin-bottom: 4px;
+}
+
+.siswa-kuis-detail-page .kuis-hero-description p {
+    color: #64748b;
+    font-size: .88rem;
+    line-height: 1.65;
+    margin: 0;
+    overflow-wrap: anywhere;
+}
+
+/* ==========================================================================
+   4. INFORMASI PENGERJAAN
+   ========================================================================== */
+
+.siswa-kuis-detail-page .kuis-info-card {
+    background: #ffffff;
+    border: 1px solid #e2e8f0;
+    border-radius: 14px;
+    padding: 1.65rem 1.8rem;
+    margin-bottom: 1.25rem;
+    box-shadow: 0 3px 12px rgba(15, 23, 42, .035);
+}
+
+.siswa-kuis-detail-page .kuis-card-heading {
+    display: flex;
+    align-items: center;
+    gap: 11px;
+    padding-bottom: 1.2rem;
+    margin-bottom: 1.2rem;
+    border-bottom: 1px solid #edf1f6;
+}
+
+.siswa-kuis-detail-page .kuis-card-heading-icon {
+    width: 39px;
+    height: 39px;
+    border-radius: 9px;
+    background: #eaf4ff;
+    color: #087cf0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+}
+
+.siswa-kuis-detail-page .kuis-card-heading h3 {
+    color: #0f172a;
+    font-size: 1rem;
+    font-weight: 800;
+    margin: 0 0 3px;
+}
+
+.siswa-kuis-detail-page .kuis-card-heading p {
+    color: #94a3b8;
+    font-size: .79rem;
+    margin: 0;
+}
+
+.siswa-kuis-detail-page .detail-list {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+    margin: 0;
+}
+
+.siswa-kuis-detail-page .kuis-info-item {
+    min-width: 0;
+    background: #f8fafc;
+    border: 1px solid #edf1f6;
+    border-radius: 10px;
+    padding: 13px 15px;
+    transition: border-color .2s ease, background .2s ease;
+}
+
+.siswa-kuis-detail-page .kuis-info-item:hover {
+    border-color: #bfdbfe;
+    background: #f5f9ff;
+}
+
+.siswa-kuis-detail-page .kuis-info-item dt {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    color: #64748b;
+    font-size: .78rem;
+    font-weight: 600;
+    margin-bottom: 8px;
+}
+
+.siswa-kuis-detail-page .kuis-info-icon {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    color: #087cf0;
+}
+
+.siswa-kuis-detail-page .kuis-info-item dd {
+    color: #172554;
+    font-size: .9rem;
+    font-weight: 700;
+    line-height: 1.5;
+    margin: 0;
+    overflow-wrap: anywhere;
+}
+
+/* ==========================================================================
+   5. PETUNJUK DAN AKSI KUIS
+   ========================================================================== */
+
+.siswa-kuis-detail-page .kuis-action-card {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1.5rem;
+    padding: 1.4rem 1.6rem;
+    background: #ffffff;
+    border: 1px solid #dbeafe;
+    border-left: 4px solid #087cf0;
+    border-radius: 12px;
+    box-shadow: 0 3px 12px rgba(15, 23, 42, .035);
+}
+
+.siswa-kuis-detail-page .kuis-action-information {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    min-width: 0;
+}
+
+.siswa-kuis-detail-page .kuis-action-icon {
+    width: 42px;
+    height: 42px;
+    flex-shrink: 0;
+    border-radius: 10px;
+    background: #eaf4ff;
+    color: #087cf0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.siswa-kuis-detail-page .kuis-action-information h3 {
+    color: #0f172a;
+    font-size: .94rem;
+    font-weight: 800;
+    margin: 1px 0 5px;
+}
+
+.siswa-kuis-detail-page .kuis-action-information p {
+    color: #64748b;
+    font-size: .82rem;
+    line-height: 1.5;
+    margin: 0 0 8px;
+}
+
+.siswa-kuis-detail-page .kuis-warning-text {
+    display: flex;
+    align-items: flex-start;
+    gap: 6px;
+    color: #b45309;
+    font-size: .77rem;
+    line-height: 1.5;
+}
+
+.siswa-kuis-detail-page .kuis-warning-text svg {
+    flex-shrink: 0;
+    margin-top: 1px;
+}
+
+/* Area aksi dari JavaScript */
+.siswa-kuis-detail-page .kuis-action-button {
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 8px;
+}
+
+.siswa-kuis-detail-page .kuis-action-button:empty {
+    display: none;
+}
+
+.siswa-kuis-detail-page .kuis-action-button a,
+.siswa-kuis-detail-page .kuis-action-button button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    min-height: 43px;
+    padding: 10px 19px;
+    border: 1px solid #087cf0;
+    border-radius: 8px;
+    background: #087cf0;
+    color: #ffffff;
+    text-decoration: none;
+    font-size: .85rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition: .2s ease;
+}
+
+.siswa-kuis-detail-page .kuis-action-button a:hover,
+.siswa-kuis-detail-page .kuis-action-button button:hover {
+    background: #005bc4;
+    border-color: #005bc4;
+    color: #ffffff;
+    transform: translateY(-1px);
+}
+
+/* Tombol aksi nonaktif */
+.siswa-kuis-detail-page .kuis-action-button button:disabled,
+.siswa-kuis-detail-page .kuis-action-button a.disabled {
+    opacity: .55;
+    cursor: not-allowed;
+    pointer-events: none;
+}
+
+/* ==========================================================================
+   6. NAVIGASI BAWAH
+   ========================================================================== */
+
+.siswa-kuis-detail-page .kuis-footer-navigation {
+    display: flex;
+    justify-content: flex-start;
+    margin-top: 1.5rem;
+}
+
+.siswa-kuis-detail-page .kuis-footer-navigation a {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    color: #64748b;
+    text-decoration: none;
+    font-size: .82rem;
+    font-weight: 600;
+    transition: color .2s ease;
+}
+
+.siswa-kuis-detail-page .kuis-footer-navigation a:hover {
+    color: #087cf0;
+}
+
+/* ==========================================================================
+   7. PESAN SISTEM
+   ========================================================================== */
+
+.siswa-kuis-detail-page #pageMessage {
+    margin-bottom: 1.25rem;
+    border-radius: 9px;
+}
+
+/* ==========================================================================
+   8. RESPONSIVE
+   ========================================================================== */
+
+@media (max-width: 991.98px) {
+    .siswa-kuis-detail-page .kuis-page-header {
+        padding: 1.3rem 1.75rem;
+    }
+
+    .siswa-kuis-detail-page .kuis-content {
+        padding: 1.75rem 1.5rem 2rem;
+    }
+
+    .siswa-kuis-detail-page .kuis-action-card {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .siswa-kuis-detail-page .kuis-action-button {
+        width: 100%;
+        justify-content: flex-start;
+    }
+}
+
+@media (max-width: 767.98px) {
+    .siswa-kuis-detail-page .kuis-page-header {
+        padding: 1.1rem 1rem;
+        align-items: flex-start;
+    }
+
+    .siswa-kuis-detail-page .kuis-header-icon {
+        width: 43px;
+        height: 43px;
+    }
+
+    .siswa-kuis-detail-page .kuis-header-text h1 {
+        font-size: 1.15rem;
+    }
+
+    .siswa-kuis-detail-page .kuis-header-text p {
+        font-size: .75rem;
+    }
+
+    .siswa-kuis-detail-page .kuis-header-user {
+        gap: 0;
+    }
+
+    .siswa-kuis-detail-page .kuis-user-avatar,
+    .siswa-kuis-detail-page .kuis-user-info {
+        display: none;
+    }
+
+    .siswa-kuis-detail-page .kuis-logout-btn {
+        padding: 8px 10px;
+        font-size: .78rem;
+    }
+
+    .siswa-kuis-detail-page .kuis-content {
+        padding: 1.25rem 1rem 1.75rem;
+    }
+
+    .siswa-kuis-detail-page .kuis-navigation {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .siswa-kuis-detail-page .kuis-hero-card {
+        padding: 1.25rem;
+    }
+
+    .siswa-kuis-detail-page .kuis-hero-icon {
+        width: 49px;
+        height: 49px;
+    }
+
+    .siswa-kuis-detail-page .kuis-hero-heading h2 {
+        font-size: 1.08rem;
+    }
+
+    .siswa-kuis-detail-page .kuis-info-card {
+        padding: 1.25rem;
+    }
+
+    .siswa-kuis-detail-page .detail-list {
+        grid-template-columns: 1fr;
+        gap: 9px;
+    }
+
+    .siswa-kuis-detail-page .kuis-action-card {
+        padding: 1.2rem;
+    }
+}
+
+@media (max-width: 420px) {
+    .siswa-kuis-detail-page .kuis-header-content {
+        gap: .65rem;
+    }
+
+    .siswa-kuis-detail-page .kuis-header-icon {
+        width: 38px;
+        height: 38px;
+    }
+
+    .siswa-kuis-detail-page .kuis-header-text h1 {
+        font-size: 1rem;
+    }
+
+    .siswa-kuis-detail-page .kuis-header-label {
+        font-size: .58rem;
+    }
+
+    .siswa-kuis-detail-page .kuis-logout-btn {
+        font-size: 0;
+        width: 36px;
+        height: 36px;
+        padding: 0;
+    }
+
+    .siswa-kuis-detail-page .kuis-logout-btn svg {
+        width: 17px;
+        height: 17px;
+    }
+
+    .siswa-kuis-detail-page .kuis-hero-top {
+        gap: .8rem;
+    }
+
+    .siswa-kuis-detail-page .kuis-hero-heading h2 {
+        font-size: .98rem;
+    }
+
+    .siswa-kuis-detail-page .kuis-action-button {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .siswa-kuis-detail-page .kuis-action-button a,
+    .siswa-kuis-detail-page .kuis-action-button button {
+        width: 100%;
+    }
+}

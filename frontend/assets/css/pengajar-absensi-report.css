@@ -1,0 +1,887 @@
+
+/*
+================================================================================
+LOKASI FILE : frontend/assets/css/pengajar-absensi-report.css
+GUNA FILE   : Styling halaman Report Absensi Pengajar LMS.
+              Mengikuti referensi desain kelas-detail.css.
+================================================================================
+*/
+
+:root {
+    --lms-sidebar-bg: #07193b;
+    --lms-sidebar-gradient: linear-gradient(180deg, #07193b 0%, #0d2858 100%);
+    --lms-sidebar-width: 260px;
+    --lms-topbar-height: 68px;
+    --lms-bg-main: #f1f5f9;
+    --lms-card-bg: #ffffff;
+    --lms-card-radius: 14px;
+    --lms-border-color: #e2e8f0;
+    --lms-text-dark: #0f172a;
+    --lms-text-muted: #64748b;
+    --lms-primary-blue: #1e40af;
+    --lms-accent-cyan: #38bdf8;
+}
+
+/* ================= RESET ================= */
+
+html,
+body {
+    min-height: 100%;
+    margin: 0;
+    padding: 0;
+}
+
+.pengajar-absensi-report-page {
+    background: var(--lms-bg-main);
+    color: var(--lms-text-dark);
+    font-family: system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+    -webkit-font-smoothing: antialiased;
+}
+
+.pengajar-absensi-report-page *,
+.pengajar-absensi-report-page *::before,
+.pengajar-absensi-report-page *::after {
+    box-sizing: border-box;
+}
+
+/* ================= MASTER LAYOUT ================= */
+
+.pengajar-absensi-report-page .lms-app-wrapper {
+    display: flex;
+    min-height: 100vh;
+    width: 100%;
+}
+
+.pengajar-absensi-report-page .lms-sidebar {
+    position: sticky;
+    top: 0;
+    z-index: 1040;
+    display: flex;
+    flex-direction: column;
+    width: var(--lms-sidebar-width);
+    min-width: var(--lms-sidebar-width);
+    height: 100vh;
+    overflow-y: auto;
+    color: #fff;
+    background: var(--lms-sidebar-gradient);
+    box-shadow: 2px 0 10px rgba(0, 0, 0, 0.15);
+    transition: transform 0.3s ease;
+}
+
+.pengajar-absensi-report-page .lms-sidebar-stars {
+    position: absolute;
+    inset: 0;
+    background-image:
+        radial-gradient(#fff 1px, transparent 1px),
+        radial-gradient(#fff 1.5px, transparent 1.5px);
+    background-size: 35px 35px, 70px 70px;
+    background-position: 0 0, 15px 15px;
+    opacity: 0.18;
+    pointer-events: none;
+}
+
+.pengajar-absensi-report-page .lms-sidebar-inner {
+    position: relative;
+    z-index: 2;
+    display: flex;
+    flex-direction: column;
+    min-height: 100%;
+    padding: 1.5rem 1.15rem;
+}
+
+.pengajar-absensi-report-page .lms-sidebar-user {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 0.85rem;
+    margin-bottom: 1.5rem;
+    color: inherit;
+    text-decoration: none;
+    background: rgba(255, 255, 255, 0.08);
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    border-radius: 12px;
+    transition: background 0.2s ease;
+}
+
+.pengajar-absensi-report-page .lms-sidebar-user:hover {
+    color: #fff;
+    background: rgba(255, 255, 255, 0.14);
+}
+
+.pengajar-absensi-report-page .lms-sidebar-avatar {
+    display: flex;
+    flex-shrink: 0;
+    align-items: center;
+    justify-content: center;
+    width: 44px;
+    height: 44px;
+    color: #0f172a;
+    background: #e2e8f0;
+    border: 2px solid #fff;
+    border-radius: 50%;
+}
+
+.pengajar-absensi-report-page .lms-sidebar-userinfo {
+    min-width: 0;
+    overflow: hidden;
+}
+
+.pengajar-absensi-report-page .lms-sidebar-username {
+    margin: 0;
+    overflow: hidden;
+    color: #fff;
+    font-size: 0.95rem;
+    font-weight: 700;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.pengajar-absensi-report-page .lms-sidebar-role {
+    margin: 0;
+    overflow: hidden;
+    color: #94a3b8;
+    font-size: 0.78rem;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+/* Navigasi */
+
+.pengajar-absensi-report-page .lms-sidebar-nav {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    padding: 0;
+    margin: 0 0 auto;
+    list-style: none;
+}
+
+.pengajar-absensi-report-page .lms-sidebar-link {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 10px 14px;
+    color: #cbd5e1;
+    font-size: 0.92rem;
+    font-weight: 500;
+    text-decoration: none;
+    border-radius: 10px;
+    transition: all 0.18s ease;
+}
+
+.pengajar-absensi-report-page .lms-sidebar-link:hover {
+    color: #fff;
+    background: rgba(255, 255, 255, 0.12);
+}
+
+.pengajar-absensi-report-page .lms-sidebar-link.active {
+    color: #fff;
+    font-weight: 700;
+    background: rgba(255, 255, 255, 0.22);
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+}
+
+.pengajar-absensi-report-page .lms-sidebar-icon {
+    display: inline-flex;
+    flex-shrink: 0;
+    align-items: center;
+    justify-content: center;
+    width: 22px;
+    height: 22px;
+}
+
+/* Logout Sidebar */
+
+.pengajar-absensi-report-page .lms-sidebar-footer {
+    padding-top: 1rem;
+    margin-top: 1rem;
+    border-top: 1px solid rgba(255, 255, 255, 0.12);
+}
+
+.pengajar-absensi-report-page .lms-logout-btn {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    width: 100%;
+    padding: 10px 14px;
+    color: #fda4af;
+    font-size: 0.92rem;
+    font-weight: 600;
+    text-align: left;
+    background: transparent;
+    border: none;
+    border-radius: 10px;
+    cursor: pointer;
+    transition: background 0.18s ease, color 0.18s ease;
+}
+
+.pengajar-absensi-report-page .lms-logout-btn:hover {
+    color: #ff4d6d;
+    background: rgba(225, 29, 72, 0.18);
+}
+
+/* ================= AREA KONTEN ================= */
+
+.pengajar-absensi-report-page .lms-main-content {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    min-width: 0;
+    background: var(--lms-bg-main);
+}
+
+/* Topbar */
+
+.pengajar-absensi-report-page .lms-topbar {
+    position: sticky;
+    top: 0;
+    z-index: 1020;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    height: var(--lms-topbar-height);
+    padding: 0 2rem;
+    background: #fff;
+    border-bottom: 1px solid var(--lms-border-color);
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.04);
+}
+
+.pengajar-absensi-report-page .lms-topbar-left,
+.pengajar-absensi-report-page .lms-topbar-right {
+    display: flex;
+    align-items: center;
+}
+
+.pengajar-absensi-report-page .lms-topbar-left {
+    gap: 16px;
+}
+
+.pengajar-absensi-report-page .lms-topbar-right {
+    gap: 18px;
+}
+
+.pengajar-absensi-report-page .lms-topbar-meta {
+    color: var(--lms-text-muted);
+    font-size: 0.88rem;
+    font-weight: 500;
+}
+
+.pengajar-absensi-report-page .lms-menu-toggle {
+    display: none;
+    padding: 4px;
+    color: var(--lms-text-dark);
+    background: transparent;
+    border: none;
+    cursor: pointer;
+}
+
+.pengajar-absensi-report-page .lms-topbar-avatar {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 38px;
+    height: 38px;
+    overflow: hidden;
+    color: var(--lms-text-dark);
+    text-decoration: none;
+    background: #e2e8f0;
+    border: 1.5px solid #cbd5e1;
+    border-radius: 50%;
+}
+
+/* Area isi halaman */
+
+.pengajar-absensi-report-page .lms-body-area {
+    flex: 1;
+    padding: 2rem;
+}
+
+/* ================= JUDUL HALAMAN ================= */
+
+.pengajar-absensi-report-page .report-page-heading {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 1.5rem;
+    margin-bottom: 1.75rem;
+}
+
+.pengajar-absensi-report-page .report-heading-text {
+    min-width: 0;
+}
+
+.pengajar-absensi-report-page .report-eyebrow {
+    display: inline-block;
+    margin-bottom: 8px;
+    color: #2563eb;
+    font-size: 0.73rem;
+    font-weight: 800;
+    letter-spacing: 1.1px;
+}
+
+.pengajar-absensi-report-page .lms-page-title {
+    margin: 0 0 7px;
+    color: var(--lms-text-dark);
+    font-size: 1.85rem;
+    font-weight: 800;
+    letter-spacing: -0.5px;
+}
+
+.pengajar-absensi-report-page .lms-page-subtitle {
+    max-width: 650px;
+    margin: 0;
+    color: var(--lms-text-muted);
+    font-size: 0.92rem;
+    line-height: 1.6;
+}
+
+.pengajar-absensi-report-page .report-heading-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 9px;
+}
+
+.pengajar-absensi-report-page .report-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 7px;
+    min-height: 40px;
+    padding: 9px 14px;
+    font-size: 0.85rem;
+    font-weight: 700;
+    text-decoration: none;
+    border: 1px solid transparent;
+    border-radius: 8px;
+    transition: all 0.18s ease;
+}
+
+.pengajar-absensi-report-page .report-btn-outline {
+    color: #475569;
+    background: #fff;
+    border-color: #cbd5e1;
+}
+
+.pengajar-absensi-report-page .report-btn-outline:hover {
+    color: #0f172a;
+    background: #f8fafc;
+    border-color: #94a3b8;
+}
+
+.pengajar-absensi-report-page .report-btn-blue {
+    color: #fff;
+    background: #1668e3;
+    border-color: #1668e3;
+}
+
+.pengajar-absensi-report-page .report-btn-blue:hover {
+    color: #fff;
+    background: #0f52b8;
+    border-color: #0f52b8;
+}
+
+/* ================= CARD ================= */
+
+.pengajar-absensi-report-page .lms-data-card {
+    margin-bottom: 1.5rem;
+    overflow: hidden;
+    background: #fff;
+    border: 1px solid var(--lms-border-color);
+    border-radius: var(--lms-card-radius);
+    box-shadow: 0 3px 12px rgba(15, 23, 42, 0.04);
+}
+
+.pengajar-absensi-report-page .report-card-header {
+    display: flex;
+    align-items: center;
+    gap: 13px;
+    padding: 1.2rem 1.5rem;
+    background: #fff;
+    border-bottom: 1px solid var(--lms-border-color);
+}
+
+.pengajar-absensi-report-page .report-card-heading-icon {
+    display: flex;
+    flex-shrink: 0;
+    align-items: center;
+    justify-content: center;
+    width: 43px;
+    height: 43px;
+    color: #2563eb;
+    background: #eff6ff;
+    border: 1px solid #dbeafe;
+    border-radius: 11px;
+}
+
+.pengajar-absensi-report-page .lms-card-title {
+    margin: 0 0 4px;
+    color: var(--lms-text-dark);
+    font-size: 1.08rem;
+    font-weight: 750;
+}
+
+.pengajar-absensi-report-page .lms-card-subtitle {
+    margin: 0;
+    color: var(--lms-text-muted);
+    font-size: 0.83rem;
+    line-height: 1.5;
+}
+
+/* ================= RINGKASAN ================= */
+
+.pengajar-absensi-report-page .report-summary-body {
+    padding: 1.35rem 1.5rem;
+}
+
+.pengajar-absensi-report-page .report-summary-highlight {
+    padding: 1.25rem;
+    background: #f8fafc;
+    border: 1px solid #e2e8f0;
+    border-radius: 11px;
+}
+
+.pengajar-absensi-report-page .report-summary-label {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    margin-bottom: 12px;
+    color: #334155;
+    font-size: 0.9rem;
+    font-weight: 750;
+}
+
+.pengajar-absensi-report-page .report-summary-dot,
+.pengajar-absensi-report-page .report-table-info-dot {
+    width: 9px;
+    height: 9px;
+    flex-shrink: 0;
+    background: #2563eb;
+    border-radius: 50%;
+}
+
+.pengajar-absensi-report-page .report-summary-text {
+    margin: 0;
+    color: #334155;
+    font-size: 0.94rem;
+    font-weight: 650;
+    line-height: 1.65;
+    overflow-wrap: anywhere;
+}
+
+.pengajar-absensi-report-page .report-summary-note {
+    display: flex;
+    align-items: flex-start;
+    gap: 9px;
+    padding-top: 13px;
+    margin-top: 14px;
+    color: #64748b;
+    border-top: 1px solid #e2e8f0;
+}
+
+.pengajar-absensi-report-page .report-summary-note svg {
+    flex-shrink: 0;
+    margin-top: 2px;
+    color: #64748b;
+}
+
+.pengajar-absensi-report-page .report-summary-note p {
+    margin: 0;
+    font-size: 0.8rem;
+    line-height: 1.6;
+}
+
+/* ================= TABEL ================= */
+
+.pengajar-absensi-report-page .report-table-heading {
+    flex-wrap: wrap;
+}
+
+.pengajar-absensi-report-page .report-table-icon {
+    color: #0891b2;
+    background: #ecfeff;
+    border-color: #cffafe;
+}
+
+.pengajar-absensi-report-page .report-table-title {
+    flex: 1;
+    min-width: 180px;
+}
+
+.pengajar-absensi-report-page .report-print-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    min-height: 38px;
+    padding: 8px 13px;
+    color: #334155;
+    font-size: 0.84rem;
+    font-weight: 700;
+    background: #fff;
+    border: 1px solid #cbd5e1;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: all 0.18s ease;
+}
+
+.pengajar-absensi-report-page .report-print-btn:hover {
+    color: #1e40af;
+    background: #eff6ff;
+    border-color: #93c5fd;
+}
+
+.pengajar-absensi-report-page .report-table-info {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 11px 1.5rem;
+    color: #64748b;
+    font-size: 0.78rem;
+    background: #f8fafc;
+    border-bottom: 1px solid var(--lms-border-color);
+}
+
+.pengajar-absensi-report-page .report-table-info-dot {
+    width: 7px;
+    height: 7px;
+    background: #0ea5e9;
+}
+
+.pengajar-absensi-report-page .report-table-scroll {
+    width: 100%;
+    overflow-x: auto;
+}
+
+.pengajar-absensi-report-page .lms-custom-table {
+    width: 100%;
+    min-width: 850px;
+    margin: 0;
+    border-collapse: separate;
+    border-spacing: 0;
+}
+
+.pengajar-absensi-report-page .lms-custom-table thead th {
+    padding: 13px 15px;
+    color: #475569;
+    font-size: 0.78rem;
+    font-weight: 750;
+    text-align: left;
+    white-space: nowrap;
+    text-transform: uppercase;
+    letter-spacing: 0.35px;
+    background: #f8fafc;
+    border-bottom: 1.5px solid var(--lms-border-color);
+}
+
+.pengajar-absensi-report-page .lms-custom-table tbody td {
+    padding: 13px 15px;
+    color: #334155;
+    font-size: 0.86rem;
+    vertical-align: middle;
+    border-bottom: 1px solid #f1f5f9;
+}
+
+.pengajar-absensi-report-page .lms-custom-table tbody tr:hover td {
+    background: #f8fafc;
+}
+
+.pengajar-absensi-report-page .lms-custom-table tbody tr:last-child td {
+    border-bottom: none;
+}
+
+.pengajar-absensi-report-page .lms-custom-table th:first-child,
+.pengajar-absensi-report-page .lms-custom-table td:first-child {
+    padding-left: 20px;
+}
+
+.pengajar-absensi-report-page .lms-custom-table th:last-child,
+.pengajar-absensi-report-page .lms-custom-table td:last-child {
+    padding-right: 20px;
+}
+
+.pengajar-absensi-report-page .report-loading-cell {
+    padding: 2rem !important;
+    color: #64748b !important;
+    text-align: center;
+}
+
+.pengajar-absensi-report-page .report-loading-indicator {
+    display: inline-block;
+    width: 15px;
+    height: 15px;
+    margin-right: 8px;
+    vertical-align: -2px;
+    border: 2px solid #cbd5e1;
+    border-top-color: #2563eb;
+    border-radius: 50%;
+    animation: report-spin 0.8s linear infinite;
+}
+
+@keyframes report-spin {
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+/* ================= FOOTER ================= */
+
+.pengajar-absensi-report-page .report-page-footer {
+    display: flex;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 0.25rem 0 1rem;
+    color: #94a3b8;
+    font-size: 0.76rem;
+}
+
+/* ================= MODAL LOGOUT ================= */
+
+.pengajar-absensi-report-page .lms-modal-backdrop {
+    position: fixed;
+    inset: 0;
+    z-index: 1060;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 1rem;
+    background: rgba(15, 23, 42, 0.6);
+    backdrop-filter: blur(4px);
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity 0.2s ease, visibility 0.2s ease;
+}
+
+.pengajar-absensi-report-page .lms-modal-backdrop.show {
+    opacity: 1;
+    visibility: visible;
+}
+
+.pengajar-absensi-report-page .lms-modal-card {
+    width: 90%;
+    max-width: 420px;
+    padding: 2rem;
+    text-align: center;
+    background: #fff;
+    border-radius: 16px;
+    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.2);
+    transform: scale(0.95);
+    transition: transform 0.2s ease;
+}
+
+.pengajar-absensi-report-page .lms-modal-backdrop.show .lms-modal-card {
+    transform: scale(1);
+}
+
+.pengajar-absensi-report-page .lms-modal-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 56px;
+    height: 56px;
+    margin: 0 auto 1.25rem;
+    color: #dc2626;
+    background: #fee2e2;
+    border-radius: 50%;
+}
+
+.pengajar-absensi-report-page .lms-modal-title {
+    margin-bottom: 8px;
+    color: #0f172a;
+    font-size: 1.3rem;
+    font-weight: 800;
+}
+
+.pengajar-absensi-report-page .lms-modal-desc {
+    margin-bottom: 1.5rem;
+    color: #64748b;
+    font-size: 0.9rem;
+    line-height: 1.6;
+}
+
+.pengajar-absensi-report-page .lms-modal-buttons {
+    display: flex;
+    gap: 12px;
+}
+
+.pengajar-absensi-report-page .btn-modal-cancel,
+.pengajar-absensi-report-page .btn-modal-confirm {
+    flex: 1;
+    padding: 10px;
+    font-size: 0.88rem;
+    font-weight: 700;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+}
+
+.pengajar-absensi-report-page .btn-modal-cancel {
+    color: #475569;
+    background: #f1f5f9;
+}
+
+.pengajar-absensi-report-page .btn-modal-confirm {
+    color: #fff;
+    background: #dc2626;
+}
+
+.pengajar-absensi-report-page .btn-modal-confirm:hover {
+    background: #b91c1c;
+}
+
+/* ================= OVERLAY MOBILE ================= */
+
+.pengajar-absensi-report-page .report-sidebar-overlay {
+    position: fixed;
+    inset: 0;
+    z-index: 1030;
+    background: rgba(15, 23, 42, 0.48);
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity 0.25s ease, visibility 0.25s ease;
+}
+
+.pengajar-absensi-report-page .report-sidebar-overlay.show {
+    opacity: 1;
+    visibility: visible;
+}
+
+/* ================= RESPONSIVE ================= */
+
+@media (max-width: 991.98px) {
+    .pengajar-absensi-report-page .lms-sidebar {
+        position: fixed;
+        top: 0;
+        bottom: 0;
+        left: 0;
+        height: 100vh;
+        transform: translateX(-100%);
+    }
+
+    .pengajar-absensi-report-page .lms-sidebar.open {
+        transform: translateX(0);
+    }
+
+    .pengajar-absensi-report-page .lms-menu-toggle {
+        display: block;
+    }
+
+    .pengajar-absensi-report-page .lms-topbar {
+        padding: 0 1rem;
+    }
+
+    .pengajar-absensi-report-page .lms-body-area {
+        padding: 1.25rem;
+    }
+
+    .pengajar-absensi-report-page .report-page-heading {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .pengajar-absensi-report-page .lms-page-title {
+        font-size: 1.5rem;
+    }
+}
+
+@media (max-width: 575.98px) {
+    .pengajar-absensi-report-page .lms-body-area {
+        padding: 1rem 0.85rem;
+    }
+
+    .pengajar-absensi-report-page .lms-topbar-meta {
+        font-size: 0.76rem;
+    }
+
+    .pengajar-absensi-report-page .report-heading-actions {
+        width: 100%;
+    }
+
+    .pengajar-absensi-report-page .report-btn {
+        flex: 1;
+        padding: 9px 10px;
+        font-size: 0.78rem;
+    }
+
+    .pengajar-absensi-report-page .report-card-header {
+        padding: 1rem;
+    }
+
+    .pengajar-absensi-report-page .report-summary-body {
+        padding: 1rem;
+    }
+
+    .pengajar-absensi-report-page .report-print-btn {
+        width: 100%;
+        margin-top: 8px;
+    }
+
+    .pengajar-absensi-report-page .report-page-footer {
+        flex-direction: column;
+        gap: 4px;
+    }
+
+    .pengajar-absensi-report-page .lms-modal-card {
+        padding: 1.5rem;
+    }
+}
+
+/* ================= CETAK LAPORAN ================= */
+
+@media print {
+    @page {
+        size: landscape;
+        margin: 12mm;
+    }
+
+    html,
+    body,
+    .pengajar-absensi-report-page {
+        background: #fff !important;
+    }
+
+    .pengajar-absensi-report-page .lms-sidebar,
+    .pengajar-absensi-report-page .lms-topbar,
+    .pengajar-absensi-report-page .report-heading-actions,
+    .pengajar-absensi-report-page .report-print-btn,
+    .pengajar-absensi-report-page .report-sidebar-overlay,
+    .pengajar-absensi-report-page .lms-modal-backdrop,
+    .pengajar-absensi-report-page .report-page-footer {
+        display: none !important;
+    }
+
+    .pengajar-absensi-report-page .lms-app-wrapper,
+    .pengajar-absensi-report-page .lms-main-content {
+        display: block;
+        width: 100%;
+        min-height: auto;
+    }
+
+    .pengajar-absensi-report-page .lms-body-area {
+        padding: 0;
+    }
+
+    .pengajar-absensi-report-page .lms-data-card {
+        break-inside: avoid;
+        box-shadow: none;
+    }
+
+    .pengajar-absensi-report-page .report-table-scroll {
+        overflow: visible;
+    }
+
+    .pengajar-absensi-report-page .lms-custom-table {
+        min-width: 0;
+        width: 100%;
+    }
+
+    .pengajar-absensi-report-page .lms-custom-table thead th,
+    .pengajar-absensi-report-page .lms-custom-table tbody td {
+        padding: 7px;
+        color: #000 !important;
+        font-size: 9pt;
+    }
+
+    .pengajar-absensi-report-page .report-table-info {
+        display: none;
+    }
+}

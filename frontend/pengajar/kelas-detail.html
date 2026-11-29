@@ -1,17 +1,10 @@
+
 <!--
 ================================================================================
 LOKASI FILE : frontend/pengajar/kelas-detail.html
-GUNA FILE   : Halaman satu kelas untuk pengajar. Dua tab:
-              - Aktivitas : feed card materi, tugas, dan kuis (terbaru di atas).
-                            Setiap card membuka halamannya sendiri:
-                              materi-detail.html, tugas-detail.html, kuis-soal.html.
-                            Tombol "+ Buat" membuka kelas-buat.html.
-                            (assets/js/pengajar-kelas-feed.js)
-              - Absensi   : buka sesi, daftar sesi, kehadiran
-                            (assets/js/pengajar-kelas-absensi.js)
-              Dibuka dari dashboard.html dengan format:
-                  kelas-detail.html?id_kelas=1
-              Parameter opsional &tab=aktivitas|absensi.
+GUNA FILE   : Halaman detail kelas untuk pengajar.
+              - Tab Aktivitas: feed materi, tugas, dan kuis.
+              - Tab Absensi: buka sesi, daftar sesi, dan kehadiran siswa.
 ================================================================================
 -->
 <!DOCTYPE html>
@@ -20,88 +13,261 @@ GUNA FILE   : Halaman satu kelas untuk pengajar. Dua tab:
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="robots" content="noindex, nofollow">
+
     <title>Kelas - Pengajar LMS</title>
+
     <link rel="stylesheet" href="../assets/css/kelas-detail.css">
     <link rel="stylesheet" href="../assets/css/kelas-feed.css">
+    <link rel="stylesheet" href="../assets/css/pengajar-kelas-detail.css">
 </head>
-<body>
+<nav class="kelas-detail-navigation" aria-label="Navigasi kelas">
+    <a href="dashboard.html" class="kelas-detail-back-button">
+        <i class="bi bi-arrow-left"></i>
+        Kembali ke Dashboard
+    </a>
+</nav>
+<body class="pengajar-kelas-detail-page">
 
-    <header>
-        <h1 id="kelasTitle">Memuat kelas...</h1>
-        <p id="kelasSummary"></p>
-        <p id="welcomeText">Memuat...</p>
-        <button type="button" id="logoutButton">Keluar</button>
-    </header>
+    <main class="lms-body-area">
 
-    <nav>
-        <a href="dashboard.html">Kembali ke dashboard</a>
-    </nav>
+        <!-- ===================== HEADER KELAS ===================== -->
+        <header class="kelas-detail-header">
+            <div class="kelas-detail-heading">
+                <span class="kelas-detail-eyebrow">RUANG KELAS PENGAJAR</span>
 
-    <main>
-        <div id="kelasMessage" class="message" role="alert" aria-live="polite" hidden></div>
+                <h1 id="kelasTitle">Memuat kelas...</h1>
 
-        <div id="kelasTabs" class="kelas-tabs" role="tablist" aria-label="Menu kelas">
-            <button type="button" role="tab" id="tab-aktivitas" class="kelas-tabs__button"
-                    data-tab="aktivitas" aria-controls="panel-aktivitas" aria-selected="false">Aktivitas</button>
-            <button type="button" role="tab" id="tab-absensi" class="kelas-tabs__button"
-                    data-tab="absensi" aria-controls="panel-absensi" aria-selected="false">Absensi</button>
+                <p id="kelasSummary" class="kelas-detail-summary"></p>
+
+                <p id="welcomeText" class="kelas-detail-welcome">
+                    Memuat...
+                </p>
+            </div>
+
+            <button type="button" id="logoutButton" class="kelas-logout-button">
+                <span class="kelas-logout-icon" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                         stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M10 17l5-5-5-5"></path>
+                        <path d="M15 12H3"></path>
+                        <path d="M12 3h6a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-6"></path>
+                    </svg>
+                </span>
+                Keluar
+            </button>
+        </header>
+
+        <!-- ===================== PESAN KELAS ===================== -->
+        <div id="kelasMessage"
+             class="message"
+             role="alert"
+             aria-live="polite"
+             hidden></div>
+
+        <!-- ===================== TAB NAVIGASI KELAS ===================== -->
+        <div class="kelas-tabs-wrapper">
+            <div id="kelasTabs"
+                 class="kelas-tabs"
+                 role="tablist"
+                 aria-label="Menu kelas">
+
+                <button type="button"
+                        role="tab"
+                        id="tab-aktivitas"
+                        class="kelas-tabs__button"
+                        data-tab="aktivitas"
+                        aria-controls="panel-aktivitas"
+                        aria-selected="false">
+
+                    <svg viewBox="0 0 24 24" fill="none"
+                         stroke="currentColor" stroke-width="2"
+                         stroke-linecap="round" stroke-linejoin="round"
+                         aria-hidden="true">
+                        <path d="M8 6h13"></path>
+                        <path d="M8 12h13"></path>
+                        <path d="M8 18h13"></path>
+                        <path d="M3 6h.01"></path>
+                        <path d="M3 12h.01"></path>
+                        <path d="M3 18h.01"></path>
+                    </svg>
+
+                    Aktivitas
+                </button>
+
+                <button type="button"
+                        role="tab"
+                        id="tab-absensi"
+                        class="kelas-tabs__button"
+                        data-tab="absensi"
+                        aria-controls="panel-absensi"
+                        aria-selected="false">
+
+                    <svg viewBox="0 0 24 24" fill="none"
+                         stroke="currentColor" stroke-width="2"
+                         stroke-linecap="round" stroke-linejoin="round"
+                         aria-hidden="true">
+                        <rect x="3" y="4" width="18" height="17" rx="2"></rect>
+                        <path d="M16 2v4"></path>
+                        <path d="M8 2v4"></path>
+                        <path d="M3 10h18"></path>
+                        <path d="m9 16 2 2 4-4"></path>
+                    </svg>
+
+                    Absensi
+                </button>
+            </div>
         </div>
 
         <!-- ===================== TAB AKTIVITAS ===================== -->
-        <section role="tabpanel" id="panel-aktivitas" class="kelas-panel" aria-labelledby="tab-aktivitas" hidden>
-            <div class="kelas-feed__toolbar">
-                <strong>+ Buat:</strong>
-                <a id="buat-materi" href="#">Materi</a>
-                <a id="buat-tugas" href="#">Tugas</a>
-                <a id="buat-kuis" href="#">Kuis</a>
+        <section role="tabpanel"
+                 id="panel-aktivitas"
+                 class="kelas-panel"
+                 aria-labelledby="tab-aktivitas"
+                 hidden>
+
+            <div class="kelas-section-heading">
+                <div>
+                    <span class="kelas-section-eyebrow">KEGIATAN KELAS</span>
+                    <h2>Aktivitas Pembelajaran</h2>
+                    <p>Kelola dan pantau materi, tugas, serta kuis kelas.</p>
+                </div>
             </div>
 
-            <div id="feedMessage" class="message" role="alert" aria-live="polite" hidden></div>
+            <div class="kelas-feed__toolbar">
+                <strong>+ Buat:</strong>
 
-            <div id="feedList">
+                <a id="buat-materi" href="#" class="kelas-create-link kelas-create-materi">
+                    <span aria-hidden="true">＋</span>
+                    Materi
+                </a>
+
+                <a id="buat-tugas" href="#" class="kelas-create-link kelas-create-tugas">
+                    <span aria-hidden="true">＋</span>
+                    Tugas
+                </a>
+
+                <a id="buat-kuis" href="#" class="kelas-create-link kelas-create-kuis">
+                    <span aria-hidden="true">＋</span>
+                    Kuis
+                </a>
+            </div>
+
+            <div id="feedMessage"
+                 class="message"
+                 role="alert"
+                 aria-live="polite"
+                 hidden></div>
+
+            <div id="feedList" class="kelas-feed-list">
                 <p>Memuat aktivitas...</p>
             </div>
         </section>
 
         <!-- ===================== TAB ABSENSI ===================== -->
-        <section role="tabpanel" id="panel-absensi" class="kelas-panel" aria-labelledby="tab-absensi" hidden>
+        <section role="tabpanel"
+                 id="panel-absensi"
+                 class="kelas-panel"
+                 aria-labelledby="tab-absensi"
+                 hidden>
+
+            <!-- BUKA SESI ABSENSI -->
             <section class="kelas-panel__section">
-                <h2>Buka Sesi Absensi</h2>
-                <div id="openAbsensiMessage" class="message" role="alert" aria-live="polite" hidden></div>
+
+                <div class="kelas-section-heading">
+                    <div>
+                        <span class="kelas-section-eyebrow">PENGELOLAAN KEHADIRAN</span>
+                        <h2>Buka Sesi Absensi</h2>
+                        <p>Tentukan jadwal absensi untuk siswa di kelas ini.</p>
+                    </div>
+                </div>
+
+                <div id="openAbsensiMessage"
+                     class="message"
+                     role="alert"
+                     aria-live="polite"
+                     hidden></div>
 
                 <form id="openAbsensiForm" novalidate>
-                    <div class="form-field">
-                        <label for="absensiTanggal">Tanggal</label>
-                        <input type="date" id="absensiTanggal" required>
+
+                    <div class="kelas-absensi-form-grid">
+
+                        <div class="form-field">
+                            <label for="absensiTanggal">Tanggal Absensi</label>
+                            <input type="date" id="absensiTanggal" required>
+                        </div>
+
+                        <div class="form-field">
+                            <label for="absensiMode">Mode Absensi</label>
+
+                            <select id="absensiMode">
+                                <option value="siswa">Siswa mengisi sendiri</option>
+                                <option value="manual">Manual (pengajar mengisi)</option>
+                            </select>
+
+                            <small id="absensiModeHint"></small>
+                            <small class="kelas-form-hint">
+                                Mode tidak dapat diubah setelah sesi dibuka.
+                            </small>
+                        </div>
+
+                        <div class="form-field">
+                            <label for="absensiJamBuka">Waktu Buka</label>
+                            <input type="time" id="absensiJamBuka">
+                        </div>
+
+                        <div class="form-field">
+                            <label for="absensiJamTutup">Waktu Tutup</label>
+                            <input type="time" id="absensiJamTutup">
+                        </div>
+
                     </div>
-                    <div class="form-field">
-                        <label for="absensiMode">Mode absensi</label>
-                        <select id="absensiMode">
-                            <option value="siswa">Siswa mengisi sendiri</option>
-                            <option value="manual">Manual (pengajar mengisi)</option>
-                        </select>
-                        <small id="absensiModeHint"></small>
-                        <small>Mode tidak dapat diubah setelah sesi dibuka.</small>
+
+                    <div class="kelas-form-actions">
+                        <button type="submit"
+                                id="openAbsensiButton"
+                                class="kelas-primary-button">
+
+                            <svg viewBox="0 0 24 24" fill="none"
+                                 stroke="currentColor" stroke-width="2"
+                                 stroke-linecap="round" stroke-linejoin="round"
+                                 aria-hidden="true">
+                                <path d="M12 5v14"></path>
+                                <path d="M5 12h14"></path>
+                            </svg>
+
+                            Buka Absensi
+                        </button>
                     </div>
-                    <div class="form-field">
-                        <label for="absensiJamBuka">Waktu buka</label>
-                        <input type="time" id="absensiJamBuka">
-                    </div>
-                    <div class="form-field">
-                        <label for="absensiJamTutup">Waktu tutup</label>
-                        <input type="time" id="absensiJamTutup">
-                    </div>
-                    <button type="submit" id="openAbsensiButton">Buka Absensi</button>
+
                 </form>
             </section>
 
+            <!-- DAFTAR SESI ABSENSI -->
             <section class="kelas-panel__section">
-                <h2>Daftar Sesi Absensi</h2>
-                <p><a id="absensiReportLink" href="absensi-report.html">Lihat report absensi kelas ini</a></p>
-                <div id="absensiListMessage" class="message" role="alert" aria-live="polite" hidden></div>
 
-                <div class="table-scroll">
-                    <table border="1" cellpadding="6" cellspacing="0">
+                <div class="kelas-section-heading kelas-section-heading-row">
+                    <div>
+                        <span class="kelas-section-eyebrow">RIWAYAT KEHADIRAN</span>
+                        <h2>Daftar Sesi Absensi</h2>
+                        <p>Daftar sesi absensi yang telah dibuat untuk kelas ini.</p>
+                    </div>
+
+                    <a id="absensiReportLink"
+                       href="absensi-report.html"
+                       class="kelas-report-link">
+                        Lihat Report
+                        <span aria-hidden="true">→</span>
+                    </a>
+                </div>
+
+                <div id="absensiListMessage"
+                     class="message"
+                     role="alert"
+                     aria-live="polite"
+                     hidden></div>
+
+                <div class="table-scroll kelas-table-scroll">
+                    <table class="lms-table kelas-absensi-table">
                         <thead>
                             <tr>
                                 <th>No</th>
@@ -114,6 +280,7 @@ GUNA FILE   : Halaman satu kelas untuk pengajar. Dua tab:
                                 <th>Aksi</th>
                             </tr>
                         </thead>
+
                         <tbody id="absensiTableBody">
                             <tr>
                                 <td colspan="8">Memuat data...</td>
@@ -123,19 +290,51 @@ GUNA FILE   : Halaman satu kelas untuk pengajar. Dua tab:
                 </div>
             </section>
 
-            <section id="attendanceSection" class="kelas-panel__section" hidden>
-                <h2>Kehadiran Siswa</h2>
-                <div id="attendanceMessage" class="message" role="alert" aria-live="polite" hidden></div>
-                <p id="attendanceMeta">-</p>
-                <p id="attendanceStat">-</p>
-                <p><small id="attendanceModeHint"></small></p>
+            <!-- KEHADIRAN SISWA -->
+            <section id="attendanceSection"
+                     class="kelas-panel__section kelas-attendance-section"
+                     hidden>
 
-                <p>
-                    <button type="button" id="attendanceMarkAllButton">Tandai semua yang belum diisi: Hadir</button>
+                <div class="kelas-section-heading">
+                    <div>
+                        <span class="kelas-section-eyebrow">DATA SISWA</span>
+                        <h2>Kehadiran Siswa</h2>
+                        <p>Periksa dan kelola status kehadiran siswa.</p>
+                    </div>
+                </div>
+
+                <div id="attendanceMessage"
+                     class="message"
+                     role="alert"
+                     aria-live="polite"
+                     hidden></div>
+
+                <div class="kelas-attendance-summary">
+                    <div class="kelas-attendance-meta">
+                        <span class="kelas-summary-label">Informasi Sesi</span>
+                        <p id="attendanceMeta">-</p>
+                    </div>
+
+                    <div class="kelas-attendance-stat">
+                        <span class="kelas-summary-label">Ringkasan Kehadiran</span>
+                        <p id="attendanceStat">-</p>
+                    </div>
+                </div>
+
+                <p class="kelas-attendance-hint">
+                    <small id="attendanceModeHint"></small>
                 </p>
 
-                <div class="table-scroll">
-                    <table border="1" cellpadding="6" cellspacing="0">
+                <div class="kelas-attendance-actions">
+                    <button type="button"
+                            id="attendanceMarkAllButton"
+                            class="kelas-secondary-button">
+                        Tandai semua yang belum diisi: Hadir
+                    </button>
+                </div>
+
+                <div class="table-scroll kelas-table-scroll">
+                    <table class="lms-table kelas-attendance-table">
                         <thead>
                             <tr>
                                 <th>No</th>
@@ -147,20 +346,49 @@ GUNA FILE   : Halaman satu kelas untuk pengajar. Dua tab:
                                 <th>Waktu Dicatat</th>
                             </tr>
                         </thead>
+
                         <tbody id="attendanceTableBody">
                             <tr>
-                                <td colspan="7">Pilih sesi di atas untuk melihat kehadiran.</td>
+                                <td colspan="7">
+                                    Pilih sesi di atas untuk melihat kehadiran.
+                                </td>
                             </tr>
                         </tbody>
                     </table>
                 </div>
 
-                <p><button type="button" id="attendanceSaveButton">Simpan Kehadiran</button></p>
-                <p><small>Hanya baris yang Anda ubah yang disimpan. Status yang diisi siswa sendiri bisa Anda timpa. Siswa yang belum dipilih statusnya tetap "Belum diisi".</small></p>
+                <div class="kelas-form-actions kelas-attendance-save">
+                    <button type="button"
+                            id="attendanceSaveButton"
+                            class="kelas-primary-button">
+
+                        <svg viewBox="0 0 24 24" fill="none"
+                             stroke="currentColor" stroke-width="2"
+                             stroke-linecap="round" stroke-linejoin="round"
+                             aria-hidden="true">
+                            <path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2Z"></path>
+                            <path d="M17 21v-8H7v8"></path>
+                            <path d="M7 3v5h8"></path>
+                        </svg>
+
+                        Simpan Kehadiran
+                    </button>
+                </div>
+
+                <p class="kelas-attendance-note">
+                    <small>
+                        Hanya baris yang Anda ubah yang disimpan.
+                        Status yang diisi siswa sendiri bisa Anda timpa.
+                        Siswa yang belum dipilih statusnya tetap "Belum diisi".
+                    </small>
+                </p>
+
             </section>
         </section>
+
     </main>
 
+    <!-- SCRIPT UTAMA LMS: URUTAN TETAP DIPERTAHANKAN -->
     <script src="../assets/js/api.js"></script>
     <script src="../assets/js/auth.js"></script>
     <script src="../assets/js/pengajar-common.js"></script>
@@ -168,5 +396,6 @@ GUNA FILE   : Halaman satu kelas untuk pengajar. Dua tab:
     <script src="../assets/js/pengajar-kelas-download.js"></script>
     <script src="../assets/js/pengajar-kelas-feed.js"></script>
     <script src="../assets/js/pengajar-kelas-absensi.js"></script>
+
 </body>
 </html>

@@ -1,15 +1,21 @@
+
 /*
 ================================================================================
 LOKASI FILE : frontend/assets/js/profil.js
 GUNA FILE   : Logika halaman profil untuk ketiga peran:
-              frontend/admin/profil.html, frontend/pengajar/profil.html,
-              frontend/siswa/profil.html
-              Peran halaman dibaca dari atribut <body data-role="...">.
-              - Menampilkan nama, kode, peran, dan email saat ini
-                  GET  ../../backend/api/profil/get.php
-              - Mengganti email (email baru menimpa email lama)
-                  POST ../../backend/api/profil/update_email.php  Body: { email }
-              Bergantung pada: api.js (apiRequest) dan auth.js (requireAuth, logout).
+              admin, pengajar, dan siswa.
+
+FUNGSI:
+- Menampilkan nama, kode, peran, dan email.
+- Mengganti email akun.
+- Menampilkan informasi akun dari API.
+
+API:
+GET  ../../backend/api/profil/get.php
+POST ../../backend/api/profil/update_email.php
+
+DEPENDENSI:
+api.js dan auth.js
 ================================================================================
 */
 
@@ -23,10 +29,15 @@ GUNA FILE   : Logika halaman profil untuk ketiga peran:
 
     const EMAIL_MAX_LENGTH = 100;
     const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-    const ROLE_LABEL = { admin: "Admin", pengajar: "Pengajar", siswa: "Siswa" };
 
-    // Proteksi UI: hanya peran yang sesuai halaman. Proteksi sesungguhnya ada di backend (session PHP).
+    const ROLE_LABEL = {
+        admin: "Admin",
+        pengajar: "Pengajar",
+        siswa: "Siswa"
+    };
+
     const user = requireAuth(document.body.getAttribute("data-role"));
+
     if (!user) return;
 
     const messageEl = document.getElementById("profilMessage");
@@ -37,6 +48,8 @@ GUNA FILE   : Logika halaman profil untuk ketiga peran:
     let currentEmail = "";
 
     function showMessage(text, type) {
+        if (!messageEl) return;
+
         messageEl.hidden = false;
         messageEl.textContent = text;
 
@@ -52,26 +65,54 @@ GUNA FILE   : Logika halaman profil untuk ketiga peran:
     }
 
     function hideMessage() {
+        if (!messageEl) return;
+
         messageEl.hidden = true;
         messageEl.textContent = "";
     }
 
     function showCurrentEmail(email) {
         currentEmail = email || "";
-        document.getElementById("profilEmailSaatIni").textContent = currentEmail || "Belum diisi";
+
+        const emailElement = document.getElementById("profilEmailSaatIni");
+
+        if (emailElement) {
+            emailElement.textContent = currentEmail || "Belum diisi";
+        }
     }
 
     async function loadProfil() {
         try {
-            const result = await apiRequest(API.get, { method: "GET" });
+            const result = await apiRequest(API.get, {
+                method: "GET"
+            });
+
             const data = result.data || {};
 
-            document.getElementById("profilNama").textContent = data.nama || "-";
-            document.getElementById("profilKode").textContent = data.kode || "-";
-            document.getElementById("profilRole").textContent = ROLE_LABEL[data.role] || data.role || "-";
+            const namaElement = document.getElementById("profilNama");
+            const kodeElement = document.getElementById("profilKode");
+            const roleElement = document.getElementById("profilRole");
+
+            if (namaElement) {
+                namaElement.textContent = data.nama || "-";
+            }
+
+            if (kodeElement) {
+                kodeElement.textContent = data.kode || "-";
+            }
+
+            if (roleElement) {
+                roleElement.textContent =
+                    ROLE_LABEL[data.role] || data.role || "-";
+            }
+
             showCurrentEmail(data.email);
+
         } catch (error) {
-            showMessage(error.message || "Gagal memuat data profil.", "error");
+            showMessage(
+                error.message || "Gagal memuat data profil.",
+                "error"
+            );
         }
     }
 
@@ -85,16 +126,28 @@ GUNA FILE   : Logika halaman profil untuk ketiga peran:
             showMessage("Email baru wajib diisi.", "error");
             return;
         }
+
         if (newEmail.length > EMAIL_MAX_LENGTH) {
-            showMessage("Email maksimal " + EMAIL_MAX_LENGTH + " karakter.", "error");
+            showMessage(
+                "Email maksimal " + EMAIL_MAX_LENGTH + " karakter.",
+                "error"
+            );
             return;
         }
+
         if (!EMAIL_PATTERN.test(newEmail)) {
-            showMessage("Format email tidak valid. Contoh: nama@contoh.com", "error");
+            showMessage(
+                "Format email tidak valid. Contoh: nama@contoh.com",
+                "error"
+            );
             return;
         }
+
         if (newEmail.toLowerCase() === currentEmail.toLowerCase()) {
-            showMessage("Email baru sama dengan email saat ini.", "error");
+            showMessage(
+                "Email baru sama dengan email saat ini.",
+                "error"
+            );
             return;
         }
 
@@ -104,25 +157,57 @@ GUNA FILE   : Logika halaman profil untuk ketiga peran:
         try {
             const result = await apiRequest(API.updateEmail, {
                 method: "POST",
-                body: { email: newEmail }
+                body: {
+                    email: newEmail
+                }
             });
 
-            showCurrentEmail(result.data && result.data.email ? result.data.email : newEmail);
-            showMessage(result.message || "Email berhasil diperbarui.", "success");
+            showCurrentEmail(
+                result.data && result.data.email
+                    ? result.data.email
+                    : newEmail
+            );
+
+            showMessage(
+                result.message || "Email berhasil diperbarui.",
+                "success"
+            );
+
             form.reset();
+
         } catch (error) {
-            showMessage(error.message || "Gagal memperbarui email.", "error");
+            showMessage(
+                error.message || "Gagal memperbarui email.",
+                "error"
+            );
+
         } finally {
             saveButton.disabled = false;
-            saveButton.textContent = "Simpan Email";
+            saveButton.textContent = "Simpan Perubahan Email";
         }
     }
 
-    document.getElementById("welcomeText").textContent = "Halo, " + (user.nama || "pengguna") + ".";
-    document.getElementById("logoutButton").addEventListener("click", function () {
-        logout();
-    });
+    // Kompatibilitas jika halaman masih menggunakan elemen navbar lama.
+    const welcomeText = document.getElementById("welcomeText");
+    const logoutButton = document.getElementById("logoutButton");
 
-    form.addEventListener("submit", submitEmail);
+    if (welcomeText) {
+        welcomeText.textContent =
+            "Halo, " + (user.nama || "pengguna") + ".";
+    }
+
+    if (logoutButton) {
+        logoutButton.addEventListener("click", function () {
+            logout();
+        });
+    }
+
+    // Event form email.
+    if (form) {
+        form.addEventListener("submit", submitEmail);
+    }
+
+    // Memuat informasi profil.
     loadProfil();
+
 })();

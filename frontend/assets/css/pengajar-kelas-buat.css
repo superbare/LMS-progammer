@@ -1,0 +1,468 @@
+
+/*
+================================================================================
+LOKASI FILE : frontend/assets/css/pengajar-kelas-buat.css
+GUNA FILE   : Styling khusus halaman pembuatan materi, tugas, dan kuis.
+              Menggunakan kelas-detail.css sebagai master stylesheet LMS.
+================================================================================
+*/
+
+/* ================= DASAR HALAMAN ================= */
+
+.pengajar-kelas-buat-page {
+    min-height: 100vh;
+    background: var(--lms-bg-main, #f1f5f9);
+}
+
+.pengajar-kelas-buat-page .lms-app-wrapper {
+    min-height: 100vh;
+}
+
+/* ================= AREA KONTEN ================= */
+
+.pengajar-kelas-buat-page .lms-main-content {
+    flex: 1;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+}
+
+.pengajar-kelas-buat-page .lms-body-area {
+    width: 100%;
+    max-width: 1180px;
+    margin: 0 auto;
+    padding: 32px 36px 48px;
+}
+
+/* ================= TOPBAR ================= */
+
+.pengajar-kelas-buat-page .lms-topbar {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    min-height: var(--lms-topbar-height, 68px);
+    padding: 0 32px;
+    background: #ffffff;
+    border-bottom: 1px solid var(--lms-border-color, #e2e8f0);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.pengajar-kelas-buat-page .lms-topbar-meta {
+    color: #64748b;
+    font-size: 0.88rem;
+    font-weight: 600;
+}
+
+.pengajar-kelas-buat-page .lms-topbar-avatar {
+    width: 40px;
+    height: 40px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #1e40af;
+    background: #eff6ff;
+    border: 1px solid #dbeafe;
+    border-radius: 50%;
+    text-decoration: none;
+    transition: 0.2s ease;
+}
+
+.pengajar-kelas-buat-page .lms-topbar-avatar:hover {
+    color: #ffffff;
+    background: #1e40af;
+}
+
+/* ================= HEADER HALAMAN ================= */
+
+.pengajar-kelas-buat-page .kelas-buat-heading {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 20px;
+    margin-bottom: 18px;
+}
+
+.pengajar-kelas-buat-page .kelas-buat-eyebrow {
+    margin: 0 0 7px;
+    color: #2563eb;
+    font-size: 0.74rem;
+    font-weight: 800;
+    letter-spacing: 1.1px;
+}
+
+.pengajar-kelas-buat-page .lms-page-title {
+    margin: 0 0 7px;
+    color: var(--lms-text-dark, #0f172a);
+    font-size: clamp(1.5rem, 2.5vw, 1.9rem);
+    font-weight: 800;
+    line-height: 1.25;
+}
+
+.pengajar-kelas-buat-page .lms-page-subtitle {
+    margin: 0;
+    color: var(--lms-text-muted, #64748b);
+    font-size: 0.94rem;
+    line-height: 1.6;
+}
+
+/* ================= TOMBOL KEMBALI ================= */
+
+.pengajar-kelas-buat-page .kelas-buat-back {
+    margin: 0 0 22px;
+}
+
+.pengajar-kelas-buat-page .kelas-buat-back a {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    color: #2563eb;
+    font-size: 0.9rem;
+    font-weight: 700;
+    text-decoration: none;
+    transition: color 0.2s ease, gap 0.2s ease;
+}
+
+.pengajar-kelas-buat-page .kelas-buat-back a:hover {
+    color: #1e40af;
+    gap: 10px;
+}
+
+/* ================= PESAN / ALERT ================= */
+
+.pengajar-kelas-buat-page .kelas-buat-message {
+    margin-bottom: 20px;
+}
+
+.pengajar-kelas-buat-page #pageMessage[hidden],
+.pengajar-kelas-buat-page section[hidden] {
+    display: none !important;
+}
+
+/* ================= CARD FORM ================= */
+
+.pengajar-kelas-buat-page .kelas-buat-card {
+    width: 100%;
+    margin-bottom: 24px;
+    overflow: hidden;
+    background: #ffffff;
+    border: 1px solid var(--lms-border-color, #e2e8f0);
+    border-radius: 16px;
+    box-shadow: 0 4px 16px rgba(15, 23, 42, 0.045);
+}
+
+.pengajar-kelas-buat-page .kelas-buat-card-header {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    padding: 22px 26px;
+    background: #ffffff;
+    border-bottom: 1px solid #edf1f6;
+}
+
+.pengajar-kelas-buat-page .kelas-buat-card-header h2 {
+    margin: 0 0 5px;
+    color: #0f172a;
+    font-size: 1.12rem;
+    font-weight: 800;
+}
+
+.pengajar-kelas-buat-page .kelas-buat-card-header p {
+    margin: 0;
+    color: #64748b;
+    font-size: 0.86rem;
+    line-height: 1.5;
+}
+
+.pengajar-kelas-buat-page .kelas-buat-type-icon {
+    width: 48px;
+    height: 48px;
+    flex: 0 0 48px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 13px;
+}
+
+.pengajar-kelas-buat-page .materi-icon {
+    color: #2563eb;
+    background: #eff6ff;
+}
+
+.pengajar-kelas-buat-page .tugas-icon {
+    color: #d97706;
+    background: #fff7ed;
+}
+
+.pengajar-kelas-buat-page .kuis-icon {
+    color: #7c3aed;
+    background: #f5f3ff;
+}
+
+.pengajar-kelas-buat-page .kelas-buat-card-body {
+    padding: 26px;
+}
+
+/* ================= FORM FIELD ================= */
+
+.pengajar-kelas-buat-page .form-field {
+    margin-bottom: 21px;
+}
+
+.pengajar-kelas-buat-page .form-field label {
+    display: block;
+    margin-bottom: 8px;
+    color: #334155;
+    font-size: 0.9rem;
+    font-weight: 700;
+}
+
+.pengajar-kelas-buat-page .form-field input,
+.pengajar-kelas-buat-page .form-field select,
+.pengajar-kelas-buat-page .form-field textarea {
+    display: block;
+    width: 100%;
+    min-height: 45px;
+    padding: 11px 14px;
+    color: #0f172a;
+    background-color: #ffffff;
+    border: 1.5px solid #dbe2ea;
+    border-radius: 9px;
+    outline: none;
+    font-family: inherit;
+    font-size: 0.91rem;
+    line-height: 1.5;
+    box-sizing: border-box;
+    transition: border-color 0.18s ease, box-shadow 0.18s ease;
+}
+
+.pengajar-kelas-buat-page .form-field textarea {
+    min-height: 105px;
+    resize: vertical;
+}
+
+.pengajar-kelas-buat-page .form-field input[type="file"] {
+    min-height: auto;
+    padding: 9px 11px;
+    background: #f8fafc;
+    cursor: pointer;
+}
+
+.pengajar-kelas-buat-page .form-field input[type="file"]::file-selector-button {
+    margin-right: 12px;
+    padding: 7px 12px;
+    color: #1d4ed8;
+    background: #eff6ff;
+    border: 0;
+    border-radius: 6px;
+    font-size: 0.83rem;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+.pengajar-kelas-buat-page .form-field input:focus,
+.pengajar-kelas-buat-page .form-field select:focus,
+.pengajar-kelas-buat-page .form-field textarea:focus {
+    border-color: #3b82f6;
+    box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.13);
+}
+
+.pengajar-kelas-buat-page .form-field input::placeholder,
+.pengajar-kelas-buat-page .form-field textarea::placeholder {
+    color: #a0aaba;
+}
+
+.pengajar-kelas-buat-page .form-field small {
+    display: block;
+    margin-top: 7px;
+    color: #64748b;
+    font-size: 0.79rem;
+    line-height: 1.5;
+}
+
+/* ================= GRID INPUT ================= */
+
+.pengajar-kelas-buat-page .kelas-buat-form-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 18px;
+}
+
+/* ================= TOMBOL SIMPAN ================= */
+
+.pengajar-kelas-buat-page .kelas-buat-form-actions {
+    display: flex;
+    justify-content: flex-end;
+    padding-top: 8px;
+    margin-top: 5px;
+    border-top: 1px solid #edf1f6;
+}
+
+.pengajar-kelas-buat-page .kelas-buat-submit {
+    min-height: 45px;
+    padding: 11px 24px;
+    color: #ffffff;
+    background: #0d234d;
+    border: 0;
+    border-radius: 9px;
+    font-family: inherit;
+    font-size: 0.9rem;
+    font-weight: 750;
+    cursor: pointer;
+    box-shadow: 0 4px 10px rgba(13, 35, 77, 0.14);
+    transition: background 0.2s ease, transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.pengajar-kelas-buat-page .kelas-buat-submit:hover {
+    color: #ffffff;
+    background: #163b7e;
+    transform: translateY(-1px);
+    box-shadow: 0 6px 14px rgba(13, 35, 77, 0.2);
+}
+
+.pengajar-kelas-buat-page .kelas-buat-submit:active {
+    transform: translateY(0);
+}
+
+.pengajar-kelas-buat-page .kelas-buat-submit:focus-visible {
+    outline: 3px solid rgba(59, 130, 246, 0.35);
+    outline-offset: 3px;
+}
+
+/* ================= RESPONSIVE ================= */
+
+@media (max-width: 991.98px) {
+    .pengajar-kelas-buat-page .lms-sidebar {
+        width: 220px;
+        min-width: 220px;
+    }
+
+    .pengajar-kelas-buat-page .lms-body-area {
+        padding: 26px 24px 40px;
+    }
+
+    .pengajar-kelas-buat-page .lms-topbar {
+        padding: 0 24px;
+    }
+}
+
+@media (max-width: 767.98px) {
+    .pengajar-kelas-buat-page .lms-app-wrapper {
+        display: block;
+    }
+
+    .pengajar-kelas-buat-page .lms-sidebar {
+        position: relative;
+        width: 100%;
+        min-width: 0;
+        height: auto;
+        min-height: auto;
+        overflow: visible;
+    }
+
+    .pengajar-kelas-buat-page .lms-sidebar-inner {
+        height: auto;
+        padding: 14px 18px;
+    }
+
+    .pengajar-kelas-buat-page .lms-sidebar-user {
+        margin-bottom: 12px;
+    }
+
+    .pengajar-kelas-buat-page .lms-sidebar-nav {
+        display: flex;
+        flex-direction: row;
+        flex-wrap: wrap;
+        gap: 6px;
+        margin-bottom: 12px;
+    }
+
+    .pengajar-kelas-buat-page .lms-sidebar-nav li {
+        flex: 1 1 auto;
+    }
+
+    .pengajar-kelas-buat-page .lms-sidebar-link {
+        justify-content: center;
+        padding: 9px 10px;
+        font-size: 0.8rem;
+    }
+
+    .pengajar-kelas-buat-page .lms-sidebar-icon {
+        display: none;
+    }
+
+    .pengajar-kelas-buat-page .lms-sidebar-footer {
+        padding-top: 10px;
+        border-top: 1px solid rgba(255, 255, 255, 0.12);
+    }
+
+    .pengajar-kelas-buat-page .lms-logout-btn {
+        width: 100%;
+        justify-content: center;
+    }
+
+    .pengajar-kelas-buat-page .lms-topbar {
+        min-height: 58px;
+        padding: 0 18px;
+    }
+
+    .pengajar-kelas-buat-page .lms-body-area {
+        padding: 24px 18px 36px;
+    }
+
+    .pengajar-kelas-buat-page .kelas-buat-card-header {
+        padding: 19px;
+    }
+
+    .pengajar-kelas-buat-page .kelas-buat-card-body {
+        padding: 20px;
+    }
+}
+
+@media (max-width: 575.98px) {
+    .pengajar-kelas-buat-page .kelas-buat-form-grid {
+        grid-template-columns: 1fr;
+        gap: 0;
+    }
+
+    .pengajar-kelas-buat-page .kelas-buat-heading {
+        margin-bottom: 14px;
+    }
+
+    .pengajar-kelas-buat-page .kelas-buat-card-header {
+        align-items: flex-start;
+        gap: 12px;
+        padding: 17px;
+    }
+
+    .pengajar-kelas-buat-page .kelas-buat-type-icon {
+        width: 42px;
+        height: 42px;
+        flex-basis: 42px;
+    }
+
+    .pengajar-kelas-buat-page .kelas-buat-card-header h2 {
+        font-size: 1rem;
+    }
+
+    .pengajar-kelas-buat-page .kelas-buat-card-header p {
+        font-size: 0.8rem;
+    }
+
+    .pengajar-kelas-buat-page .kelas-buat-card-body {
+        padding: 17px;
+    }
+
+    .pengajar-kelas-buat-page .kelas-buat-form-actions {
+        display: block;
+    }
+
+    .pengajar-kelas-buat-page .kelas-buat-submit {
+        width: 100%;
+    }
+
+    .pengajar-kelas-buat-page .lms-body-area {
+        padding: 21px 14px 30px;
+    }
+}

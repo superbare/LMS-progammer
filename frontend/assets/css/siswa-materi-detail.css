@@ -1,0 +1,721 @@
+
+/* ==========================================================================
+   HALAMAN DETAIL MATERI SISWA
+   File: frontend/assets/css/siswa-materi-detail.css
+   ========================================================================== */
+
+.siswa-materi-detail-page {
+    min-height: 100vh;
+    margin: 0;
+    background: #f3f6fb;
+    color: #1e293b;
+}
+
+.siswa-materi-detail-page *,
+.siswa-materi-detail-page *::before,
+.siswa-materi-detail-page *::after {
+    box-sizing: border-box;
+}
+
+.siswa-materi-detail-page [hidden] {
+    display: none !important;
+}
+
+.siswa-materi-wrapper {
+    width: 100%;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
+
+/* ==========================================================================
+   HEADER
+   ========================================================================== */
+
+.siswa-materi-header {
+    min-height: 88px;
+    width: 100%;
+    padding: 15px 5%;
+    background: #ffffff;
+    border-bottom: 1px solid #e5eaf1;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+    box-shadow: 0 3px 12px rgba(15, 23, 42, 0.035);
+}
+
+.siswa-materi-header-left,
+.siswa-materi-header-right {
+    display: flex;
+    align-items: center;
+}
+
+.siswa-materi-header-left {
+    gap: 14px;
+}
+
+.siswa-materi-brand-icon {
+    width: 48px;
+    height: 48px;
+    border-radius: 13px;
+    background: linear-gradient(135deg, #0b3676, #1676df);
+    color: #ffffff;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+}
+
+.siswa-materi-brand-icon svg {
+    width: 25px;
+    height: 25px;
+}
+
+.siswa-materi-header-left h1 {
+    color: #102a56;
+    font-size: 1.15rem;
+    font-weight: 800;
+    margin: 0 0 3px;
+}
+
+.siswa-materi-header-left p {
+    color: #8492a6;
+    font-size: 0.8rem;
+    margin: 0;
+}
+
+.siswa-materi-header-right {
+    gap: 22px;
+}
+
+.siswa-materi-user {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    min-width: 0;
+}
+
+.siswa-materi-user-avatar {
+    width: 42px;
+    height: 42px;
+    border-radius: 50%;
+    background: #eaf3ff;
+    color: #1769c2;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+}
+
+.siswa-materi-user-avatar svg {
+    width: 21px;
+    height: 21px;
+}
+
+.siswa-materi-user-info {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+}
+
+.siswa-materi-user-label {
+    color: #94a3b8;
+    font-size: 0.7rem;
+    margin-bottom: 2px;
+}
+
+.siswa-materi-user-info strong {
+    color: #1e293b;
+    font-size: 0.85rem;
+    font-weight: 700;
+    max-width: 180px;
+    overflow-wrap: anywhere;
+}
+
+.siswa-materi-logout-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    padding: 10px 16px;
+    border: 1px solid #fee2e2;
+    border-radius: 9px;
+    background: #fff7f7;
+    color: #dc2626;
+    font-size: 0.85rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.siswa-materi-logout-btn svg {
+    width: 17px;
+    height: 17px;
+}
+
+.siswa-materi-logout-btn:hover {
+    background: #fee2e2;
+    border-color: #fecaca;
+}
+
+/* ==========================================================================
+   MAIN CONTENT
+   ========================================================================== */
+
+.siswa-materi-content {
+    width: 100%;
+    max-width: 1180px;
+    padding: 32px 28px 40px;
+    margin: 0 auto;
+    flex: 1;
+}
+
+/* Navigasi */
+
+.siswa-materi-navigation {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 18px;
+    flex-wrap: wrap;
+    margin-bottom: 26px;
+}
+
+.siswa-materi-breadcrumb {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px;
+    color: #94a3b8;
+    font-size: 0.85rem;
+}
+
+.siswa-materi-breadcrumb a {
+    color: #64748b;
+    text-decoration: none;
+    transition: color 0.2s ease;
+}
+
+.siswa-materi-breadcrumb a:hover {
+    color: #0878df;
+}
+
+.siswa-materi-breadcrumb strong {
+    color: #102a56;
+    font-weight: 700;
+}
+
+.siswa-materi-dashboard-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    padding: 10px 15px;
+    border: 1px solid #dbe5f1;
+    border-radius: 9px;
+    background: #ffffff;
+    color: #31547d;
+    text-decoration: none;
+    font-size: 0.82rem;
+    font-weight: 700;
+    transition: all 0.2s ease;
+}
+
+.siswa-materi-dashboard-btn svg {
+    width: 17px;
+    height: 17px;
+}
+
+.siswa-materi-dashboard-btn:hover {
+    color: #0878df;
+    border-color: #93c5fd;
+    background: #f4f9ff;
+}
+
+/* Pesan sistem */
+
+.siswa-materi-message {
+    margin-bottom: 20px;
+}
+
+/* ==========================================================================
+   DETAIL CARD
+   ========================================================================== */
+
+.siswa-materi-card {
+    width: 100%;
+    background: #ffffff;
+    border: 1px solid #e3eaf3;
+    border-radius: 17px;
+    overflow: hidden;
+    box-shadow: 0 5px 22px rgba(15, 42, 80, 0.055);
+}
+
+/* Header Card */
+
+.siswa-materi-card-header {
+    min-height: 112px;
+    padding: 24px 30px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+    background: linear-gradient(135deg, #ffffff 0%, #f5f9ff 100%);
+    border-bottom: 1px solid #e8eef6;
+}
+
+.siswa-materi-heading {
+    display: flex;
+    align-items: center;
+    gap: 17px;
+    min-width: 0;
+}
+
+.siswa-materi-heading-icon {
+    width: 54px;
+    height: 54px;
+    border-radius: 14px;
+    background: linear-gradient(135deg, #e1efff, #d5e8ff);
+    color: #1267bd;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+}
+
+.siswa-materi-heading-icon svg {
+    width: 27px;
+    height: 27px;
+}
+
+.siswa-materi-heading-text {
+    min-width: 0;
+}
+
+.siswa-materi-eyebrow {
+    display: block;
+    margin-bottom: 5px;
+    color: #4384c8;
+    font-size: 0.68rem;
+    font-weight: 800;
+    letter-spacing: 1.2px;
+}
+
+.siswa-materi-heading-text h2 {
+    margin: 0;
+    color: #102a56;
+    font-size: 1.35rem;
+    line-height: 1.4;
+    font-weight: 800;
+    overflow-wrap: anywhere;
+}
+
+.siswa-materi-type-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 8px 14px;
+    border: 1px solid #bfdbfe;
+    border-radius: 30px;
+    background: #eff6ff;
+    color: #1d65b5;
+    font-size: 0.8rem;
+    font-weight: 700;
+    white-space: nowrap;
+    flex-shrink: 0;
+}
+
+.siswa-materi-status-dot {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: #2684e8;
+}
+
+/* Body Card */
+
+.siswa-materi-card-body {
+    padding: 28px 30px;
+}
+
+.siswa-materi-info-heading {
+    margin-bottom: 19px;
+}
+
+.siswa-materi-info-heading h3,
+.siswa-materi-resource-heading h3 {
+    margin: 0 0 5px;
+    color: #1e293b;
+    font-size: 1rem;
+    font-weight: 800;
+}
+
+.siswa-materi-info-heading p,
+.siswa-materi-resource-heading p {
+    margin: 0;
+    color: #8a98aa;
+    font-size: 0.82rem;
+}
+
+/* Informasi Materi */
+
+.siswa-materi-info-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 15px;
+    margin-bottom: 30px;
+}
+
+.siswa-materi-info-item {
+    min-width: 0;
+    min-height: 88px;
+    display: flex;
+    align-items: center;
+    gap: 13px;
+    padding: 15px;
+    background: #f8fafd;
+    border: 1px solid #e8eef6;
+    border-radius: 12px;
+    transition: all 0.2s ease;
+}
+
+.siswa-materi-info-item:hover {
+    border-color: #bfdbfe;
+    background: #f5f9ff;
+    transform: translateY(-2px);
+}
+
+.siswa-materi-info-icon {
+    width: 42px;
+    height: 42px;
+    border-radius: 11px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+}
+
+.siswa-materi-info-icon svg {
+    width: 21px;
+    height: 21px;
+}
+
+.siswa-materi-info-icon.blue {
+    background: #e0efff;
+    color: #2475ca;
+}
+
+.siswa-materi-info-icon.purple {
+    background: #f0eaff;
+    color: #8155ce;
+}
+
+.siswa-materi-info-icon.orange {
+    background: #fff0df;
+    color: #dc8732;
+}
+
+.siswa-materi-info-text {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+    min-width: 0;
+}
+
+.siswa-materi-info-text span {
+    color: #8795a8;
+    font-size: 0.74rem;
+}
+
+.siswa-materi-info-text strong {
+    color: #253b5b;
+    font-size: 0.88rem;
+    font-weight: 700;
+    overflow-wrap: anywhere;
+}
+
+/* Konten Materi */
+
+.siswa-materi-resource-section {
+    padding-top: 25px;
+    border-top: 1px solid #e8eef6;
+}
+
+.siswa-materi-resource-heading {
+    margin-bottom: 17px;
+}
+
+.siswa-materi-resource-content {
+    min-height: 90px;
+    padding: 20px;
+    border: 1px dashed #cbd9e9;
+    border-radius: 12px;
+    background: #f8fafd;
+    color: #475569;
+    overflow-wrap: anywhere;
+}
+
+/* Styling konten dinamis di dalam dAksi */
+
+.siswa-materi-resource-content a {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    max-width: 100%;
+    padding: 11px 17px;
+    border-radius: 9px;
+    background: #1268c4;
+    color: #ffffff;
+    text-decoration: none;
+    font-size: 0.85rem;
+    font-weight: 700;
+    overflow-wrap: anywhere;
+    transition: background 0.2s ease;
+}
+
+.siswa-materi-resource-content a:hover {
+    background: #0c51a0;
+    color: #ffffff;
+}
+
+.siswa-materi-resource-content p {
+    margin-bottom: 10px;
+    color: #475569;
+    font-size: 0.9rem;
+    line-height: 1.7;
+}
+
+.siswa-materi-resource-content iframe,
+.siswa-materi-resource-content video {
+    display: block;
+    width: 100%;
+    max-width: 100%;
+    aspect-ratio: 16 / 9;
+    border: 0;
+    border-radius: 12px;
+    background: #0f172a;
+}
+
+.siswa-materi-resource-content img {
+    max-width: 100%;
+    height: auto;
+    border-radius: 10px;
+}
+
+/* Footer Card */
+
+.siswa-materi-card-footer {
+    min-height: 82px;
+    padding: 17px 30px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 15px;
+    border-top: 1px solid #e8eef6;
+    background: #fcfdff;
+}
+
+.siswa-materi-back-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    padding: 11px 17px;
+    border: 1px solid #d7e2ef;
+    border-radius: 9px;
+    background: #ffffff;
+    color: #31547d;
+    text-decoration: none;
+    font-size: 0.84rem;
+    font-weight: 700;
+    transition: all 0.2s ease;
+}
+
+.siswa-materi-back-btn svg {
+    width: 17px;
+    height: 17px;
+}
+
+.siswa-materi-back-btn:hover {
+    color: #0878df;
+    border-color: #93c5fd;
+    background: #f3f8ff;
+}
+
+.siswa-materi-footer-note {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    color: #94a3b8;
+    font-size: 0.77rem;
+}
+
+.siswa-materi-footer-note svg {
+    width: 16px;
+    height: 16px;
+}
+
+/* ==========================================================================
+   FOOTER HALAMAN
+   ========================================================================== */
+
+.siswa-materi-page-footer {
+    width: 100%;
+    padding: 17px 5%;
+    display: flex;
+    justify-content: space-between;
+    gap: 15px;
+    background: #ffffff;
+    border-top: 1px solid #e5eaf1;
+    color: #94a3b8;
+    font-size: 0.75rem;
+}
+
+/* ==========================================================================
+   RESPONSIVE TABLET
+   ========================================================================== */
+
+@media (max-width: 768px) {
+    .siswa-materi-header {
+        padding: 14px 22px;
+    }
+
+    .siswa-materi-content {
+        padding: 25px 20px 32px;
+    }
+
+    .siswa-materi-card-header {
+        padding: 22px;
+    }
+
+    .siswa-materi-card-body {
+        padding: 24px 22px;
+    }
+
+    .siswa-materi-card-footer {
+        padding: 16px 22px;
+    }
+
+    .siswa-materi-info-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+/* ==========================================================================
+   RESPONSIVE MOBILE
+   ========================================================================== */
+
+@media (max-width: 575.98px) {
+    .siswa-materi-header {
+        padding: 13px 16px;
+        align-items: flex-start;
+    }
+
+    .siswa-materi-brand-icon {
+        width: 42px;
+        height: 42px;
+    }
+
+    .siswa-materi-header-left h1 {
+        font-size: 1rem;
+    }
+
+    .siswa-materi-header-left p {
+        font-size: 0.72rem;
+    }
+
+    .siswa-materi-header-right {
+        gap: 8px;
+    }
+
+    .siswa-materi-user {
+        display: none;
+    }
+
+    .siswa-materi-logout-btn {
+        padding: 9px 11px;
+        font-size: 0.78rem;
+    }
+
+    .siswa-materi-content {
+        padding: 20px 14px 28px;
+    }
+
+    .siswa-materi-navigation {
+        align-items: flex-start;
+        flex-direction: column;
+        gap: 14px;
+        margin-bottom: 20px;
+    }
+
+    .siswa-materi-dashboard-btn {
+        width: 100%;
+    }
+
+    .siswa-materi-card {
+        border-radius: 13px;
+    }
+
+    .siswa-materi-card-header {
+        padding: 19px 17px;
+        align-items: flex-start;
+        flex-direction: column;
+        gap: 14px;
+    }
+
+    .siswa-materi-heading {
+        gap: 12px;
+    }
+
+    .siswa-materi-heading-icon {
+        width: 45px;
+        height: 45px;
+    }
+
+    .siswa-materi-heading-text h2 {
+        font-size: 1.08rem;
+    }
+
+    .siswa-materi-eyebrow {
+        font-size: 0.62rem;
+    }
+
+    .siswa-materi-card-body {
+        padding: 21px 17px;
+    }
+
+    .siswa-materi-info-grid {
+        grid-template-columns: 1fr;
+        gap: 10px;
+    }
+
+    .siswa-materi-info-item {
+        min-height: 75px;
+    }
+
+    .siswa-materi-resource-content {
+        padding: 13px;
+    }
+
+    .siswa-materi-card-footer {
+        align-items: stretch;
+        flex-direction: column;
+        padding: 16px 17px;
+    }
+
+    .siswa-materi-back-btn {
+        width: 100%;
+    }
+
+    .siswa-materi-footer-note {
+        justify-content: center;
+    }
+
+    .siswa-materi-page-footer {
+        padding: 15px 16px;
+        flex-direction: column;
+        text-align: center;
+        gap: 5px;
+    }
+}

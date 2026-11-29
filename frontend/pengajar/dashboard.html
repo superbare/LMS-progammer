@@ -223,8 +223,18 @@ GUNA FILE   : Halaman utama setelah pengajar login.
 
                 <!-- Kartu Tabel Kelas yang Diajar -->
                 <section class="lms-card">
-                    <div class="lms-card-header">
-                        <h2 class="lms-card-title">Kelas yang Anda Ajar</h2>
+                    <div class="lms-card-header d-flex justify-content-between align-items-center flex-wrap gap-2">
+                        <h2 class="lms-card-title mb-0">Kelas yang Anda Ajar</h2>
+                        <div class="d-flex align-items-center gap-2 flex-wrap">
+                            <select id="filterTahunAjaran" class="form-select form-select-sm" style="min-width: 170px;">
+                                <option value="">Semua Tahun Ajaran</option>
+                            </select>
+                            <select id="filterSemester" class="form-select form-select-sm" style="min-width: 150px;">
+                                <option value="">Semua Semester</option>
+                                <option value="ganjil">Ganjil</option>
+                                <option value="genap">Genap</option>
+                            </select>
+                        </div>
                     </div>
                     <div class="lms-card-body p-0">
                         <div class="lms-table-wrapper">

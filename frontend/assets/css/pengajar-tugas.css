@@ -1,0 +1,384 @@
+
+/*
+================================================================================
+LOKASI FILE : frontend/assets/css/pengajar-tugas.css
+GUNA FILE   : Styling khusus halaman pengelolaan tugas pengajar.
+================================================================================
+*/
+
+.pengajar-tugas-page {
+    background: #f5f7fb;
+}
+
+/* =========================================================
+   JUDUL HALAMAN
+========================================================= */
+
+.pengajar-tugas-page .lms-page-title {
+    color: #172b4d;
+    font-size: 1.65rem;
+    font-weight: 800;
+    letter-spacing: -0.4px;
+}
+
+.pengajar-tugas-page .lms-page-subtitle {
+    color: #8491a5;
+    font-size: 0.9rem;
+    line-height: 1.6;
+}
+
+/* =========================================================
+   CARD
+========================================================= */
+
+.pengajar-tugas-page .lms-data-card {
+    overflow: hidden;
+    background: #ffffff;
+    border: 1px solid #e8edf5;
+    border-radius: 14px;
+    box-shadow: 0 3px 14px rgba(15, 23, 42, 0.035);
+}
+
+.pengajar-tugas-page .lms-card-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    padding: 20px 24px;
+    border-bottom: 1px solid #edf0f5;
+}
+
+.pengajar-tugas-page .lms-card-title {
+    margin: 0;
+    color: #172b4d;
+    font-size: 1.05rem;
+    font-weight: 700;
+}
+
+.pengajar-tugas-page .lms-card-subtitle {
+    color: #8491a5;
+    font-size: 0.84rem;
+    line-height: 1.5;
+}
+
+.pengajar-tugas-page .tugas-card-icon {
+    width: 44px;
+    height: 44px;
+    flex: 0 0 44px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 12px;
+    background: #eff6ff;
+    color: #2563eb;
+}
+
+/* =========================================================
+   FILTER KELAS
+========================================================= */
+
+.pengajar-tugas-page .tugas-filter-wrapper {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.pengajar-tugas-page .tugas-filter-wrapper .form-label {
+    color: #64748b;
+    font-size: 0.8rem;
+    font-weight: 700;
+    white-space: nowrap;
+}
+
+.pengajar-tugas-page .tugas-filter-wrapper .form-select {
+    min-width: 180px;
+    min-height: 36px;
+    border-color: #dce3ed;
+    border-radius: 8px;
+    color: #475569;
+    font-size: 0.82rem;
+    box-shadow: none;
+}
+
+.pengajar-tugas-page .tugas-filter-wrapper .form-select:focus {
+    border-color: #5b8def;
+    box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.1);
+}
+
+/* =========================================================
+   FORM
+========================================================= */
+
+.pengajar-tugas-page .form-field {
+    width: 100%;
+}
+
+.pengajar-tugas-page .form-field .form-label {
+    display: block;
+    margin-bottom: 8px;
+    color: #334155;
+    font-size: 0.88rem;
+}
+
+.pengajar-tugas-page .form-field .form-control,
+.pengajar-tugas-page .form-field .form-select {
+    min-height: 44px;
+    border: 1px solid #dce3ed;
+    border-radius: 8px;
+    color: #334155;
+    font-size: 0.9rem;
+    box-shadow: none;
+}
+
+.pengajar-tugas-page .form-field textarea.form-control {
+    min-height: 110px;
+    resize: vertical;
+}
+
+.pengajar-tugas-page .form-field .form-control::placeholder {
+    color: #a0aaba;
+}
+
+.pengajar-tugas-page .form-field .form-control:focus,
+.pengajar-tugas-page .form-field .form-select:focus {
+    border-color: #5b8def;
+    box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.11);
+}
+
+/* =========================================================
+   DROPZONE FILE
+========================================================= */
+
+.pengajar-tugas-page .lms-dropzone {
+    min-height: 165px;
+    border: 2px dashed #cbd5e1;
+    border-radius: 10px;
+    background: #f8fafc;
+    padding: 24px 20px;
+    text-align: center;
+    cursor: pointer;
+    transition: border-color 0.2s ease, background 0.2s ease;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    position: relative;
+}
+
+.pengajar-tugas-page .lms-dropzone:hover,
+.pengajar-tugas-page .lms-dropzone.is-dragover {
+    border-color: #3b82f6;
+    background: #eff6ff;
+}
+
+.pengajar-tugas-page .lms-dropzone-icon {
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    background: #e0f2fe;
+    color: #0284c7;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.pengajar-tugas-page .lms-dropzone-title {
+    max-width: 100%;
+    margin: 0;
+    color: #1e293b;
+    font-size: 0.92rem;
+    font-weight: 600;
+    overflow-wrap: anywhere;
+}
+
+.pengajar-tugas-page .lms-dropzone-subtitle {
+    margin: 0;
+    color: #64748b;
+    font-size: 0.79rem;
+    line-height: 1.5;
+}
+
+/* Input tetap aktif dan bisa diklik melalui area dropzone */
+.pengajar-tugas-page .lms-dropzone input[type="file"] {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    opacity: 0;
+    cursor: pointer;
+}
+
+/* =========================================================
+   TOMBOL SIMPAN
+========================================================= */
+
+.pengajar-tugas-page .tugas-form-footer {
+    display: flex;
+    justify-content: flex-end;
+    align-items: center;
+}
+
+.pengajar-tugas-page .btn-lms-simpan {
+    min-width: 170px;
+    min-height: 43px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 10px 20px;
+    border: 0;
+    border-radius: 8px;
+    background: #2563eb;
+    color: #ffffff;
+    font-size: 0.88rem;
+    font-weight: 700;
+    transition: background 0.2s ease;
+}
+
+.pengajar-tugas-page .btn-lms-simpan:hover {
+    background: #1d4ed8;
+    color: #ffffff;
+}
+
+.pengajar-tugas-page .btn-lms-simpan:disabled {
+    cursor: not-allowed;
+    opacity: 0.65;
+}
+
+/* =========================================================
+   ALERT / PESAN
+========================================================= */
+
+.pengajar-tugas-page .alert[hidden] {
+    display: none !important;
+}
+
+.pengajar-tugas-page .alert:not([hidden]) {
+    display: block;
+    border-radius: 8px;
+    font-size: 0.87rem;
+}
+
+/* =========================================================
+   TABEL DAFTAR TUGAS
+========================================================= */
+
+.pengajar-tugas-page .table-responsive {
+    width: 100%;
+    overflow-x: auto;
+}
+
+.pengajar-tugas-page .lms-custom-table {
+    width: 100%;
+    min-width: 900px;
+    margin: 0;
+    border-collapse: collapse;
+    background: #ffffff;
+}
+
+.pengajar-tugas-page .lms-custom-table thead th {
+    padding: 14px 13px;
+    border-bottom: 1px solid #e8edf5;
+    background: #f8fafc;
+    color: #64748b;
+    font-size: 0.76rem;
+    font-weight: 700;
+    text-align: left;
+    white-space: nowrap;
+}
+
+.pengajar-tugas-page .lms-custom-table tbody td {
+    padding: 14px 13px;
+    border-bottom: 1px solid #edf1f6;
+    color: #475569;
+    font-size: 0.82rem;
+    vertical-align: middle;
+}
+
+.pengajar-tugas-page .lms-custom-table tbody tr:last-child td {
+    border-bottom: 0;
+}
+
+.pengajar-tugas-page .lms-custom-table tbody tr:hover {
+    background: #f8fafc;
+}
+
+/* Tombol Tutup dibuat oleh pengajar-tugas.js */
+.pengajar-tugas-page .btn-close-tugas {
+    min-width: 72px;
+    padding: 6px 12px;
+    border: 1px solid #fecaca;
+    border-radius: 7px;
+    background: #fff1f2;
+    color: #dc2626;
+    font-size: 0.78rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition: background 0.2s ease, color 0.2s ease;
+}
+
+.pengajar-tugas-page .btn-close-tugas:hover {
+    background: #dc2626;
+    color: #ffffff;
+}
+
+.pengajar-tugas-page .btn-close-tugas:disabled {
+    cursor: not-allowed;
+    opacity: 0.6;
+}
+
+/* =========================================================
+   RESPONSIVE
+========================================================= */
+
+@media (max-width: 767.98px) {
+    .pengajar-tugas-page .lms-body-area {
+        padding: 16px;
+    }
+
+    .pengajar-tugas-page .lms-card-header {
+        padding: 17px;
+    }
+
+    .pengajar-tugas-page .tugas-list-header {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .pengajar-tugas-page .tugas-filter-wrapper {
+        width: 100%;
+        align-items: center;
+    }
+
+    .pengajar-tugas-page .tugas-filter-wrapper .form-select {
+        flex: 1;
+        min-width: 0;
+    }
+
+    .pengajar-tugas-page .tugas-form-footer {
+        display: block;
+    }
+
+    .pengajar-tugas-page .tugas-form-footer .btn-lms-simpan {
+        width: 100%;
+    }
+
+    .pengajar-tugas-page .lms-page-title {
+        font-size: 1.4rem;
+    }
+}
+
+@media (max-width: 575.98px) {
+    .pengajar-tugas-page .lms-card-title {
+        font-size: 0.98rem;
+    }
+
+    .pengajar-tugas-page .lms-dropzone {
+        min-height: 150px;
+        padding: 20px 14px;
+    }
+
+    .pengajar-tugas-page .lms-custom-table {
+        min-width: 850px;
+    }
+}

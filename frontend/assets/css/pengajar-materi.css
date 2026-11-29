@@ -1,0 +1,761 @@
+
+/*
+================================================================================
+LOKASI FILE : frontend/assets/css/pengajar-materi.css
+GUNA FILE   : Styling halaman Kelola Materi Pengajar LMS.
+================================================================================
+*/
+
+.pengajar-materi-page {
+    --materi-primary: #2563eb;
+    --materi-primary-dark: #1d4ed8;
+    --materi-navy: #0f172a;
+    --materi-text: #1e293b;
+    --materi-muted: #64748b;
+    --materi-border: #e2e8f0;
+    --materi-background: #f1f5f9;
+
+    min-height: 100vh;
+    margin: 0;
+    color: var(--materi-text);
+    background: var(--materi-background);
+    font-family: Arial, Helvetica, sans-serif;
+}
+
+.pengajar-materi-page *,
+.pengajar-materi-page *::before,
+.pengajar-materi-page *::after {
+    box-sizing: border-box;
+}
+
+.pengajar-materi-page button,
+.pengajar-materi-page input,
+.pengajar-materi-page select {
+    font: inherit;
+}
+
+/* =========================================================
+   LAYOUT
+========================================================= */
+
+.pengajar-materi-page .lms-app-wrapper {
+    display: flex;
+    min-height: 100vh;
+}
+
+.pengajar-materi-page .lms-main-content {
+    flex: 1;
+    min-width: 0;
+    margin-left: 260px;
+}
+
+.pengajar-materi-page .lms-body-area {
+    width: 100%;
+    max-width: 1600px;
+    margin: 0 auto;
+    padding: 30px;
+}
+
+.pengajar-materi-page .materi-page-heading {
+    margin-bottom: 25px;
+}
+
+.pengajar-materi-page .lms-page-title {
+    color: var(--materi-navy);
+    font-size: 27px;
+    font-weight: 800;
+    letter-spacing: -0.5px;
+}
+
+.pengajar-materi-page .lms-page-subtitle {
+    color: var(--materi-muted);
+    font-size: 14px;
+    line-height: 1.6;
+}
+
+/* =========================================================
+   SIDEBAR
+========================================================= */
+
+.pengajar-materi-page .lms-sidebar {
+    position: fixed;
+    z-index: 1050;
+    inset: 0 auto 0 0;
+    display: flex;
+    width: 260px;
+    overflow: hidden;
+    color: #fff;
+    background: linear-gradient(180deg, #101d3a 0%, #14264b 100%);
+}
+
+.pengajar-materi-page .lms-sidebar-stars {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    opacity: 0.22;
+    background-image:
+        radial-gradient(circle, #fff 1px, transparent 1.5px),
+        radial-gradient(circle, #93c5fd 1px, transparent 1.5px);
+    background-size: 47px 47px, 73px 73px;
+    background-position: 0 0, 22px 31px;
+}
+
+.pengajar-materi-page .lms-sidebar-inner {
+    position: relative;
+    z-index: 1;
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+    min-height: 100%;
+    padding: 25px 17px 18px;
+}
+
+.pengajar-materi-page .lms-sidebar-user {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    min-width: 0;
+    margin-bottom: 34px;
+    padding: 10px 8px;
+    color: #fff;
+    text-decoration: none;
+    border-radius: 12px;
+}
+
+.pengajar-materi-page .lms-sidebar-user:hover {
+    color: #fff;
+    background: rgba(255, 255, 255, 0.08);
+}
+
+.pengajar-materi-page .lms-sidebar-avatar {
+    display: grid;
+    flex: 0 0 43px;
+    width: 43px;
+    height: 43px;
+    place-items: center;
+    color: #fff;
+    background: rgba(255, 255, 255, 0.14);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    border-radius: 50%;
+}
+
+.pengajar-materi-page .lms-sidebar-userinfo {
+    min-width: 0;
+}
+
+.pengajar-materi-page .lms-sidebar-username {
+    overflow: hidden;
+    margin: 0 0 4px;
+    font-size: 14px;
+    font-weight: 700;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.pengajar-materi-page .lms-sidebar-role {
+    margin: 0;
+    color: #bfdbfe;
+    font-size: 11px;
+}
+
+.pengajar-materi-page .lms-sidebar-nav {
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.pengajar-materi-page .lms-sidebar-link {
+    display: flex;
+    align-items: center;
+    gap: 13px;
+    min-height: 46px;
+    padding: 11px 13px;
+    color: #cbd5e1;
+    font-size: 13px;
+    font-weight: 600;
+    text-decoration: none;
+    border-radius: 9px;
+    transition: background 0.2s ease, color 0.2s ease;
+}
+
+.pengajar-materi-page .lms-sidebar-link:hover {
+    color: #fff;
+    background: rgba(255, 255, 255, 0.1);
+}
+
+.pengajar-materi-page .lms-sidebar-link.active {
+    color: #fff;
+    background: #2563eb;
+    box-shadow: 0 5px 14px rgba(37, 99, 235, 0.25);
+}
+
+.pengajar-materi-page .lms-sidebar-icon {
+    display: flex;
+    flex: 0 0 20px;
+    align-items: center;
+    justify-content: center;
+}
+
+.pengajar-materi-page .lms-sidebar-footer {
+    margin-top: auto;
+    padding-top: 25px;
+}
+
+.pengajar-materi-page .lms-logout-btn {
+    display: flex;
+    align-items: center;
+    justify-content: flex-start;
+    gap: 12px;
+    width: 100%;
+    padding: 12px 13px;
+    color: #fecaca;
+    font-size: 13px;
+    font-weight: 700;
+    background: rgba(239, 68, 68, 0.12);
+    border: 1px solid rgba(248, 113, 113, 0.2);
+    border-radius: 9px;
+    transition: 0.2s ease;
+}
+
+.pengajar-materi-page .lms-logout-btn:hover {
+    color: #fff;
+    background: #dc2626;
+}
+
+/* =========================================================
+   TOPBAR
+========================================================= */
+
+.pengajar-materi-page .lms-topbar {
+    position: sticky;
+    z-index: 900;
+    top: 0;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    min-height: 70px;
+    padding: 0 30px;
+    background: #fff;
+    border-bottom: 1px solid var(--materi-border);
+    box-shadow: 0 2px 8px rgba(15, 23, 42, 0.025);
+}
+
+.pengajar-materi-page .lms-topbar-left,
+.pengajar-materi-page .lms-topbar-right {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+}
+
+.pengajar-materi-page .lms-topbar-meta {
+    color: var(--materi-muted);
+    font-size: 12px;
+    font-weight: 600;
+}
+
+.pengajar-materi-page .lms-topbar-avatar {
+    display: grid;
+    width: 39px;
+    height: 39px;
+    place-items: center;
+    color: var(--materi-primary);
+    background: #eff6ff;
+    border: 1px solid #dbeafe;
+    border-radius: 50%;
+    text-decoration: none;
+}
+
+.pengajar-materi-page .lms-topbar-avatar:hover {
+    color: #fff;
+    background: var(--materi-primary);
+}
+
+.pengajar-materi-page .lms-menu-toggle {
+    display: none;
+    width: 40px;
+    height: 40px;
+    place-items: center;
+    color: var(--materi-text);
+    background: #f8fafc;
+    border: 1px solid var(--materi-border);
+    border-radius: 9px;
+}
+
+/* =========================================================
+   CARD
+========================================================= */
+
+.pengajar-materi-page .lms-data-card {
+    min-width: 0;
+    overflow: hidden;
+    background: #fff;
+    border: 1px solid #e8edf4;
+    border-radius: 13px;
+    box-shadow: 0 4px 16px rgba(15, 23, 42, 0.035);
+}
+
+.pengajar-materi-page .lms-card-header {
+    padding: 20px 22px;
+    border-bottom: 1px solid #edf1f5;
+}
+
+.pengajar-materi-page .lms-card-title {
+    color: var(--materi-navy);
+    font-size: 17px;
+    font-weight: 800;
+}
+
+.pengajar-materi-page .lms-card-subtitle {
+    font-size: 12px;
+    line-height: 1.6;
+}
+
+.pengajar-materi-page .materi-form-content {
+    padding: 22px;
+}
+
+/* =========================================================
+   FILTER KELAS
+========================================================= */
+
+.pengajar-materi-page .materi-list-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 18px;
+    flex-wrap: wrap;
+}
+
+.pengajar-materi-page .materi-filter {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.pengajar-materi-page .materi-filter .form-select {
+    min-width: 180px;
+}
+
+/* =========================================================
+   FORM
+========================================================= */
+
+.pengajar-materi-page .form-field label {
+    display: block;
+    margin-bottom: 8px;
+    color: #334155;
+    font-size: 12px;
+}
+
+.pengajar-materi-page .form-control,
+.pengajar-materi-page .form-select {
+    min-height: 43px;
+    color: var(--materi-text);
+    font-size: 13px;
+    border: 1px solid #dbe2ea;
+    border-radius: 8px;
+    box-shadow: none;
+}
+
+.pengajar-materi-page .form-control:focus,
+.pengajar-materi-page .form-select:focus {
+    border-color: #60a5fa;
+    box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.1);
+}
+
+.pengajar-materi-page .form-control::placeholder {
+    color: #94a3b8;
+    font-size: 12px;
+}
+
+/* =========================================================
+   FILE DROPZONE
+========================================================= */
+
+.pengajar-materi-page .lms-dropzone {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    min-height: 180px;
+    padding: 25px 18px;
+    overflow: hidden;
+    text-align: center;
+    background: #f8fbff;
+    border: 2px dashed #bfcee2;
+    border-radius: 12px;
+    transition: background 0.2s ease, border-color 0.2s ease;
+}
+
+.pengajar-materi-page .lms-dropzone:hover,
+.pengajar-materi-page .lms-dropzone:focus-within {
+    background: #eff6ff;
+    border-color: var(--materi-primary);
+}
+
+.pengajar-materi-page .lms-dropzone-icon {
+    display: grid;
+    width: 49px;
+    height: 49px;
+    margin-bottom: 12px;
+    place-items: center;
+    color: var(--materi-primary);
+    background: #dbeafe;
+    border-radius: 12px;
+}
+
+.pengajar-materi-page .lms-dropzone-title {
+    margin: 0 0 7px;
+    color: #1e40af;
+    font-size: 13px;
+    font-weight: 700;
+    overflow-wrap: anywhere;
+}
+
+.pengajar-materi-page .lms-dropzone-subtitle {
+    margin: 0;
+    color: var(--materi-muted);
+    font-size: 11px;
+    line-height: 1.6;
+}
+
+/* Input file asli tetap digunakan */
+.pengajar-materi-page #materiFile {
+    display: block;
+    width: 100%;
+    max-width: 340px;
+    margin-top: 15px;
+    color: var(--materi-muted);
+    font-size: 11px;
+}
+
+.pengajar-materi-page #materiFile::file-selector-button {
+    margin-right: 10px;
+    padding: 8px 12px;
+    color: #1d4ed8;
+    font-size: 11px;
+    font-weight: 700;
+    background: #dbeafe;
+    border: 0;
+    border-radius: 6px;
+    cursor: pointer;
+}
+
+.pengajar-materi-page #materiFile::file-selector-button:hover {
+    background: #bfdbfe;
+}
+
+.pengajar-materi-page .materi-form-actions {
+    display: flex;
+    justify-content: flex-end;
+}
+
+.pengajar-materi-page .btn-lms-simpan {
+    min-width: 170px;
+    min-height: 42px;
+    padding: 10px 18px;
+    color: #fff;
+    font-size: 13px;
+    font-weight: 700;
+    background: var(--materi-primary);
+    border: 0;
+    border-radius: 8px;
+    transition: background 0.2s ease, transform 0.2s ease;
+}
+
+.pengajar-materi-page .btn-lms-simpan:hover {
+    background: var(--materi-primary-dark);
+    transform: translateY(-1px);
+}
+
+.pengajar-materi-page .btn-lms-simpan:disabled {
+    cursor: not-allowed;
+    opacity: 0.65;
+    transform: none;
+}
+
+/* =========================================================
+   ALERT
+========================================================= */
+
+.pengajar-materi-page #materiMessage {
+    margin-bottom: 20px;
+    font-size: 13px;
+    border-radius: 8px;
+}
+
+.pengajar-materi-page #materiMessage[hidden] {
+    display: none !important;
+}
+
+/* =========================================================
+   TABLE
+========================================================= */
+
+.pengajar-materi-page .materi-table-wrapper {
+    padding: 18px;
+}
+
+.pengajar-materi-page .lms-custom-table {
+    width: 100%;
+    min-width: 650px;
+    margin: 0;
+    color: #334155;
+    font-size: 12px;
+    border-collapse: separate;
+    border-spacing: 0;
+}
+
+.pengajar-materi-page .lms-custom-table thead th {
+    padding: 14px 12px;
+    color: #475569;
+    font-size: 11px;
+    font-weight: 800;
+    white-space: nowrap;
+    background: #f8fafc;
+    border-top: 1px solid #e8edf4;
+    border-bottom: 1px solid #e8edf4;
+}
+
+.pengajar-materi-page .lms-custom-table thead th:first-child {
+    border-left: 1px solid #e8edf4;
+    border-radius: 8px 0 0 0;
+}
+
+.pengajar-materi-page .lms-custom-table thead th:last-child {
+    border-right: 1px solid #e8edf4;
+    border-radius: 0 8px 0 0;
+}
+
+.pengajar-materi-page .lms-custom-table tbody td {
+    padding: 14px 12px;
+    vertical-align: middle;
+    border-bottom: 1px solid #edf1f5;
+}
+
+.pengajar-materi-page .lms-custom-table tbody tr:hover {
+    background: #f8fbff;
+}
+
+/* =========================================================
+   MODAL LOGOUT
+========================================================= */
+
+.pengajar-materi-page .lms-modal-backdrop {
+    position: fixed;
+    z-index: 2000;
+    inset: 0;
+    display: none;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+    background: rgba(15, 23, 42, 0.58);
+    backdrop-filter: blur(3px);
+}
+
+.pengajar-materi-page .lms-modal-backdrop.show {
+    display: flex;
+}
+
+.pengajar-materi-page .lms-modal-card {
+    width: 100%;
+    max-width: 390px;
+    padding: 28px;
+    text-align: center;
+    background: #fff;
+    border-radius: 16px;
+    box-shadow: 0 20px 60px rgba(15, 23, 42, 0.2);
+    animation: materiModalIn 0.2s ease;
+}
+
+.pengajar-materi-page .lms-modal-icon {
+    display: grid;
+    width: 58px;
+    height: 58px;
+    margin: 0 auto 17px;
+    place-items: center;
+    color: #dc2626;
+    background: #fef2f2;
+    border-radius: 50%;
+}
+
+.pengajar-materi-page .lms-modal-title {
+    margin-bottom: 9px;
+    color: var(--materi-navy);
+    font-size: 19px;
+    font-weight: 800;
+}
+
+.pengajar-materi-page .lms-modal-desc {
+    margin-bottom: 23px;
+    color: var(--materi-muted);
+    font-size: 13px;
+    line-height: 1.6;
+}
+
+.pengajar-materi-page .lms-modal-buttons {
+    display: flex;
+    justify-content: center;
+    gap: 10px;
+}
+
+.pengajar-materi-page .btn-modal-cancel,
+.pengajar-materi-page .btn-modal-confirm {
+    min-width: 115px;
+    padding: 10px 16px;
+    font-size: 12px;
+    font-weight: 700;
+    border-radius: 8px;
+}
+
+.pengajar-materi-page .btn-modal-cancel {
+    color: #475569;
+    background: #f1f5f9;
+    border: 1px solid #e2e8f0;
+}
+
+.pengajar-materi-page .btn-modal-cancel:hover {
+    background: #e2e8f0;
+}
+
+.pengajar-materi-page .btn-modal-confirm {
+    color: #fff;
+    background: #dc2626;
+    border: 1px solid #dc2626;
+}
+
+.pengajar-materi-page .btn-modal-confirm:hover {
+    background: #b91c1c;
+}
+
+@keyframes materiModalIn {
+    from {
+        opacity: 0;
+        transform: translateY(10px) scale(0.98);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+
+/* =========================================================
+   SIDEBAR OVERLAY
+========================================================= */
+
+.pengajar-materi-page .sidebar-overlay {
+    position: fixed;
+    z-index: 1040;
+    inset: 0;
+    display: none;
+    background: rgba(15, 23, 42, 0.5);
+}
+
+.pengajar-materi-page .sidebar-overlay.show {
+    display: block;
+}
+
+/* =========================================================
+   RESPONSIVE
+========================================================= */
+
+@media (max-width: 991.98px) {
+    .pengajar-materi-page .lms-sidebar {
+        transform: translateX(-100%);
+        transition: transform 0.25s ease;
+    }
+
+    .pengajar-materi-page .lms-sidebar.show {
+        transform: translateX(0);
+    }
+
+    .pengajar-materi-page .lms-main-content {
+        width: 100%;
+        margin-left: 0;
+    }
+
+    .pengajar-materi-page .lms-menu-toggle {
+        display: grid;
+    }
+
+    .pengajar-materi-page .lms-body-area {
+        padding: 24px;
+    }
+
+    .pengajar-materi-page .lms-topbar {
+        padding: 0 22px;
+    }
+}
+
+@media (max-width: 575.98px) {
+    .pengajar-materi-page .lms-body-area {
+        padding: 17px 13px 25px;
+    }
+
+    .pengajar-materi-page .lms-topbar {
+        min-height: 62px;
+        padding: 0 14px;
+    }
+
+    .pengajar-materi-page .lms-topbar-meta {
+        font-size: 10px;
+    }
+
+    .pengajar-materi-page .lms-page-title {
+        font-size: 23px;
+    }
+
+    .pengajar-materi-page .lms-page-subtitle {
+        font-size: 12px;
+    }
+
+    .pengajar-materi-page .lms-card-header {
+        padding: 17px;
+    }
+
+    .pengajar-materi-page .materi-form-content {
+        padding: 17px;
+    }
+
+    .pengajar-materi-page .materi-table-wrapper {
+        padding: 12px;
+    }
+
+    .pengajar-materi-page .materi-list-header {
+        align-items: stretch;
+    }
+
+    .pengajar-materi-page .materi-filter {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .pengajar-materi-page .materi-filter .form-select {
+        width: 100%;
+    }
+
+    .pengajar-materi-page .materi-form-actions {
+        justify-content: stretch;
+    }
+
+    .pengajar-materi-page .btn-lms-simpan {
+        width: 100%;
+    }
+
+    .pengajar-materi-page .lms-modal-card {
+        padding: 23px 18px;
+    }
+
+    .pengajar-materi-page .lms-modal-buttons {
+        flex-direction: column-reverse;
+    }
+
+    .pengajar-materi-page .btn-modal-cancel,
+    .pengajar-materi-page .btn-modal-confirm {
+        width: 100%;
+    }
+}

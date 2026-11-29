@@ -1,3 +1,4 @@
+
 <!--
 ================================================================================
 LOKASI FILE : frontend/pengajar/kelas-buat.html
@@ -14,109 +15,403 @@ GUNA FILE   : Form buat materi / tugas / kuis untuk satu kelas.
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="robots" content="noindex, nofollow">
     <title id="pageTitle">Buat - Pengajar LMS</title>
+
+    <!-- Bootstrap Lokal -->
+    <link rel="stylesheet" href="../assets/bootstrap/css/bootstrap.min.css">
+
+    <!-- Master CSS LMS -->
     <link rel="stylesheet" href="../assets/css/kelas-detail.css">
     <link rel="stylesheet" href="../assets/css/kelas-feed.css">
+
+    <!-- CSS Khusus Halaman -->
+    <link rel="stylesheet" href="../assets/css/pengajar-kelas-buat.css">
 </head>
-<body>
+<body class="pengajar-kelas-buat-page">
 
-    <header>
-        <h1 id="pageHeading">Memuat...</h1>
-        <p id="kelasNama"></p>
-        <p id="welcomeText">Memuat...</p>
-        <button type="button" id="logoutButton">Keluar</button>
-    </header>
+    <div class="lms-app-wrapper">
 
-    <nav>
-        <a id="backToKelasLink" href="dashboard.html">Kembali ke kelas</a>
-    </nav>
+        <!-- ================= SIDEBAR ================= -->
+       <!--  <aside class="lms-sidebar">
+            <div class="lms-sidebar-stars"></div>
 
-    <main>
-        <div id="pageMessage" class="message" role="alert" aria-live="polite" hidden></div>
+            <div class="lms-sidebar-inner">
 
-        <!-- ===================== FORM MATERI ===================== -->
-        <section id="sectionMateri" hidden>
-            <form id="createMateriForm" enctype="multipart/form-data" novalidate>
-                <div class="form-field">
-                    <label for="materiJudul">Judul</label>
-                    <input type="text" id="materiJudul" name="judul" required maxlength="200" autocomplete="off">
-                </div>
-                <div class="form-field">
-                    <label for="materiTipe">Tipe</label>
-                    <select id="materiTipe" name="tipe" required>
-                        <option value="file">File</option>
-                        <option value="link">Link / Video</option>
-                        <option value="teks">Teks</option>
-                    </select>
-                </div>
-                <div class="form-field">
-                    <label for="materiLink">Link (opsional, untuk tipe link/video)</label>
-                    <input type="url" id="materiLink" name="link" maxlength="500" placeholder="https://...">
-                </div>
-                <div class="form-field">
-                    <label for="materiFile">File (opsional)</label>
-                    <input type="file" id="materiFile" name="file"
-                        accept=".pdf,.doc,.docx,.ppt,.pptx,.xls,.xlsx,.zip,.jpg,.jpeg,.png,.gif,.mp4">
-                </div>
-                <button type="submit" id="createMateriButton">Simpan Materi</button>
-            </form>
-        </section>
+                <a href="profil.html" class="lms-sidebar-user">
+                    <div class="lms-sidebar-avatar">
+                        <svg width="24" height="24" viewBox="0 0 24 24"
+                             fill="none" stroke="currentColor" stroke-width="2"
+                             stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/>
+                            <circle cx="12" cy="7" r="4"/>
+                        </svg>
+                    </div>
 
-        <!-- ===================== FORM TUGAS ===================== -->
-        <section id="sectionTugas" hidden>
-            <form id="createTugasForm" enctype="multipart/form-data" novalidate>
-                <div class="form-field">
-                    <label for="tugasJudul">Judul</label>
-                    <input type="text" id="tugasJudul" name="judul" required maxlength="200" autocomplete="off">
-                </div>
-                <div class="form-field">
-                    <label for="tugasDeskripsi">Deskripsi (opsional)</label>
-                    <textarea id="tugasDeskripsi" name="deskripsi" rows="3" maxlength="2000"></textarea>
-                </div>
-                <div class="form-field">
-                    <label for="tugasWaktuMulai">Waktu mulai</label>
-                    <input type="datetime-local" id="tugasWaktuMulai" name="waktu_mulai" required>
-                </div>
-                <div class="form-field">
-                    <label for="tugasDeadline">Deadline</label>
-                    <input type="datetime-local" id="tugasDeadline" name="deadline" required>
-                </div>
-                <div class="form-field">
-                    <label for="tugasFile">File lampiran (opsional)</label>
-                    <input type="file" id="tugasFile" name="file"
-                        accept=".pdf,.doc,.docx,.ppt,.pptx,.xls,.xlsx,.zip,.jpg,.jpeg,.png">
-                </div>
-                <button type="submit" id="createTugasButton">Simpan Tugas</button>
-            </form>
-        </section>
+                    <div class="lms-sidebar-userinfo">
+                        <p class="lms-sidebar-username" id="welcomeText">Memuat...</p>
+                        <p class="lms-sidebar-role">Pengajar LMS</p>
+                    </div>
+                </a>
 
-        <!-- ===================== FORM KUIS ===================== -->
-        <section id="sectionKuis" hidden>
-            <form id="createKuisForm" novalidate>
-                <div class="form-field">
-                    <label for="kuisJudul">Judul</label>
-                    <input type="text" id="kuisJudul" required maxlength="200" autocomplete="off">
-                </div>
-                <div class="form-field">
-                    <label for="kuisDeskripsi">Deskripsi (opsional)</label>
-                    <textarea id="kuisDeskripsi" rows="2" maxlength="5000"></textarea>
-                </div>
-                <div class="form-field">
-                    <label for="kuisDurasi">Durasi (menit)</label>
-                    <input type="number" id="kuisDurasi" required min="1" max="600" value="30">
-                </div>
-                <div class="form-field">
-                    <label for="kuisWaktuMulai">Waktu mulai (opsional)</label>
-                    <input type="datetime-local" id="kuisWaktuMulai">
-                </div>
-                <div class="form-field">
-                    <label for="kuisWaktuSelesai">Waktu selesai (opsional)</label>
-                    <input type="datetime-local" id="kuisWaktuSelesai">
-                </div>
-                <button type="submit" id="createKuisButton">Simpan sebagai Draft</button>
-            </form>
-        </section>
-    </main>
+                <nav>
+                    <ul class="lms-sidebar-nav">
+                        <li>
+                            <a href="dashboard.html" class="lms-sidebar-link">
+                                <span class="lms-sidebar-icon">
+                                    <svg width="18" height="18" viewBox="0 0 24 24"
+                                         fill="none" stroke="currentColor" stroke-width="2"
+                                         stroke-linecap="round" stroke-linejoin="round">
+                                        <rect width="7" height="9" x="3" y="3" rx="1"/>
+                                        <rect width="7" height="5" x="14" y="3" rx="1"/>
+                                        <rect width="7" height="9" x="14" y="12" rx="1"/>
+                                        <rect width="7" height="5" x="3" y="16" rx="1"/>
+                                    </svg>
+                                </span>
+                                <span>Dashboard</span>
+                            </a>
+                        </li>
 
+                        <li>
+                            <a href="profil.html" class="lms-sidebar-link">
+                                <span class="lms-sidebar-icon">
+                                    <svg width="18" height="18" viewBox="0 0 24 24"
+                                         fill="none" stroke="currentColor" stroke-width="2"
+                                         stroke-linecap="round" stroke-linejoin="round">
+                                        <path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/>
+                                        <circle cx="12" cy="7" r="4"/>
+                                    </svg>
+                                </span>
+                                <span>Profil Saya</span>
+                            </a>
+                        </li>
+
+                        <li>
+                            <a href="materi.html" class="lms-sidebar-link">
+                                <span class="lms-sidebar-icon">
+                                    <svg width="18" height="18" viewBox="0 0 24 24"
+                                         fill="none" stroke="currentColor" stroke-width="2"
+                                         stroke-linecap="round" stroke-linejoin="round">
+                                        <path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1-2.5-2.5Z"/>
+                                        <path d="M6 6h10"/>
+                                        <path d="M6 10h10"/>
+                                    </svg>
+                                </span>
+                                <span>Materi</span>
+                            </a>
+                        </li>
+
+                        <li>
+                            <a href="tugas.html" class="lms-sidebar-link">
+                                <span class="lms-sidebar-icon">
+                                    <svg width="18" height="18" viewBox="0 0 24 24"
+                                         fill="none" stroke="currentColor" stroke-width="2"
+                                         stroke-linecap="round" stroke-linejoin="round">
+                                        <path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/>
+                                        <rect x="8" y="2" width="8" height="4" rx="1"/>
+                                        <path d="M9 11h6"/>
+                                        <path d="M9 15h4"/>
+                                    </svg>
+                                </span>
+                                <span>Tugas</span>
+                            </a>
+                        </li>
+
+                        <li>
+                            <a href="kuis.html" class="lms-sidebar-link">
+                                <span class="lms-sidebar-icon">
+                                    <svg width="18" height="18" viewBox="0 0 24 24"
+                                         fill="none" stroke="currentColor" stroke-width="2"
+                                         stroke-linecap="round" stroke-linejoin="round">
+                                        <rect width="18" height="18" x="3" y="3" rx="2"/>
+                                        <path d="m9 12 2 2 4-4"/>
+                                    </svg>
+                                </span>
+                                <span>Kuis</span>
+                            </a>
+                        </li>
+
+                        <li>
+                            <a href="absensi.html" class="lms-sidebar-link">
+                                <span class="lms-sidebar-icon">
+                                    <svg width="18" height="18" viewBox="0 0 24 24"
+                                         fill="none" stroke="currentColor" stroke-width="2"
+                                         stroke-linecap="round" stroke-linejoin="round">
+                                        <rect width="18" height="18" x="3" y="4" rx="2"/>
+                                        <path d="M16 2v4M8 2v4M3 10h18"/>
+                                    </svg>
+                                </span>
+                                <span>Absensi</span>
+                            </a>
+                        </li>
+
+                        <li>
+                            <a href="absensi-report.html" class="lms-sidebar-link">
+                                <span class="lms-sidebar-icon">
+                                    <svg width="18" height="18" viewBox="0 0 24 24"
+                                         fill="none" stroke="currentColor" stroke-width="2"
+                                         stroke-linecap="round" stroke-linejoin="round">
+                                        <path d="M3 3v18h18"/>
+                                        <path d="m19 9-5 5-4-4-3 3"/>
+                                    </svg>
+                                </span>
+                                <span>Rekap Capaian Siswa</span>
+                            </a>
+                        </li>
+                    </ul>
+                </nav>
+
+                <div class="lms-sidebar-footer">
+                    <button type="button" id="logoutButton" class="lms-logout-btn">
+                        <svg width="18" height="18" viewBox="0 0 24 24"
+                             fill="none" stroke="currentColor" stroke-width="2"
+                             stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/>
+                            <polyline points="16 17 21 12 16 7"/>
+                            <line x1="21" y1="12" x2="9" y2="12"/>
+                        </svg>
+                        <span>Keluar</span>
+                    </button>
+                </div>
+
+            </div>
+        </aside> -->
+
+        <!-- ================= AREA KONTEN ================= -->
+        <div class="lms-main-content">
+
+            <!-- Topbar -->
+            <header class="lms-topbar">
+                <div class="lms-topbar-left">
+                    <span class="lms-topbar-meta">Pengelolaan Kelas &bull; Portal Pengajar LMS</span>
+                </div>
+
+                <div class="lms-topbar-right">
+                    <a href="profil.html" class="lms-topbar-avatar" title="Lihat Profil">
+                        <svg width="22" height="22" viewBox="0 0 24 24"
+                             fill="none" stroke="currentColor" stroke-width="2"
+                             stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/>
+                            <circle cx="12" cy="7" r="4"/>
+                        </svg>
+                    </a>
+                </div>
+            </header>
+
+            <!-- Konten Utama -->
+            <main class="lms-body-area">
+
+                <div class="kelas-buat-heading">
+                    <div>
+                        <p class="kelas-buat-eyebrow">PENGELOLAAN KELAS</p>
+                        <h1 id="pageHeading" class="lms-page-title">Memuat...</h1>
+                        <p id="kelasNama" class="lms-page-subtitle"></p>
+                    </div>
+                </div>
+
+                <div class="kelas-buat-back">
+                    <a id="backToKelasLink" href="dashboard.html">
+                        <svg width="17" height="17" viewBox="0 0 24 24"
+                             fill="none" stroke="currentColor" stroke-width="2"
+                             stroke-linecap="round" stroke-linejoin="round">
+                            <path d="m15 18-6-6 6-6"/>
+                            <path d="M20 12H9"/>
+                        </svg>
+                        <span>Kembali ke kelas</span>
+                    </a>
+                </div>
+
+                <div id="pageMessage" class="message kelas-buat-message"
+                     role="alert" aria-live="polite" hidden></div>
+
+                <!-- ================= FORM MATERI ================= -->
+                <section id="sectionMateri" class="kelas-buat-card" hidden>
+                    <div class="kelas-buat-card-header">
+                        <div class="kelas-buat-type-icon materi-icon">
+                            <svg width="24" height="24" viewBox="0 0 24 24"
+                                 fill="none" stroke="currentColor" stroke-width="1.8"
+                                 stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5Z"/>
+                                <path d="M8 7h8M8 11h8M8 15h5"/>
+                            </svg>
+                        </div>
+                        <div>
+                            <h2>Informasi Materi</h2>
+                            <p>Tambahkan materi pembelajaran untuk siswa di kelas ini.</p>
+                        </div>
+                    </div>
+
+                    <div class="kelas-buat-card-body">
+                        <form id="createMateriForm" enctype="multipart/form-data" novalidate>
+                            <div class="form-field">
+                                <label for="materiJudul">Judul Materi</label>
+                                <input type="text" id="materiJudul" name="judul"
+                                       required maxlength="200" autocomplete="off"
+                                       placeholder="Masukkan judul materi">
+                            </div>
+
+                            <div class="form-field">
+                                <label for="materiTipe">Tipe Materi</label>
+                                <select id="materiTipe" name="tipe" required>
+                                    <option value="file">File</option>
+                                    <option value="link">Link / Video</option>
+                                    <option value="teks">Teks</option>
+                                </select>
+                            </div>
+
+                            <div class="form-field">
+                                <label for="materiLink">Link Materi</label>
+                                <input type="url" id="materiLink" name="link"
+                                       maxlength="500" placeholder="https://...">
+                                <small>Opsional, digunakan jika tipe materi berupa link atau video.</small>
+                            </div>
+
+                            <div class="form-field">
+                                <label for="materiFile">File Materi</label>
+                                <input type="file" id="materiFile" name="file"
+                                       accept=".pdf,.doc,.docx,.ppt,.pptx,.xls,.xlsx,.zip,.jpg,.jpeg,.png,.gif,.mp4">
+                                <small>File bersifat opsional. Format yang didukung mengikuti ketentuan pada kolom file.</small>
+                            </div>
+
+                            <div class="kelas-buat-form-actions">
+                                <button type="submit" id="createMateriButton" class="kelas-buat-submit">
+                                    Simpan Materi
+                                </button>
+                            </div>
+                        </form>
+                    </div>
+                </section>
+
+                <!-- ================= FORM TUGAS ================= -->
+                <section id="sectionTugas" class="kelas-buat-card" hidden>
+                    <div class="kelas-buat-card-header">
+                        <div class="kelas-buat-type-icon tugas-icon">
+                            <svg width="24" height="24" viewBox="0 0 24 24"
+                                 fill="none" stroke="currentColor" stroke-width="1.8"
+                                 stroke-linecap="round" stroke-linejoin="round">
+                                <rect x="4" y="4" width="16" height="18" rx="2"/>
+                                <path d="M9 4V2h6v2M8 10h8M8 14h8M8 18h5"/>
+                            </svg>
+                        </div>
+                        <div>
+                            <h2>Informasi Tugas</h2>
+                            <p>Buat tugas dan atur jadwal pengerjaan untuk siswa.</p>
+                        </div>
+                    </div>
+
+                    <div class="kelas-buat-card-body">
+                        <form id="createTugasForm" enctype="multipart/form-data" novalidate>
+                            <div class="form-field">
+                                <label for="tugasJudul">Judul Tugas</label>
+                                <input type="text" id="tugasJudul" name="judul"
+                                       required maxlength="200" autocomplete="off"
+                                       placeholder="Masukkan judul tugas">
+                            </div>
+
+                            <div class="form-field">
+                                <label for="tugasDeskripsi">Deskripsi Tugas</label>
+                                <textarea id="tugasDeskripsi" name="deskripsi"
+                                          rows="4" maxlength="2000"
+                                          placeholder="Tuliskan instruksi atau deskripsi tugas..."></textarea>
+                            </div>
+
+                            <div class="kelas-buat-form-grid">
+                                <div class="form-field">
+                                    <label for="tugasWaktuMulai">Waktu Mulai</label>
+                                    <input type="datetime-local" id="tugasWaktuMulai"
+                                           name="waktu_mulai" required>
+                                </div>
+
+                                <div class="form-field">
+                                    <label for="tugasDeadline">Deadline</label>
+                                    <input type="datetime-local" id="tugasDeadline"
+                                           name="deadline" required>
+                                </div>
+                            </div>
+
+                            <div class="form-field">
+                                <label for="tugasFile">File Lampiran</label>
+                                <input type="file" id="tugasFile" name="file"
+                                       accept=".pdf,.doc,.docx,.ppt,.pptx,.xls,.xlsx,.zip,.jpg,.jpeg,.png">
+                                <small>Opsional. Lampirkan file pendukung jika diperlukan.</small>
+                            </div>
+
+                            <div class="kelas-buat-form-actions">
+                                <button type="submit" id="createTugasButton" class="kelas-buat-submit">
+                                    Simpan Tugas
+                                </button>
+                            </div>
+                        </form>
+                    </div>
+                </section>
+
+                <!-- ================= FORM KUIS ================= -->
+                <section id="sectionKuis" class="kelas-buat-card" hidden>
+                    <div class="kelas-buat-card-header">
+                        <div class="kelas-buat-type-icon kuis-icon">
+                            <svg width="24" height="24" viewBox="0 0 24 24"
+                                 fill="none" stroke="currentColor" stroke-width="1.8"
+                                 stroke-linecap="round" stroke-linejoin="round">
+                                <rect x="3" y="3" width="18" height="18" rx="3"/>
+                                <path d="m8 12 2.5 2.5L16 9"/>
+                                <path d="M8 7h8"/>
+                            </svg>
+                        </div>
+                        <div>
+                            <h2>Informasi Kuis</h2>
+                            <p>Atur informasi dasar dan jadwal pelaksanaan kuis.</p>
+                        </div>
+                    </div>
+
+                    <div class="kelas-buat-card-body">
+                        <form id="createKuisForm" novalidate>
+                            <div class="form-field">
+                                <label for="kuisJudul">Judul Kuis</label>
+                                <input type="text" id="kuisJudul" required
+                                       maxlength="200" autocomplete="off"
+                                       placeholder="Masukkan judul kuis">
+                            </div>
+
+                            <div class="form-field">
+                                <label for="kuisDeskripsi">Deskripsi Kuis</label>
+                                <textarea id="kuisDeskripsi" rows="3"
+                                          maxlength="5000"
+                                          placeholder="Tuliskan petunjuk atau deskripsi kuis..."></textarea>
+                            </div>
+
+                            <div class="form-field">
+                                <label for="kuisDurasi">Durasi Pengerjaan (menit)</label>
+                                <input type="number" id="kuisDurasi" required
+                                       min="1" max="600" value="30">
+                                <small>Masukkan durasi pengerjaan kuis dalam satuan menit.</small>
+                            </div>
+
+                            <div class="kelas-buat-form-grid">
+                                <div class="form-field">
+                                    <label for="kuisWaktuMulai">Waktu Mulai</label>
+                                    <input type="datetime-local" id="kuisWaktuMulai">
+                                    <small>Opsional.</small>
+                                </div>
+
+                                <div class="form-field">
+                                    <label for="kuisWaktuSelesai">Waktu Selesai</label>
+                                    <input type="datetime-local" id="kuisWaktuSelesai">
+                                    <small>Opsional.</small>
+                                </div>
+                            </div>
+
+                            <div class="kelas-buat-form-actions">
+                                <button type="submit" id="createKuisButton" class="kelas-buat-submit">
+                                    Simpan sebagai Draft
+                                </button>
+                            </div>
+                        </form>
+                    </div>
+                </section>
+
+            </main>
+        </div>
+    </div>
+
+    <!-- JavaScript Asli LMS: urutan tetap dipertahankan -->
     <script src="../assets/js/api.js"></script>
     <script src="../assets/js/auth.js"></script>
     <script src="../assets/js/pengajar-common.js"></script>
