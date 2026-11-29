@@ -251,6 +251,26 @@
                         </div>
                     </div>
 
+
+                    <!-- Filter kelas: nilai awal = tahun ajaran dan semester sekarang (diisi pengajar-dashboard.js) -->
+                    <div class="d-flex flex-wrap gap-3 px-4 py-3 border-bottom">
+                        <div>
+                            <label for="filterTahunAjaran" class="form-label small fw-semibold text-muted mb-1">Tahun Ajaran</label>
+                            <select id="filterTahunAjaran" class="form-select form-select-sm">
+                                <option value="">Semua Tahun Ajaran</option>
+                            </select>
+                        </div>
+                        <div>
+                            <label for="filterSemester" class="form-label small fw-semibold text-muted mb-1">Semester</label>
+                            <select id="filterSemester" class="form-select form-select-sm">
+                                <option value="">Semua Semester</option>
+                                <option value="ganjil">Ganjil</option>
+                                <option value="genap">Genap</option>
+                            </select>
+                        </div>
+                    </div>
+
+
                     <div class="lms-card-body p-0">
                         <div class="lms-table-wrapper">
 
