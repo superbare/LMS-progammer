@@ -1,11 +1,14 @@
 <!--
 ================================================================================
 LOKASI FILE : frontend/pengajar/kuis-soal.html
-GUNA FILE   : Kelola soal satu kuis (list + tambah + hapus). Halaman sendiri.
-              Dibuka dari tab Kuis di kelas-detail.html:
+GUNA FILE   : Kelola soal satu kuis (list + tambah + hapus) dengan Master Layout.
+              Dibuka dari Kelola Kuis (kuis.html) / Detail Kelas:
                   kuis-soal.html?id_kuis=1&id_kelas=2
-              id_kelas hanya dipakai agar tombol kembali mengarah ke kelas asalnya
-              (diatur oleh assets/js/pengajar-kuis-soal-nav.js).
+              Logika halaman :
+                - assets/js/pengajar-kuis-soal-list.js
+                - assets/js/pengajar-kuis-soal-create.js
+                - assets/js/pengajar-kuis-soal-delete.js
+                - assets/js/pengajar-kuis-soal-nav.js
 ================================================================================
 -->
 <!DOCTYPE html>
@@ -14,116 +17,370 @@ GUNA FILE   : Kelola soal satu kuis (list + tambah + hapus). Halaman sendiri.
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="robots" content="noindex, nofollow">
-    <title>Soal Kuis - Pengajar LMS</title>
+    <title>Kelola Soal Kuis - Pengajar LMS</title>
+
+    <!-- Bootstrap 5 CSS Lokal -->
+    <link rel="stylesheet" href="../assets/bootstrap/css/bootstrap.min.css">
+
+    <!-- Custom CSS Master Layout Pengajar -->
+    <link rel="stylesheet" href="../assets/css/kelas-detail.css">
 </head>
-<body>
+<body data-role="pengajar">
 
-    <header>
-        <h1>Kelola Soal Kuis</h1>
-        <p id="welcomeText">Memuat...</p>
-              <button type="button" id="logoutButton">Keluar</button>
-    </header>
+    <div class="lms-app-wrapper">
 
-    <nav>
-        <a href="dashboard.html" id="backToKelasLink">Kembali ke dashboard</a>
-    </nav>
+        <!-- ================= 1. SIDEBAR KIRI (Starry Navy Theme) ================= -->
+        <aside class="lms-sidebar" id="appSidebar">
+            <div class="lms-sidebar-stars"></div>
+            <div class="lms-sidebar-inner">
 
-    <main>
-        <section>
-            <h2>Tambah Soal</h2>
-            <div id="createSoalMessage" role="alert" aria-live="polite" hidden
-                 style="margin: 8px 0; padding: 10px; border: 1px solid #ccc;"></div>
+                <!-- Profil Pengajar di Sidebar -->
+                <a href="profil.html" class="lms-sidebar-user">
+                    <div class="lms-sidebar-avatar">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/>
+                            <circle cx="12" cy="7" r="4"/>
+                        </svg>
+                    </div>
+                    <div class="lms-sidebar-userinfo">
+                        <p class="lms-sidebar-username" id="welcomeText">Pengajar LMS</p>
+                        <p class="lms-sidebar-role">Portal Pengajar</p>
+                    </div>
+                </a>
 
-            <form id="createSoalForm" novalidate>
-                <div>
-                    <label for="tipeSoal">Tipe soal</label><br>
-                    <select id="tipeSoal" required>
-                        <option value="pilihan_ganda">Pilihan ganda</option>
-                        <option value="isian">Isian</option>
-                    </select>
+                <!-- Navigasi Menu Pengajar -->
+                <nav>
+                    <ul class="lms-sidebar-nav">
+                        <li>
+                            <a href="dashboard.html" class="lms-sidebar-link">
+                                <span class="lms-sidebar-icon">
+                                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                        <rect width="7" height="9" x="3" y="3" rx="1"/>
+                                        <rect width="7" height="5" x="14" y="3" rx="1"/>
+                                        <rect width="7" height="9" x="14" y="12" rx="1"/>
+                                        <rect width="7" height="5" x="3" y="16" rx="1"/>
+                                    </svg>
+                                </span>
+                                <span>Dashboard</span>
+                            </a>
+                        </li>
+                        <li>
+                            <a href="profil.html" class="lms-sidebar-link">
+                                <span class="lms-sidebar-icon">
+                                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                        <path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/>
+                                        <circle cx="12" cy="7" r="4"/>
+                                    </svg>
+                                </span>
+                                <span>Profil Saya</span>
+                            </a>
+                        </li>
+                        <li>
+                            <a href="materi.html" class="lms-sidebar-link">
+                                <span class="lms-sidebar-icon">
+                                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                        <path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1-2.5-2.5Z"/>
+                                        <path d="M6 6h10"/>
+                                        <path d="M6 10h10"/>
+                                    </svg>
+                                </span>
+                                <span>Materi</span>
+                            </a>
+                        </li>
+                        <li>
+                            <a href="tugas.html" class="lms-sidebar-link">
+                                <span class="lms-sidebar-icon">
+                                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                        <path d="M14.5 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7.5L14.5 2z"/>
+                                        <polyline points="14 2 14 8 20 8"/>
+                                    </svg>
+                                </span>
+                                <span>Tugas</span>
+                            </a>
+                        </li>
+                        <li>
+                            <a href="kuis.html" class="lms-sidebar-link active">
+                                <span class="lms-sidebar-icon">
+                                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                        <path d="m9 11 3 3L22 4"/>
+                                        <path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/>
+                                    </svg>
+                                </span>
+                                <span>Kuis</span>
+                            </a>
+                        </li>
+                        <li>
+                            <a href="absensi.html" class="lms-sidebar-link">
+                                <span class="lms-sidebar-icon">
+                                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                        <rect width="18" height="18" x="3" y="4" rx="2" ry="2"/>
+                                        <line x1="16" x2="16" y1="2" y2="6"/>
+                                        <line x1="8" x2="8" y1="2" y2="6"/>
+                                        <line x1="3" x2="21" y1="10" y2="10"/>
+                                    </svg>
+                                </span>
+                                <span>Absensi</span>
+                            </a>
+                        </li>
+                    </ul>
+                </nav>
+
+                <!-- Tombol Logout di Bawah Sidebar -->
+                <div class="lms-sidebar-footer">
+                    <button type="button" class="lms-logout-btn" id="openLogoutModal">
+                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/>
+                            <polyline points="16 17 21 12 16 7"/>
+                            <line x1="21" x2="9" y1="12" y2="12"/>
+                        </svg>
+                        <span>Keluar</span>
+                    </button>
+                    <button type="button" id="logoutButton" class="d-none">Keluar</button>
                 </div>
-                <br>
-                <div>
-                    <label for="teksSoal">Teks soal</label><br>
-                    <textarea id="teksSoal" required rows="3" maxlength="5000"></textarea>
-                </div>
-                <br>
-                <div>
-                    <label for="poinSoal">Poin</label><br>
-                    <input type="number" id="poinSoal" min="0.01" step="0.01" value="1">
-                </div>
-                <br>
 
-                <div id="blokPilihanGanda">
-                    <div>
-                        <label for="pilihanA">Pilihan A</label><br>
-                        <input type="text" id="pilihanA" maxlength="500">
-                    </div>
-                    <br>
-                    <div>
-                        <label for="pilihanB">Pilihan B</label><br>
-                        <input type="text" id="pilihanB" maxlength="500">
-                    </div>
-                    <br>
-                    <div>
-                        <label for="pilihanC">Pilihan C</label><br>
-                        <input type="text" id="pilihanC" maxlength="500">
-                    </div>
-                    <br>
-                    <div>
-                        <label for="pilihanD">Pilihan D</label><br>
-                        <input type="text" id="pilihanD" maxlength="500">
-                    </div>
-                    <br>
-                    <div>
-                        <label for="kunciJawaban">Kunci jawaban</label><br>
-                        <select id="kunciJawaban">
-                            <option value="A">A</option>
-                            <option value="B">B</option>
-                            <option value="C">C</option>
-                            <option value="D">D</option>
-                        </select>
-                    </div>
-                    <br>
+            </div>
+        </aside>
+
+        <!-- ================= 2. KONTEN UTAMA KANAN ================= -->
+        <div class="lms-main-content">
+
+            <!-- Topbar -->
+            <header class="lms-topbar">
+                <div class="lms-topbar-left">
+                    <button class="lms-menu-toggle" id="menuToggle" aria-label="Toggle menu">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <line x1="4" x2="20" y1="12" y2="12"/>
+                            <line x1="4" x2="20" y1="6" y2="6"/>
+                            <line x1="4" x2="20" y1="18" y2="18"/>
+                        </svg>
+                    </button>
+                    <span class="lms-topbar-meta">Kelola Soal Kuis &bull; Portal Pengajar LMS</span>
                 </div>
 
-                <button type="submit" id="createSoalButton">Tambah Soal</button>
-            </form>
-        </section>
+                                <div class="lms-topbar-right">
+                    <div class="dropdown lms-topbar-dropdown">
+                        <button class="lms-topbar-btn position-relative" type="button" id="notifDropdown" data-bs-toggle="dropdown" aria-expanded="false" title="Notifikasi">
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/>
+                                <path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/>
+                            </svg>
+                        </button>
+                        <ul class="dropdown-menu dropdown-menu-end shadow border-0 py-2" aria-labelledby="notifDropdown" style="width: 280px;">
+                            <li class="px-3 py-2 border-bottom fw-bold small text-dark">Notifikasi Portal</li>
+                            <li class="px-3 py-2 small text-muted">Belum ada notifikasi baru.</li>
+                        </ul>
+                    </div>
+                    <div class="dropdown lms-topbar-dropdown">
+                        <button class="lms-topbar-avatar border-0 p-0 bg-transparent" type="button" id="userDropdown" data-bs-toggle="dropdown" aria-expanded="false" title="Menu Akun">
+                            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/>
+                                <circle cx="12" cy="7" r="4"/>
+                            </svg>
+                        </button>
+                        <ul class="dropdown-menu dropdown-menu-end shadow border-0 py-2" aria-labelledby="userDropdown" style="min-width: 190px;">
+                            <li><a class="dropdown-item py-2 small" href="profil.html">Profil Saya</a></li>
+                            <li><a class="dropdown-item py-2 small" href="dashboard.html">Dashboard</a></li>
+                            <li class="border-top my-1"></li>
+                            <li><button type="button" class="dropdown-item text-danger py-2 small" id="topbarLogoutTrigger">Keluar</button></li>
+                        </ul>
+                    </div>
+                </div>
+            </header>
 
-        <hr>
+            <!-- Main Content Area -->
+            <main class="lms-body-area">
 
-        <section>
-            <h2>Daftar Soal</h2>
-            <div id="soalListMessage" role="alert" aria-live="polite" hidden
-                 style="margin: 8px 0; padding: 10px; border: 1px solid #ccc;"></div>
+                <!-- Header Halaman & Navigasi Kembali -->
+                <div class="d-flex justify-content-between align-items-center flex-wrap gap-3 mb-4">
+                    <div>
+                        <h1 class="lms-page-title mb-1">Kelola Soal Kuis</h1>
+                        <p class="lms-page-subtitle">Tambahkan butir soal pilihan ganda atau isian, lalu kembali ke Daftar Kuis untuk Publish.</p>
+                    </div>
+                    <div class="d-flex gap-2">
+                        <a href="kuis.html" class="btn btn-outline-primary btn-sm fw-semibold px-3 py-2" style="border-radius: 8px;">&larr; Daftar Kuis</a>
+                        <a href="dashboard.html" id="backToKelasLink" class="btn btn-outline-secondary btn-sm fw-semibold px-3 py-2" style="border-radius: 8px;">Kembali ke Dashboard</a>
+                    </div>
+                </div>
 
-            <table border="1" cellpadding="6" cellspacing="0">
-                <thead>
-                    <tr>
-                        <th>Urutan</th>
-                        <th>Tipe</th>
-                        <th>Soal</th>
-                        <th>Poin</th>
-                        <th>Kunci</th>
-                        <th>Aksi</th>
-                    </tr>
-                </thead>
-                <tbody id="soalTableBody">
-                    <tr>
-                        <td colspan="6">Memuat data...</td>
-                    </tr>
-                </tbody>
-            </table>
-        </section>
-    </main>
+                <!-- Panduan Alur Kerja Kuis (3 Langkah) -->
+                <div class="lms-data-card p-3 mb-4">
+                    <div class="d-flex flex-wrap align-items-center gap-3 small">
+                        <span class="badge bg-success-subtle text-success border border-success-subtle px-3 py-2">1. Buat Kuis (Draft) &check;</span>
+                        <span class="text-muted">&rarr;</span>
+                        <span class="badge bg-primary text-white px-3 py-2">2. Tambah Soal per Butir (Halaman Ini)</span>
+                        <span class="text-muted">&rarr;</span>
+                        <span class="badge bg-light text-secondary border px-3 py-2">3. Klik Publish di Daftar Kuis</span>
+                    </div>
+                </div>
 
-    <script src="../assets/js/api.js"></script>
+                <!-- CARD 1: TAMBAH SOAL -->
+                <section class="lms-data-card mb-4">
+                    <div class="lms-card-header d-flex justify-content-between align-items-center flex-wrap gap-2">
+                        <div>
+                            <h2 class="lms-card-title mb-1">Tambah Soal Baru</h2>
+                            <p class="lms-card-subtitle text-muted mb-0">Input soal per butir langsung tersimpan ke bank soal kuis ini</p>
+                        </div>
+                        <div class="d-flex gap-2" role="tablist">
+                            <button type="button" class="btn btn-sm btn-primary fw-semibold" id="tabSoalManualBtn">Input Soal Manual</button>
+                            <button type="button" class="btn btn-sm btn-outline-secondary fw-semibold" id="tabSoalImportBtn">Import File / Link</button>
+                        </div>
+                    </div>
+
+                    <div class="p-3 p-md-4">
+                        <div id="createSoalMessage" class="message mb-3" role="alert" aria-live="polite" hidden></div>
+
+                        <!-- Panel 1: Form Input Soal Manual (Aktif) -->
+                        <div id="panelSoalManual">
+                            <form id="createSoalForm" novalidate>
+                                <div class="row g-3 mb-3">
+                                    <div class="col-md-6">
+                                        <div class="form-field mb-0">
+                                            <label for="tipeSoal" class="form-label fw-bold">Tipe Soal <span class="text-danger">*</span></label>
+                                            <select id="tipeSoal" class="form-select" required>
+                                                <option value="pilihan_ganda">Pilihan Ganda</option>
+                                                <option value="isian">Isian</option>
+                                            </select>
+                                        </div>
+                                    </div>
+                                    <div class="col-md-6">
+                                        <div class="form-field mb-0">
+                                            <label for="poinSoal" class="form-label fw-bold">Bobot Poin <span class="text-danger">*</span></label>
+                                            <input type="number" id="poinSoal" class="form-control" min="0.01" step="0.01" value="1">
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div class="form-field mb-3">
+                                    <label for="teksSoal" class="form-label fw-bold">Pertanyaan / Teks Soal <span class="text-danger">*</span></label>
+                                    <textarea id="teksSoal" class="form-control" required rows="3" maxlength="5000" placeholder="Tuliskan pertanyaan soal di sini..."></textarea>
+                                </div>
+
+                                <div id="blokPilihanGanda" class="p-3 rounded-3 mb-3" style="background: #f8fafc; border: 1px solid #e2e8f0;">
+                                    <div class="row g-3">
+                                        <div class="col-md-6">
+                                            <div class="form-field mb-0">
+                                                <label for="pilihanA" class="form-label fw-semibold">Pilihan A</label>
+                                                <input type="text" id="pilihanA" class="form-control" maxlength="500" placeholder="Opsi jawaban A">
+                                            </div>
+                                        </div>
+                                        <div class="col-md-6">
+                                            <div class="form-field mb-0">
+                                                <label for="pilihanB" class="form-label fw-semibold">Pilihan B</label>
+                                                <input type="text" id="pilihanB" class="form-control" maxlength="500" placeholder="Opsi jawaban B">
+                                            </div>
+                                        </div>
+                                        <div class="col-md-6">
+                                            <div class="form-field mb-0">
+                                                <label for="pilihanC" class="form-label fw-semibold">Pilihan C</label>
+                                                <input type="text" id="pilihanC" class="form-control" maxlength="500" placeholder="Opsi jawaban C">
+                                            </div>
+                                        </div>
+                                        <div class="col-md-6">
+                                            <div class="form-field mb-0">
+                                                <label for="pilihanD" class="form-label fw-semibold">Pilihan D</label>
+                                                <input type="text" id="pilihanD" class="form-control" maxlength="500" placeholder="Opsi jawaban D">
+                                            </div>
+                                        </div>
+                                        <div class="col-md-4">
+                                            <div class="form-field mb-0">
+                                                <label for="kunciJawaban" class="form-label fw-bold">Kunci Jawaban</label>
+                                                <select id="kunciJawaban" class="form-select">
+                                                    <option value="A">A</option>
+                                                    <option value="B">B</option>
+                                                    <option value="C">C</option>
+                                                    <option value="D">D</option>
+                                                </select>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div class="d-flex justify-content-end">
+                                    <button type="submit" id="createSoalButton" class="btn-lms-simpan" style="min-width: 170px;">+ Tambah Soal</button>
+                                </div>
+                            </form>
+                        </div>
+
+                        <!-- Panel 2: Info Fitur Import Massal / Link Soal (Catatan untuk Backend PM) -->
+                        <div id="panelSoalImport" class="d-none">
+                            <div class="p-4 rounded-3 text-center" style="background: #f8fafc; border: 1.5px dashed #cbd5e1;">
+                                <h3 class="h6 fw-bold text-dark mb-2">Import Soal Massal (CSV / Excel) atau Tautan Soal</h3>
+                                <p class="text-muted small mb-0">
+                                    Saat ini database <code>soal_kuis</code> dan backend API PM dirancang untuk menyimpan butir soal satu per satu melalui tab <strong>Input Soal Manual</strong>. Fitur unggah file soal / tautan eksternal membutuhkan penambahan kolom dan endpoint API dari tim Backend.
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- CARD 2: DAFTAR SOAL -->
+                <section class="lms-data-card">
+                    <div class="lms-card-header">
+                        <div>
+                            <h2 class="lms-card-title mb-1">Daftar Soal</h2>
+                            <p class="lms-card-subtitle text-muted mb-0">Seluruh butir soal yang telah dimasukkan ke dalam kuis ini</p>
+                        </div>
+                    </div>
+
+                    <div class="p-3">
+                        <div id="soalListMessage" class="message mb-3" role="alert" aria-live="polite" hidden></div>
+
+                        <div class="table-responsive">
+                            <table class="lms-custom-table">
+                                <thead>
+                                    <tr>
+                                        <th style="width: 70px;">Urutan</th>
+                                        <th style="width: 130px;">Tipe</th>
+                                        <th>Soal</th>
+                                        <th style="width: 80px;">Poin</th>
+                                        <th style="width: 80px;">Kunci</th>
+                                        <th style="width: 110px; text-align: center;">Aksi</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="soalTableBody">
+                                    <tr>
+                                        <td colspan="6" class="text-center py-4 text-muted">Memuat data soal...</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </section>
+
+            </main>
+        </div>
+
+    </div>
+
+    <!-- ================= MODAL KONFIRMASI LOGOUT PENGAJAR ================= -->
+    <div class="lms-modal-backdrop" id="logoutModalBackdrop">
+        <div class="lms-modal-card">
+            <div class="lms-modal-icon">
+                <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/>
+                    <polyline points="16 17 21 12 16 7"/>
+                    <line x1="21" y1="12" x2="9" y2="12"/>
+                </svg>
+            </div>
+            <h3 class="lms-modal-title">Konfirmasi Keluar</h3>
+            <p class="lms-modal-desc">Apakah Anda yakin ingin keluar dari akun Pengajar LMS?</p>
+            <div class="lms-modal-buttons">
+                <button type="button" class="btn-modal-cancel" id="btnBatalLogout">Batal</button>
+                <button type="button" class="btn-modal-confirm" id="btnKonfirmasiLogout">Ya, Keluar</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Scripts Logika Pengajar (BEKU) + UI Common -->
+        <script src="../assets/bootstrap/js/bootstrap.bundle.min.js"></script>
+
+<script src="../assets/js/api.js"></script>
     <script src="../assets/js/auth.js"></script>
     <script src="../assets/js/pengajar-common.js"></script>
     <script src="../assets/js/pengajar-kuis-soal-list.js"></script>
     <script src="../assets/js/pengajar-kuis-soal-create.js"></script>
     <script src="../assets/js/pengajar-kuis-soal-delete.js"></script>
     <script src="../assets/js/pengajar-kuis-soal-nav.js"></script>
+    <script src="../assets/js/ui-common.js"></script>
 </body>
 </html>

@@ -962,3 +962,18 @@
         padding: 1.25rem 1rem 1.5rem 1rem;
     }
 }
+
+/* Mode Cetak Rapor (window.print) */
+@media print {
+    .lms-sidebar,
+    .lms-topbar,
+    .no-print {
+        display: none !important;
+    }
+    .lms-main-content,
+    .lms-content-body {
+        margin: 0 !important;
+        padding: 0 !important;
+        background: #ffffff !important;
+    }
+}

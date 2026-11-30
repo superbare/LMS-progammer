@@ -32,6 +32,13 @@ GUNA FILE   : Handler UI murni (tanpa mengubah logika API PM) untuk komponen
         });
     }
 
+    var topbarLogoutTrigger = document.getElementById("topbarLogoutTrigger");
+    if (topbarLogoutTrigger && openLogoutModal) {
+        topbarLogoutTrigger.addEventListener("click", function () {
+            openLogoutModal.click();
+        });
+    }
+
     if (btnBatalLogout && logoutModalBackdrop) {
         btnBatalLogout.addEventListener("click", function () {
             logoutModalBackdrop.classList.remove("show");
@@ -83,6 +90,90 @@ GUNA FILE   : Handler UI murni (tanpa mengubah logika API PM) untuk komponen
 
     bindViewToggle("btnBukaTambahKelas", "btnBatalTambahKelas", "viewDataKelas", "viewTambahKelas");
     bindViewToggle("btnBukaTambahPengguna", "btnBatalTambahPengguna", "viewDataPengguna", "viewTambahPengguna");
+    bindViewToggle("btnBukaTambahPenugasan", "btnBatalPenugasan", "viewDataPenugasan", "viewTambahPenugasan");
+
+    // Jika anggota-kelas.html dibuka dengan ?id_kelas=..., langsung tampilkan form penugasan
+    var viewDataPenugasan = document.getElementById("viewDataPenugasan");
+    var viewTambahPenugasan = document.getElementById("viewTambahPenugasan");
+    if (viewDataPenugasan && viewTambahPenugasan && window.location.search.indexOf("id_kelas=") !== -1) {
+        viewDataPenugasan.classList.add("d-none");
+        viewTambahPenugasan.classList.remove("d-none");
+    }
+
+    // 4b. Pengajar: Tab Switcher pada Kelola Soal (kuis-soal.html)
+    var tabSoalManualBtn = document.getElementById("tabSoalManualBtn");
+    var tabSoalImportBtn = document.getElementById("tabSoalImportBtn");
+    var panelSoalManual = document.getElementById("panelSoalManual");
+    var panelSoalImport = document.getElementById("panelSoalImport");
+
+    if (tabSoalManualBtn && tabSoalImportBtn && panelSoalManual && panelSoalImport) {
+        tabSoalManualBtn.addEventListener("click", function () {
+            tabSoalManualBtn.classList.remove("btn-outline-secondary");
+            tabSoalManualBtn.classList.add("btn-primary");
+            tabSoalImportBtn.classList.remove("btn-primary");
+            tabSoalImportBtn.classList.add("btn-outline-secondary");
+            panelSoalManual.classList.remove("d-none");
+            panelSoalImport.classList.add("d-none");
+        });
+
+        tabSoalImportBtn.addEventListener("click", function () {
+            tabSoalImportBtn.classList.remove("btn-outline-secondary");
+            tabSoalImportBtn.classList.add("btn-primary");
+            tabSoalManualBtn.classList.remove("btn-primary");
+            tabSoalManualBtn.classList.add("btn-outline-secondary");
+            panelSoalImport.classList.remove("d-none");
+            panelSoalManual.classList.add("d-none");
+        });
+    }
+
+    // 4c. Admin Pengguna: Batal Form, Switch Role Pengajar/Siswa & Tab Tabel
+    var btnBatalPenggunaList = document.querySelectorAll(".btnBatalPengguna");
+    var viewDataPengguna = document.getElementById("viewDataPengguna");
+    var viewTambahPengguna = document.getElementById("viewTambahPengguna");
+    if (btnBatalPenggunaList.length > 0 && viewDataPengguna && viewTambahPengguna) {
+        btnBatalPenggunaList.forEach(function (btn) {
+            btn.addEventListener("click", function () {
+                viewTambahPengguna.classList.add("d-none");
+                viewDataPengguna.classList.remove("d-none");
+            });
+        });
+    }
+
+    var pilihRoleTambah = document.getElementById("pilihRoleTambah");
+    var createPengajarForm = document.getElementById("createPengajarForm");
+    var createSiswaForm = document.getElementById("createSiswaForm");
+    if (pilihRoleTambah && createPengajarForm && createSiswaForm) {
+        pilihRoleTambah.addEventListener("change", function () {
+            if (pilihRoleTambah.value === "siswa") {
+                createPengajarForm.classList.add("d-none");
+                createSiswaForm.classList.remove("d-none");
+            } else {
+                createSiswaForm.classList.add("d-none");
+                createPengajarForm.classList.remove("d-none");
+            }
+        });
+    }
+
+    var tabPenggunaSemua = document.getElementById("tabPenggunaSemua");
+    var tabPenggunaSiswa = document.getElementById("tabPenggunaSiswa");
+    var tabPenggunaPengajar = document.getElementById("tabPenggunaPengajar");
+    var sectionTabelSiswa = document.getElementById("sectionTabelSiswa");
+    var sectionTabelPengajar = document.getElementById("sectionTabelPengajar");
+    if (tabPenggunaSemua && tabPenggunaSiswa && tabPenggunaPengajar && sectionTabelSiswa && sectionTabelPengajar) {
+        function setPenggunaTab(activeBtn, showSiswa, showPengajar) {
+            [tabPenggunaSemua, tabPenggunaSiswa, tabPenggunaPengajar].forEach(function (b) {
+                b.classList.remove("btn-primary");
+                b.classList.add("btn-outline-secondary");
+            });
+            activeBtn.classList.remove("btn-outline-secondary");
+            activeBtn.classList.add("btn-primary");
+            sectionTabelSiswa.classList.toggle("d-none", !showSiswa);
+            sectionTabelPengajar.classList.toggle("d-none", !showPengajar);
+        }
+        tabPenggunaSemua.addEventListener("click", function () { setPenggunaTab(tabPenggunaSemua, true, true); });
+        tabPenggunaSiswa.addEventListener("click", function () { setPenggunaTab(tabPenggunaSiswa, true, false); });
+        tabPenggunaPengajar.addEventListener("click", function () { setPenggunaTab(tabPenggunaPengajar, false, true); });
+    }
 
     // 5. Siswa: Pengumpulan Tugas Tabs & Drag-and-Drop
     var tabUploadBtn = document.getElementById("tabUploadBtn");
@@ -239,6 +330,93 @@ GUNA FILE   : Handler UI murni (tanpa mengubah logika API PM) untuk komponen
             if (img) {
                 avatarPreview.innerHTML = "<img src=\"" + img.src + "\" alt=\"Foto Profil\" class=\"w-100 h-100 object-fit-cover rounded-circle\">";
             }
+        });
+    }
+
+    // 10. Siswa: Filter Tab Materi, Tugas, & Kuis (UI Filter)
+    function bindFilterTabs(containerId, itemSelector, dataAttr, btnAttr) {
+        var container = document.getElementById(containerId);
+        if (!container) return;
+        var buttons = container.querySelectorAll("button[" + btnAttr + "]");
+        buttons.forEach(function (btn) {
+            btn.addEventListener("click", function () {
+                var val = btn.getAttribute(btnAttr);
+                buttons.forEach(function (b) {
+                    b.classList.remove("btn-primary");
+                    b.classList.add("btn-outline-secondary");
+                });
+                btn.classList.remove("btn-outline-secondary");
+                btn.classList.add("btn-primary");
+                document.querySelectorAll(itemSelector).forEach(function (item) {
+                    var itemVal = item.getAttribute(dataAttr);
+                    item.classList.toggle("d-none", val !== "semua" && itemVal !== val);
+                });
+            });
+        });
+    }
+
+    bindFilterTabs("materiTypeTabs", "[data-materi-type]", "data-materi-type", "data-filter-type");
+    bindFilterTabs("tugasStatusTabs", "[data-tugas-status]", "data-tugas-status", "data-filter-status");
+
+    // Kuis filter tabs (supports .lms-kuis-card badge text)
+    var kuisStatusTabs = document.getElementById("kuisStatusTabs");
+    if (kuisStatusTabs) {
+        var kuisBtns = kuisStatusTabs.querySelectorAll("button[data-kuis-tab]");
+        kuisBtns.forEach(function (btn) {
+            btn.addEventListener("click", function () {
+                var tab = btn.getAttribute("data-kuis-tab");
+                kuisBtns.forEach(function (b) {
+                    b.classList.remove("btn-primary");
+                    b.classList.add("btn-outline-secondary");
+                });
+                btn.classList.remove("btn-outline-secondary");
+                btn.classList.add("btn-primary");
+                document.querySelectorAll(".lms-kuis-card").forEach(function (card) {
+                    var txt = card.textContent.toLowerCase();
+                    var show = tab === "semua" ||
+                        (tab === "tersedia" && txt.indexOf("tersedia") !== -1) ||
+                        (tab === "selesai" && txt.indexOf("selesai") !== -1) ||
+                        (tab === "terlewat" && txt.indexOf("lewat waktu") !== -1);
+                    card.classList.toggle("d-none", !show);
+                });
+            });
+        });
+    }
+
+    // 11. Siswa: Tandai Materi Dipelajari, Kirim Izin Absensi UI & Cetak Rapor
+    var btnTandaiSelesai = document.getElementById("btnTandaiSelesai");
+    if (btnTandaiSelesai) {
+        btnTandaiSelesai.addEventListener("click", function () {
+            btnTandaiSelesai.classList.remove("btn-outline-success");
+            btnTandaiSelesai.classList.add("btn-success");
+            btnTandaiSelesai.textContent = "✓ Sudah Dipelajari";
+            btnTandaiSelesai.disabled = true;
+        });
+    }
+
+    var btnKirimIzin = document.getElementById("btnKirimIzin");
+    if (btnKirimIzin && hadirMessage) {
+        btnKirimIzin.addEventListener("click", function () {
+            var jenis = document.getElementById("izinJenis");
+            var label = jenis && jenis.value === "sakit" ? "Sakit" : "Izin";
+            if (btnHadir) {
+                btnHadir.disabled = true;
+                btnHadir.textContent = "Tercatat " + label;
+                btnHadir.classList.remove("btn-submit-attendance");
+                btnHadir.classList.add("btn-sm", "btn-warning");
+            }
+            hadirMessage.hidden = false;
+            hadirMessage.style.background = "#fffbeb";
+            hadirMessage.style.borderColor = "#d97706";
+            hadirMessage.style.color = "#92400e";
+            hadirMessage.textContent = "Pengajuan " + label + " hari ini telah dicatat (UI Preview).";
+        });
+    }
+
+    var btnCetakRapor = document.getElementById("btnCetakRapor");
+    if (btnCetakRapor) {
+        btnCetakRapor.addEventListener("click", function () {
+            window.print();
         });
     }
 })();

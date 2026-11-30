@@ -181,7 +181,7 @@ html, body {
 .lms-sidebar-footer {
     padding-top: 1rem;
     border-top: 1px solid rgba(255, 255, 255, 0.12);
-    margin-top: 1rem;
+    margin-top: auto;
 }
 
 .lms-logout-btn {
@@ -190,20 +190,21 @@ html, body {
     gap: 10px;
     width: 100%;
     padding: 10px 14px;
-    background: transparent;
-    border: none;
+    background: rgba(225, 29, 72, 0.16);
+    border: 1px solid rgba(244, 63, 94, 0.38);
     border-radius: 10px;
-    color: #fda4af;
+    color: #fecdd3;
     font-size: 0.92rem;
-    font-weight: 600;
+    font-weight: 700;
     cursor: pointer;
     text-align: left;
-    transition: background 0.18s, color 0.18s;
+    transition: background 0.18s, border-color 0.18s, color 0.18s;
 }
 
 .lms-logout-btn:hover {
-    background: rgba(225, 29, 72, 0.18);
-    color: #ff4d6d;
+    background: #e11d48;
+    border-color: #e11d48;
+    color: #ffffff;
 }
 
 /* ================= 2. SISI KANAN (TOPBAR & KONTEN) ================= */
@@ -1422,19 +1423,19 @@ form button[type="submit"]:hover,
     align-items: center;
     gap: 12px;
     padding: 10px 14px;
-    border-radius: 9px;
-    border: 1px solid rgba(255, 255, 255, 0.14);
-    background: rgba(255, 255, 255, 0.06);
-    color: rgba(255, 255, 255, 0.9);
+    border-radius: 10px;
+    border: 1px solid rgba(244, 63, 94, 0.38);
+    background: rgba(225, 29, 72, 0.16);
+    color: #fecdd3;
     font-size: 0.92rem;
-    font-weight: 500;
+    font-weight: 700;
     cursor: pointer;
     transition: background 0.18s, border-color 0.18s, color 0.18s;
 }
 
 .lms-sidebar-logout-btn:hover {
-    background: rgba(225, 29, 72, 0.22);
-    border-color: rgba(244, 63, 94, 0.45);
+    background: #e11d48;
+    border-color: #e11d48;
     color: #ffffff;
 }
 
@@ -1506,69 +1507,154 @@ form button[type="submit"]:hover,
     gap: 1rem;
 }
 
-/* Tombol Aksi Dinamis di Tabel Admin (Atur Tahun Ajaran, Ubah, Status, Hapus) */
+/* Tombol Aksi Dinamis di Tabel Admin, Pengajar & Siswa (Anti Tombol Polos) */
 .btn-atur-tahun,
 .btn-ubah-tahun,
 .btn-status-tahun,
 .btn-hapus-tahun,
-.lms-table-link {
+.lms-table-link,
+#kelasTableBody a[href*="anggota-kelas.html"],
+.lms-table a[href*="kelas-detail.html"],
+.lms-custom-table a[href*="kelas-detail.html"],
+.lms-custom-table a[href*="kuis-soal.html"],
+.lms-table a[href*="kuis-soal.html"],
+.btn-publish-kuis,
+.btn-hapus-kuis,
+.btn-hapus-soal,
+.btn-close-tugas,
+.btn-lihat-absensi,
+.btn-tutup-absensi,
+.btn-unduh-jawaban,
+.btn-unduh-materi,
+.btn-unduh-soal,
+.btn-pilih-tugas,
+.btn-hapus-file-tugas,
+.btn-kerjakan-kuis,
+.btn-hadir,
+.btn-izin-buka,
+.btn-izin-kirim,
+.btn-izin-batal {
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    padding: 5px 12px;
-    border-radius: 6px;
+    gap: 5px;
+    padding: 6px 12px;
+    border-radius: 7px;
     font-size: 0.8rem;
     font-weight: 600;
+    line-height: 1.2;
     cursor: pointer;
-    text-decoration: none;
-    transition: background 0.15s, color 0.15s, border-color 0.15s;
-    margin: 2px 2px;
+    text-decoration: none !important;
+    transition: background 0.15s, color 0.15s, border-color 0.15s, box-shadow 0.15s;
+    margin: 2px 3px;
+    white-space: nowrap;
 }
 
+/* Biru Royal / Aksi Utama (Atur Anggota, Atur Tahun, Kelola Soal, Buka Kelas, Kerjakan, Unduh) */
 .btn-atur-tahun,
-.lms-table-link {
+.lms-table-link,
+#kelasTableBody a[href*="anggota-kelas.html"],
+.lms-table a[href*="kelas-detail.html"],
+.lms-custom-table a[href*="kelas-detail.html"],
+.lms-custom-table a[href*="kuis-soal.html"],
+.lms-table a[href*="kuis-soal.html"],
+.btn-lihat-absensi,
+.btn-unduh-jawaban,
+.btn-unduh-materi,
+.btn-unduh-soal,
+.btn-pilih-tugas,
+.btn-kerjakan-kuis {
     background: #eff6ff;
     color: #1d4ed8;
     border: 1px solid #bfdbfe;
 }
 
 .btn-atur-tahun:hover,
-.lms-table-link:hover {
-    background: #1d4ed8;
+.lms-table-link:hover,
+#kelasTableBody a[href*="anggota-kelas.html"]:hover,
+.lms-table a[href*="kelas-detail.html"]:hover,
+.lms-custom-table a[href*="kelas-detail.html"]:hover,
+.lms-custom-table a[href*="kuis-soal.html"]:hover,
+.lms-table a[href*="kuis-soal.html"]:hover,
+.btn-lihat-absensi:hover,
+.btn-unduh-jawaban:hover,
+.btn-unduh-materi:hover,
+.btn-unduh-soal:hover,
+.btn-pilih-tugas:hover,
+.btn-kerjakan-kuis:hover {
+    background: #2563eb;
     color: #ffffff;
-    border-color: #1d4ed8;
+    border-color: #2563eb;
+    box-shadow: 0 2px 6px rgba(37, 99, 235, 0.25);
 }
 
-.btn-ubah-tahun {
+/* Sekunder Netral (Ubah Tahun, Batal Izin) */
+.btn-ubah-tahun,
+.btn-izin-batal {
     background: #f8fafc;
     color: #0f172a;
     border: 1px solid #cbd5e1;
 }
 
-.btn-ubah-tahun:hover {
+.btn-ubah-tahun:hover,
+.btn-izin-batal:hover {
     background: #e2e8f0;
 }
 
-.btn-status-tahun {
+/* Hijau Positif (Publish Kuis, Status Tahun, Hadir, Kirim Izin) */
+.btn-status-tahun,
+.btn-publish-kuis,
+.btn-hadir,
+.btn-izin-kirim {
     background: #f0fdf4;
     color: #15803d;
     border: 1px solid #bbf7d0;
 }
 
-.btn-status-tahun:hover {
-    background: #15803d;
+.btn-status-tahun:hover,
+.btn-publish-kuis:hover,
+.btn-hadir:hover,
+.btn-izin-kirim:hover {
+    background: #16a34a;
     color: #ffffff;
-    border-color: #15803d;
+    border-color: #16a34a;
+    box-shadow: 0 2px 6px rgba(22, 163, 74, 0.25);
 }
 
-.btn-hapus-tahun {
+/* Kuning/Amber Peringatan (Tutup Tugas, Tutup Absensi, Buka Izin) */
+.btn-close-tugas,
+.btn-tutup-absensi,
+.btn-izin-buka {
+    background: #fffbeb;
+    color: #b45309;
+    border: 1px solid #fde68a;
+}
+
+.btn-close-tugas:hover,
+.btn-tutup-absensi:hover,
+.btn-izin-buka:hover {
+    background: #d97706;
+    color: #ffffff;
+    border-color: #d97706;
+    box-shadow: 0 2px 6px rgba(217, 119, 6, 0.25);
+}
+
+/* Merah Destruktif (Hapus Tahun, Hapus Kuis, Hapus Soal, Hapus File) */
+.btn-hapus-tahun,
+.btn-hapus-kuis,
+.btn-hapus-soal,
+.btn-hapus-file-tugas {
     background: #fef2f2;
     color: #b91c1c;
     border: 1px solid #fecaca;
 }
 
-.btn-hapus-tahun:hover {
+.btn-hapus-tahun:hover,
+.btn-hapus-kuis:hover,
+.btn-hapus-soal:hover,
+.btn-hapus-file-tugas:hover {
     background: #dc2626;
     color: #ffffff;
     border-color: #dc2626;
+    box-shadow: 0 2px 6px rgba(220, 38, 38, 0.25);
 }

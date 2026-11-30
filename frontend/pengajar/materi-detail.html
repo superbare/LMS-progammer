@@ -13,39 +13,203 @@ GUNA FILE   : Halaman detail satu materi (pengajar). Dibuka dari card materi di
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="robots" content="noindex, nofollow">
     <title>Detail Materi - Pengajar LMS</title>
+
+    <!-- Bootstrap 5 CSS Lokal -->
+    <link rel="stylesheet" href="../assets/bootstrap/css/bootstrap.min.css">
+
+    <!-- Custom CSS Master Layout Pengajar -->
     <link rel="stylesheet" href="../assets/css/kelas-detail.css">
     <link rel="stylesheet" href="../assets/css/kelas-feed.css">
 </head>
-<body>
+<body data-role="pengajar">
 
-    <header>
-        <h1>Detail Materi</h1>
-        <p id="welcomeText">Memuat...</p>
-        <button type="button" id="logoutButton">Keluar</button>
-    </header>
+    <div class="lms-app-wrapper">
 
-    <nav>
-        <a id="backToKelasLink" href="dashboard.html">Kembali ke kelas</a>
-    </nav>
+        <!-- ================= 1. SIDEBAR KIRI (Starry Navy Theme) ================= -->
+        <aside class="lms-sidebar" id="appSidebar">
+            <div class="lms-sidebar-stars"></div>
+            <div class="lms-sidebar-inner">
 
-    <main>
-        <div id="pageMessage" class="message" role="alert" aria-live="polite" hidden></div>
+                <a href="profil.html" class="lms-sidebar-user">
+                    <div class="lms-sidebar-avatar">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/>
+                            <circle cx="12" cy="7" r="4"/>
+                        </svg>
+                    </div>
+                    <div class="lms-sidebar-userinfo">
+                        <p class="lms-sidebar-username" id="welcomeText">Pengajar LMS</p>
+                        <p class="lms-sidebar-role">Portal Pengajar</p>
+                    </div>
+                </a>
 
-        <section id="detailSection" hidden>
-            <h2 id="dJudul">-</h2>
-            <dl class="detail-list">
-                <dt>Kelas</dt><dd id="dKelas">-</dd>
-                <dt>Tipe</dt><dd id="dTipe">-</dd>
-                <dt>Waktu upload</dt><dd id="dWaktu">-</dd>
-                <dt>Materi</dt><dd id="dAksi">-</dd>
-            </dl>
-        </section>
-    </main>
+                <nav>
+                    <ul class="lms-sidebar-nav">
+                        <li>
+                            <a href="dashboard.html" class="lms-sidebar-link">
+                                <span class="lms-sidebar-icon">
+                                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                        <rect width="7" height="9" x="3" y="3" rx="1"/><rect width="7" height="5" x="14" y="3" rx="1"/><rect width="7" height="9" x="14" y="12" rx="1"/><rect width="7" height="5" x="3" y="16" rx="1"/>
+                                    </svg>
+                                </span>
+                                <span>Dashboard</span>
+                            </a>
+                        </li>
+                        <li>
+                            <a href="profil.html" class="lms-sidebar-link">
+                                <span class="lms-sidebar-icon">
+                                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                        <path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/>
+                                    </svg>
+                                </span>
+                                <span>Profil Saya</span>
+                            </a>
+                        </li>
+                        <li>
+                            <a href="materi.html" class="lms-sidebar-link active">
+                                <span class="lms-sidebar-icon">
+                                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                        <path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1-2.5-2.5Z"/><path d="M6 6h10"/><path d="M6 10h10"/>
+                                    </svg>
+                                </span>
+                                <span>Materi</span>
+                            </a>
+                        </li>
+                        <li>
+                            <a href="tugas.html" class="lms-sidebar-link">
+                                <span class="lms-sidebar-icon">
+                                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                        <path d="M14.5 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7.5L14.5 2z"/><polyline points="14 2 14 8 20 8"/>
+                                    </svg>
+                                </span>
+                                <span>Tugas</span>
+                            </a>
+                        </li>
+                        <li>
+                            <a href="kuis.html" class="lms-sidebar-link">
+                                <span class="lms-sidebar-icon">
+                                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                        <path d="m9 11 3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/>
+                                    </svg>
+                                </span>
+                                <span>Kuis</span>
+                            </a>
+                        </li>
+                        <li>
+                            <a href="absensi.html" class="lms-sidebar-link">
+                                <span class="lms-sidebar-icon">
+                                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                        <rect width="18" height="18" x="3" y="4" rx="2" ry="2"/><line x1="16" x2="16" y1="2" y2="6"/><line x1="8" x2="8" y1="2" y2="6"/><line x1="3" x2="21" y1="10" y2="10"/>
+                                    </svg>
+                                </span>
+                                <span>Absensi</span>
+                            </a>
+                        </li>
+                    </ul>
+                </nav>
 
+                <div class="lms-sidebar-footer">
+                    <button type="button" class="lms-logout-btn" id="openLogoutModal">
+                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" x2="9" y1="12" y2="12"/>
+                        </svg>
+                        <span>Keluar</span>
+                    </button>
+                    <button type="button" id="logoutButton" class="d-none">Keluar</button>
+                </div>
+
+            </div>
+        </aside>
+
+        <!-- ================= 2. KONTEN UTAMA KANAN ================= -->
+        <div class="lms-main-content">
+
+            <header class="lms-topbar">
+                <div class="lms-topbar-left">
+                    <button class="lms-menu-toggle" id="menuToggle" aria-label="Toggle menu">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <line x1="4" x2="20" y1="12" y2="12"/><line x1="4" x2="20" y1="6" y2="6"/><line x1="4" x2="20" y1="18" y2="18"/>
+                        </svg>
+                    </button>
+                    <span class="lms-topbar-meta">Detail Materi &bull; Portal Pengajar LMS</span>
+                </div>
+
+                <div class="lms-topbar-right">
+                    <div class="dropdown lms-topbar-dropdown">
+                        <button class="lms-topbar-btn position-relative" type="button" id="notifDropdown" data-bs-toggle="dropdown" aria-expanded="false" title="Notifikasi">
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/>
+                            </svg>
+                        </button>
+                        <ul class="dropdown-menu dropdown-menu-end shadow border-0 py-2" aria-labelledby="notifDropdown" style="width: 280px;">
+                            <li class="px-3 py-2 border-bottom fw-bold small text-dark">Notifikasi Portal</li>
+                            <li class="px-3 py-2 small text-muted">Belum ada notifikasi baru.</li>
+                        </ul>
+                    </div>
+                    <div class="dropdown lms-topbar-dropdown">
+                        <button class="lms-topbar-avatar border-0 p-0 bg-transparent" type="button" id="userDropdown" data-bs-toggle="dropdown" aria-expanded="false" title="Menu Akun">
+                            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/>
+                            </svg>
+                        </button>
+                        <ul class="dropdown-menu dropdown-menu-end shadow border-0 py-2" aria-labelledby="userDropdown" style="min-width: 190px;">
+                            <li><a class="dropdown-item py-2 small" href="profil.html">Profil Saya</a></li>
+                            <li><a class="dropdown-item py-2 small" href="dashboard.html">Dashboard</a></li>
+                            <li class="border-top my-1"></li>
+                            <li><button type="button" class="dropdown-item text-danger py-2 small" id="topbarLogoutTrigger">Keluar</button></li>
+                        </ul>
+                    </div>
+                </div>
+            </header>
+
+            <main class="lms-body-area">
+                <div class="d-flex justify-content-between align-items-center flex-wrap gap-3 mb-4">
+                    <div>
+                        <h1 class="lms-page-title mb-1">Detail Materi</h1>
+                        <p class="lms-page-subtitle">Informasi rincian dan lampiran bahan pembelajaran kelas</p>
+                    </div>
+                    <a id="backToKelasLink" href="dashboard.html" class="btn btn-outline-primary btn-sm fw-semibold px-3 py-2" style="border-radius: 8px;">&larr; Kembali ke Kelas</a>
+                </div>
+
+                <div id="pageMessage" class="message mb-3" role="alert" aria-live="polite" hidden></div>
+
+                <section id="detailSection" class="lms-data-card p-4" hidden>
+                    <h2 id="dJudul" class="h4 fw-bold text-dark mb-3">-</h2>
+                    <dl class="detail-list row g-2 mb-0">
+                        <dt class="col-sm-3 text-secondary">Kelas</dt><dd id="dKelas" class="col-sm-9 fw-semibold">-</dd>
+                        <dt class="col-sm-3 text-secondary">Tipe</dt><dd id="dTipe" class="col-sm-9">-</dd>
+                        <dt class="col-sm-3 text-secondary">Waktu Upload</dt><dd id="dWaktu" class="col-sm-9">-</dd>
+                        <dt class="col-sm-3 text-secondary">Materi</dt><dd id="dAksi" class="col-sm-9">-</dd>
+                    </dl>
+                </section>
+            </main>
+        </div>
+
+    </div>
+
+    <!-- Modal Logout -->
+    <div class="lms-modal-backdrop" id="logoutModalBackdrop">
+        <div class="lms-modal-card">
+            <div class="lms-modal-icon">
+                <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/>
+                </svg>
+            </div>
+            <h3 class="lms-modal-title">Konfirmasi Keluar</h3>
+            <p class="lms-modal-desc">Apakah Anda yakin ingin keluar dari akun Pengajar LMS?</p>
+            <div class="lms-modal-buttons">
+                <button type="button" class="btn-modal-cancel" id="btnBatalLogout">Batal</button>
+                <button type="button" class="btn-modal-confirm" id="btnKonfirmasiLogout">Ya, Keluar</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="../assets/bootstrap/js/bootstrap.bundle.min.js"></script>
     <script src="../assets/js/api.js"></script>
     <script src="../assets/js/auth.js"></script>
     <script src="../assets/js/pengajar-common.js"></script>
     <script src="../assets/js/pengajar-kelas-download.js"></script>
     <script src="../assets/js/pengajar-materi-detail.js"></script>
+    <script src="../assets/js/ui-common.js"></script>
 </body>
 </html>

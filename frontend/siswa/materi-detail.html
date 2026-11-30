@@ -267,9 +267,17 @@ GUNA FILE   : Halaman detail satu materi video (siswa).
                 <div class="lms-data-card p-4">
 
                     <!-- Header Materi -->
-                    <div class="mb-3">
-                        <h2 class="h4 fw-bold text-dark mb-1" id="dJudul">Materi 1</h2>
-                        <span class="badge bg-light text-primary border border-primary-subtle fw-semibold" id="dTipe">Video</span>
+                    <div class="d-flex flex-wrap justify-content-between align-items-start gap-2 mb-3">
+                        <div>
+                            <div class="d-flex flex-wrap align-items-center gap-2 mb-1">
+                                <span class="badge bg-primary-subtle text-primary border border-primary-subtle fw-semibold">Pertemuan 1</span>
+                                <span class="badge bg-light text-primary border border-primary-subtle fw-semibold" id="dTipe">Video</span>
+                            </div>
+                            <h2 class="h4 fw-bold text-dark mb-0" id="dJudul">Materi 1</h2>
+                        </div>
+                        <button type="button" id="btnTandaiSelesai" class="btn btn-sm btn-outline-success fw-semibold px-3 py-2" style="border-radius: 8px;">
+                            &check; Tandai Sudah Dipelajari
+                        </button>
                     </div>
 
                     <!-- Pemutar Video Responsif Sesuai Figma -->

@@ -1,11 +1,13 @@
 <!--
 ================================================================================
 LOKASI FILE : frontend/siswa/kuis-kerjakan.html
-GUNA FILE   : Halaman mengerjakan kuis (soal + timer + kumpulkan). Halaman sendiri.
-              Dibuka dari tab Kuis di kelas-detail.html:
+GUNA FILE   : Halaman mengerjakan kuis (soal + timer + kumpulkan) dengan UI CBT Figma.
+              Dibuka dari daftar kuis / detail kelas:
                   kuis-kerjakan.html?id_kuis=1&id_kelas=2
-              id_kelas hanya dipakai agar tombol kembali mengarah ke tab Kuis kelas
-              asalnya (diatur oleh assets/js/siswa-kuis-nav.js).
+              Logika halaman :
+                - assets/js/siswa-kuis-mulai.js
+                - assets/js/siswa-kuis-submit.js
+                - assets/js/siswa-kuis-nav.js
 ================================================================================
 -->
 <!DOCTYPE html>
@@ -15,41 +17,177 @@ GUNA FILE   : Halaman mengerjakan kuis (soal + timer + kumpulkan). Halaman sendi
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="robots" content="noindex, nofollow">
     <title>Kerjakan Kuis - Siswa LMS</title>
+
+    <!-- Bootstrap 5 CSS Lokal -->
+    <link rel="stylesheet" href="../assets/bootstrap/css/bootstrap.min.css">
+
+    <!-- Custom CSS Siswa -->
+    <link rel="stylesheet" href="../assets/css/siswa.css?v=4">
 </head>
-<body>
+<body data-role="siswa">
 
-    <header>
-        <h1 id="kuisJudul">Kerjakan Kuis</h1>
-        <p id="welcomeText">Memuat...</p>
-        <p id="kuisTimer">Sisa waktu: -</p>
-        <button type="button" id="logoutButton">Keluar</button>
-    </header>
+    <div class="lms-app-wrapper">
 
-    <nav>
-        <a href="kelas.html" id="backToKelasLink">Kembali ke daftar kelas</a>
-    </nav>
+        <!-- ================= 1. SIDEBAR KIRI (Starry Navy Theme) ================= -->
+        <aside class="lms-sidebar" id="appSidebar">
+            <div class="lms-sidebar-stars"></div>
+            <div class="lms-sidebar-inner">
 
-    <main>
-        <div id="kuisMessage" role="alert" aria-live="polite" hidden
-             style="margin: 8px 0; padding: 10px; border: 1px solid #ccc;"></div>
+                <a href="profil.html" class="lms-sidebar-user">
+                    <div class="lms-sidebar-avatar">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/>
+                        </svg>
+                    </div>
+                    <div class="lms-sidebar-userinfo">
+                        <p class="lms-sidebar-username" id="welcomeText">Budi Santoso</p>
+                        <p class="lms-sidebar-role">budisansss@gmail.com</p>
+                    </div>
+                </a>
 
-        <form id="kuisForm" novalidate>
-            <div id="soalContainer">
-                <p>Memuat soal...</p>
+                <nav>
+                    <ul class="lms-sidebar-nav">
+                        <li><a href="dashboard.html" class="lms-sidebar-link"><span class="lms-sidebar-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect width="7" height="9" x="3" y="3" rx="1"/><rect width="7" height="5" x="14" y="3" rx="1"/><rect width="7" height="9" x="14" y="12" rx="1"/><rect width="7" height="5" x="3" y="16" rx="1"/></svg></span><span>Dashboard</span></a></li>
+                        <li><a href="mapel.html" class="lms-sidebar-link"><span class="lms-sidebar-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1-2.5-2.5Z"/><path d="M6 6h10"/><path d="M6 10h10"/></svg></span><span>Kelas Saya</span></a></li>
+                        <li><a href="materi.html" class="lms-sidebar-link"><span class="lms-sidebar-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg></span><span>Materi Pembelajaran</span></a></li>
+                        <li><a href="tugas.html" class="lms-sidebar-link"><span class="lms-sidebar-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/><path d="M15 2H9a1 1 0 0 0-1 1v2a1 1 0 0 0 1 1h6a1 1 0 0 0 1-1V3a1 1 0 0 0-1-1Z"/><path d="M9 11h6"/><path d="M9 15h4"/></svg></span><span>Tugas &amp; Latihan</span></a></li>
+                        <li><a href="kuis.html" class="lms-sidebar-link active"><span class="lms-sidebar-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg></span><span>Kuis &amp; Ujian</span></a></li>
+                        <li><a href="absensi.html" class="lms-sidebar-link"><span class="lms-sidebar-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect width="18" height="18" x="3" y="4" rx="2"/><line x1="16" x2="16" y1="2" y2="6"/><line x1="8" x2="8" y1="2" y2="6"/><line x1="3" x2="21" y1="10" y2="10"/><path d="m9 16 2 2 4-4"/></svg></span><span>Absensi Presensi</span></a></li>
+                        <li><a href="report.html" class="lms-sidebar-link"><span class="lms-sidebar-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" x2="18" y1="20" y2="10"/><line x1="12" x2="12" y1="20" y2="4"/><line x1="6" x2="6" y1="20" y2="14"/></svg></span><span>Rekap Capaian</span></a></li>
+                        <li><a href="profil.html" class="lms-sidebar-link"><span class="lms-sidebar-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg></span><span>Profil Saya</span></a></li>
+                    </ul>
+                </nav>
+
+                <div class="lms-sidebar-footer">
+                    <button type="button" class="lms-sidebar-logout-btn" id="openLogoutModal" data-bs-toggle="modal" data-bs-target="#modalLogout">
+                        <span class="lms-sidebar-icon">
+                            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/>
+                            </svg>
+                        </span>
+                        <span>Keluar</span>
+                    </button>
+                    <button type="button" id="logoutButton" class="d-none">Keluar</button>
+                </div>
+
             </div>
-            <br>
-            <button type="submit" id="submitKuisButton">Kumpulkan Jawaban</button>
-        </form>
-    </main>
+        </aside>
 
-    <!-- id_percobaan disimpan di sini setelah mulai/lanjut -->
-    <input type="hidden" id="idPercobaan" value="">
+        <!-- ================= 2. KONTEN UTAMA KANAN ================= -->
+        <div class="lms-main-content">
 
+            <header class="lms-topbar">
+                <div class="lms-topbar-left">
+                    <button class="lms-menu-toggle" id="menuToggle" aria-label="Toggle menu">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="4" x2="20" y1="12" y2="12"/><line x1="4" x2="20" y1="6" y2="6"/><line x1="4" x2="20" y1="18" y2="18"/></svg>
+                    </button>
+                    <span class="lms-topbar-meta">Ujian CBT &bull; Portal Belajar Siswa</span>
+                </div>
+                <div class="lms-topbar-right">
+                    <span class="badge bg-primary-subtle text-primary border border-primary-subtle px-3 py-2 fw-semibold">Mode Fokus Ujian</span>
+                </div>
+            </header>
+
+            <main class="lms-content-body">
+
+                <!-- Navigasi Kembali -->
+                <div class="mb-3">
+                    <a href="kelas.html" id="backToKelasLink" class="text-decoration-none text-secondary fw-semibold small">
+                        &larr; Kembali ke daftar kelas
+                    </a>
+                </div>
+
+                <!-- Alert Pesan Kuis -->
+                <div id="kuisMessage" class="message mb-3" role="alert" aria-live="polite" hidden></div>
+
+                <div class="row g-4">
+
+                    <!-- KOLOM KIRI: HEADER KUIS & FORM SOAL -->
+                    <div class="col-lg-8">
+                        <div class="lms-data-card p-4 mb-4">
+                            <div class="d-flex align-items-center justify-content-between flex-wrap gap-3">
+                                <div class="d-flex align-items-center gap-3">
+                                    <div class="lms-kuis-icon-box lms-kuis-icon-blue">
+                                        <img src="../assets/images/figma/icon-quiz.png" alt="Kuis" width="28" height="28" class="object-fit-contain">
+                                    </div>
+                                    <div>
+                                        <span class="badge bg-primary-subtle text-primary small fw-semibold mb-1">Evaluasi Pembelajaran</span>
+                                        <h1 class="h5 fw-bold text-dark mb-0" id="kuisJudul">Kerjakan Kuis</h1>
+                                    </div>
+                                </div>
+                                <span class="badge bg-light text-secondary border px-3 py-2">KKM 75</span>
+                            </div>
+                        </div>
+
+                        <form id="kuisForm" novalidate>
+                            <div class="lms-data-card p-4 mb-4">
+                                <div id="soalContainer">
+                                    <p class="text-muted mb-0">Memuat soal...</p>
+                                </div>
+                            </div>
+
+                            <div class="d-flex justify-content-end">
+                                <button type="submit" id="submitKuisButton" class="btn btn-primary fw-bold px-4 py-2" style="border-radius: 8px;">
+                                    Kumpulkan Jawaban
+                                </button>
+                            </div>
+                        </form>
+                    </div>
+
+                    <!-- KOLOM KANAN: TIMER & PETUNJUK CBT -->
+                    <div class="col-lg-4">
+                        <div class="lms-timer-card mb-4">
+                            <img src="../assets/images/figma/icon-clock.png" alt="Waktu" width="38" height="38" class="object-fit-contain">
+                            <div>
+                                <div class="text-secondary small fw-semibold">Sisa Waktu</div>
+                                <div class="lms-timer-digits" id="kuisTimer">-</div>
+                            </div>
+                        </div>
+
+                        <div class="lms-data-card p-4">
+                            <h3 class="h6 fw-bold text-dark mb-3">Petunjuk Pengerjaan</h3>
+                            <ul class="small text-secondary ps-3 mb-0 lh-lg">
+                                <li>Baca setiap soal dengan teliti sebelum memilih jawaban.</li>
+                                <li>Perhatikan penghitung sisa waktu di atas.</li>
+                                <li>Klik tombol <strong>Kumpulkan Jawaban</strong> jika seluruh soal sudah diisi.</li>
+                            </ul>
+                        </div>
+                    </div>
+
+                </div>
+
+                <!-- id_percobaan disimpan di sini setelah mulai/lanjut -->
+                <input type="hidden" id="idPercobaan" value="">
+
+            </main>
+        </div>
+
+    </div>
+
+    <!-- Modal Logout -->
+    <div class="modal fade" id="modalLogout" tabindex="-1" aria-labelledby="modalLogoutLabel" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered" style="max-width: 400px;">
+            <div class="modal-content text-center p-4">
+                <div class="lms-logout-icon-wrap mx-auto mb-3">
+                    <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg>
+                </div>
+                <h3 class="lms-logout-modal-title h5 fw-bold mb-2" id="modalLogoutLabel">Konfirmasi Logout</h3>
+                <p class="lms-logout-modal-text text-muted small mb-4">Apakah Anda yakin ingin keluar dari akun LMS ?</p>
+                <div class="d-flex gap-2 justify-content-center">
+                    <button type="button" class="btn btn-outline-secondary fw-semibold px-4 py-2 w-50" data-bs-dismiss="modal" id="btnBatalLogout" style="border-radius: 8px;">Batal</button>
+                    <button type="button" class="btn btn-primary fw-bold px-4 py-2 w-50" id="btnKonfirmasiLogout" style="border-radius: 8px;">Ya, Logout</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="../assets/bootstrap/js/bootstrap.bundle.min.js"></script>
     <script src="../assets/js/api.js"></script>
     <script src="../assets/js/auth.js"></script>
     <script src="../assets/js/siswa-common.js"></script>
     <script src="../assets/js/siswa-kuis-mulai.js"></script>
     <script src="../assets/js/siswa-kuis-submit.js"></script>
     <script src="../assets/js/siswa-kuis-nav.js"></script>
+    <script src="../assets/js/ui-common.js"></script>
 </body>
 </html>

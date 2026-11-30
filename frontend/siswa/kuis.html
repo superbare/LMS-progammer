@@ -257,9 +257,26 @@ GUNA FILE   : Halaman Daftar Kuis Siswa.
                 <div id="kuisListMessage" class="message" role="alert" aria-live="polite" hidden></div>
 
                 <!-- Header Daftar Kuis Sesuai Figma -->
-                <div class="lms-banner-hero mt-4 mb-4">
-                    <h2 class="h5 fw-bold text-dark mb-1">Daftar Kuis</h2>
-                    <p class="text-secondary small mb-0">Lihat dan kerjakan Kuis yang tersedia di kelas kamu</p>
+                <div class="lms-banner-hero mt-4 mb-3 d-flex flex-wrap justify-content-between align-items-center gap-3">
+                    <div>
+                        <h2 class="h5 fw-bold text-dark mb-1">Daftar Kuis</h2>
+                        <p class="text-secondary small mb-0">Lihat dan kerjakan Kuis yang tersedia di kelas kamu (KKM Standar SMA: 75)</p>
+                    </div>
+                    <select id="filterMapelKuis" class="form-select form-select-sm" style="width: auto; min-width: 190px;">
+                        <option value="">Semua Mata Pelajaran</option>
+                        <option value="matematika">Matematika</option>
+                        <option value="ipa">IPA / Fisika</option>
+                        <option value="b-inggris">Bahasa Inggris</option>
+                        <option value="b-indonesia">Bahasa Indonesia</option>
+                    </select>
+                </div>
+
+                <!-- Tab Filter Status Kuis -->
+                <div class="d-flex flex-wrap gap-2 mb-4" id="kuisStatusTabs">
+                    <button type="button" class="btn btn-sm btn-primary fw-semibold px-3" data-kuis-tab="semua" style="border-radius: 8px;">Semua</button>
+                    <button type="button" class="btn btn-sm btn-outline-secondary fw-semibold px-3" data-kuis-tab="tersedia" style="border-radius: 8px;">Tersedia</button>
+                    <button type="button" class="btn btn-sm btn-outline-secondary fw-semibold px-3" data-kuis-tab="selesai" style="border-radius: 8px;">Selesai</button>
+                    <button type="button" class="btn btn-sm btn-outline-secondary fw-semibold px-3" data-kuis-tab="terlewat" style="border-radius: 8px;">Lewat Waktu</button>
                 </div>
 
                 <div class="row g-4">

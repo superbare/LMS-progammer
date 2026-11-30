@@ -263,20 +263,46 @@ GUNA FILE   : Daftar Materi Siswa per Mata Pelajaran.
 
                 <!-- 2. Card Container Daftar Materi -->
                 <div class="lms-data-card p-4 mt-4">
-                    <h3 class="h6 fw-bold text-dark mb-3">Daftar Materi</h3>
+                    <div class="d-flex flex-wrap justify-content-between align-items-center gap-3 mb-3">
+                        <div>
+                            <h3 class="h6 fw-bold text-dark mb-1">Daftar Materi</h3>
+                            <p class="text-muted small mb-0">Filter berdasarkan mata pelajaran, jenis materi, dan urutan pertemuan</p>
+                        </div>
+                        <div class="d-flex flex-wrap align-items-center gap-2">
+                            <select id="filterKelasMateri" class="form-select form-select-sm" style="min-width: 190px;">
+                                <option value="">Semua Mata Pelajaran</option>
+                                <option value="matematika">Matematika</option>
+                                <option value="b-indonesia">Bahasa Indonesia</option>
+                                <option value="ipa">IPA / Fisika</option>
+                                <option value="b-inggris">Bahasa Inggris</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <!-- Tab Filter Tipe Materi -->
+                    <div class="d-flex flex-wrap gap-2 mb-4" id="materiTypeTabs">
+                        <button type="button" class="btn btn-sm btn-primary fw-semibold px-3" data-filter-type="semua" style="border-radius: 8px;">Semua</button>
+                        <button type="button" class="btn btn-sm btn-outline-secondary fw-semibold px-3" data-filter-type="video" style="border-radius: 8px;">Video</button>
+                        <button type="button" class="btn btn-sm btn-outline-secondary fw-semibold px-3" data-filter-type="teks" style="border-radius: 8px;">Teks</button>
+                        <button type="button" class="btn btn-sm btn-outline-secondary fw-semibold px-3" data-filter-type="file" style="border-radius: 8px;">Dokumen / File</button>
+                    </div>
 
                     <!-- List Kartu Materi Sesuai Figma -->
                     <div class="lms-materi-list-wrapper">
                         
                         <!-- Item 1: Materi Video -->
-                        <a href="materi-detail.html?id_materi=1&tipe=video" class="lms-action-list-card">
+                        <a href="materi-detail.html?id_materi=1&tipe=video" class="lms-action-list-card" data-materi-type="video">
                             <div class="lms-action-left">
                                 <div class="lms-action-icon-wrap lms-action-icon-video">
                                     <img src="../assets/images/figma/icon-video.png" alt="Video" width="28" height="28" class="object-fit-contain">
                                 </div>
                                 <div class="lms-action-info">
+                                    <div class="d-flex flex-wrap align-items-center gap-2 mb-1">
+                                        <span class="badge bg-primary-subtle text-primary border border-primary-subtle" style="font-size: 0.72rem;">Pertemuan 1</span>
+                                        <span class="badge bg-success-subtle text-success" style="font-size: 0.72rem;">Sudah Dipelajari</span>
+                                    </div>
                                     <h4 class="lms-action-title">Lorem Ipsum Dolor Sit Amet</h4>
-                                    <p class="lms-action-subtitle">Video</p>
+                                    <p class="lms-action-subtitle">Video &bull; Matematika</p>
                                 </div>
                             </div>
                             <div class="lms-action-chevron">
@@ -287,14 +313,18 @@ GUNA FILE   : Daftar Materi Siswa per Mata Pelajaran.
                         </a>
 
                         <!-- Item 2: Materi Teks -->
-                        <a href="materi-detail.html?id_materi=2&tipe=teks" class="lms-action-list-card">
+                        <a href="materi-detail.html?id_materi=2&tipe=teks" class="lms-action-list-card" data-materi-type="teks">
                             <div class="lms-action-left">
                                 <div class="lms-action-icon-wrap lms-action-icon-text">
                                     <img src="../assets/images/figma/icon-text.png" alt="Teks" width="28" height="28" class="object-fit-contain">
                                 </div>
                                 <div class="lms-action-info">
+                                    <div class="d-flex flex-wrap align-items-center gap-2 mb-1">
+                                        <span class="badge bg-primary-subtle text-primary border border-primary-subtle" style="font-size: 0.72rem;">Pertemuan 2</span>
+                                        <span class="badge bg-light text-secondary border" style="font-size: 0.72rem;">Belum Dibuka</span>
+                                    </div>
                                     <h4 class="lms-action-title">Lorem Ipsum Dolor Sit Amet</h4>
-                                    <p class="lms-action-subtitle">Teks</p>
+                                    <p class="lms-action-subtitle">Teks &bull; Matematika</p>
                                 </div>
                             </div>
                             <div class="lms-action-chevron">
@@ -305,14 +335,18 @@ GUNA FILE   : Daftar Materi Siswa per Mata Pelajaran.
                         </a>
 
                         <!-- Item 3: Materi File -->
-                        <a href="materi-detail.html?id_materi=3&tipe=file" class="lms-action-list-card">
+                        <a href="materi-detail.html?id_materi=3&tipe=file" class="lms-action-list-card" data-materi-type="file">
                             <div class="lms-action-left">
                                 <div class="lms-action-icon-wrap lms-action-icon-file">
                                     <img src="../assets/images/figma/icon-file.png" alt="File" width="28" height="28" class="object-fit-contain">
                                 </div>
                                 <div class="lms-action-info">
+                                    <div class="d-flex flex-wrap align-items-center gap-2 mb-1">
+                                        <span class="badge bg-primary-subtle text-primary border border-primary-subtle" style="font-size: 0.72rem;">Pertemuan 3</span>
+                                        <span class="badge bg-light text-secondary border" style="font-size: 0.72rem;">Belum Dibuka</span>
+                                    </div>
                                     <h4 class="lms-action-title">Lorem Ipsum Dolor Sit Amet</h4>
-                                    <p class="lms-action-subtitle">File</p>
+                                    <p class="lms-action-subtitle">File &bull; Matematika</p>
                                 </div>
                             </div>
                             <div class="lms-action-chevron">
@@ -326,7 +360,6 @@ GUNA FILE   : Daftar Materi Siswa per Mata Pelajaran.
 
                     <!-- Elemen Tabel Kompatibilitas untuk siswa-materi-list.js jika API dipanggil -->
                     <div class="d-none">
-                        <select id="filterKelasMateri"></select>
                         <table>
                             <tbody id="materiTableBody"></tbody>
                         </table>
