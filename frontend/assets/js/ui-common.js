@@ -55,17 +55,49 @@ GUNA FILE   : Handler UI murni (tanpa mengubah logika API PM) untuk komponen
         });
     }
 
-    // 3. Tanggal Hari Ini (#currentDateText)
+    // 3. Tanggal & Jam Real-Time (#currentDateText, #currentTimeText)
     var currentDateEl = document.getElementById("currentDateText");
-    if (currentDateEl) {
-        var now = new Date();
-        currentDateEl.textContent = now.toLocaleDateString("id-ID", {
-            weekday: "long",
-            day: "numeric",
-            month: "long",
-            year: "numeric"
-        });
+    var currentTimeEl = document.getElementById("currentTimeText");
+    if (currentDateEl || currentTimeEl) {
+        function updateClockDisplay() {
+            var now = new Date();
+            if (currentDateEl) {
+                currentDateEl.textContent = now.toLocaleDateString("id-ID", {
+                    weekday: "long",
+                    day: "numeric",
+                    month: "long",
+                    year: "numeric"
+                });
+            }
+            if (currentTimeEl) {
+                var hh = String(now.getHours()).padStart(2, "0");
+                var mm = String(now.getMinutes()).padStart(2, "0");
+                var ss = String(now.getSeconds()).padStart(2, "0");
+                currentTimeEl.textContent = hh + ":" + mm + ":" + ss + " WIB";
+            }
+        }
+        updateClockDisplay();
+        if (currentTimeEl) {
+            setInterval(updateClockDisplay, 1000);
+        }
     }
+
+    // 3b. Tombol Kembali Riwayat (.js-history-back) & Toggle Password Eye
+    document.querySelectorAll(".js-history-back").forEach(function (btn) {
+        btn.addEventListener("click", function () {
+            window.history.back();
+        });
+    });
+
+    document.querySelectorAll(".lms-password-toggle-btn").forEach(function (btn) {
+        btn.addEventListener("click", function () {
+            var targetId = btn.getAttribute("data-target");
+            var input = targetId ? document.getElementById(targetId) : null;
+            if (input) {
+                input.type = input.type === "password" ? "text" : "password";
+            }
+        });
+    });
 
     // 4. Toggle Form Admin: Kelas & Pengguna
     function bindViewToggle(openBtnId, closeBtnId, listViewId, formViewId) {
@@ -241,178 +273,67 @@ GUNA FILE   : Handler UI murni (tanpa mengubah logika API PM) untuk komponen
         });
     }
 
-    // 6. Siswa: Video Cover Click Handler (materi-detail.html)
-    var videoCover = document.getElementById("videoCover");
-    var videoIframe = document.getElementById("videoIframe");
-    if (videoCover && videoIframe) {
-        videoCover.addEventListener("click", function () {
-            videoCover.classList.add("d-none");
-            videoIframe.classList.remove("d-none");
-        });
-    }
-
-    // 7. Siswa: Presensi Hari Ini UI Feedback (absensi.html)
-    var btnHadir = document.getElementById("btnHadirHariIni");
-    var hadirMessage = document.getElementById("hadirMessage");
-    if (btnHadir && hadirMessage) {
-        btnHadir.addEventListener("click", function () {
-            btnHadir.disabled = true;
-            btnHadir.textContent = "Tercatat Hadir ✓";
-            btnHadir.classList.remove("btn-submit-attendance");
-            btnHadir.classList.add("btn-sm", "btn-success");
-            hadirMessage.hidden = false;
-            hadirMessage.style.background = "#e8f8e8";
-            hadirMessage.style.borderColor = "#2e7d32";
-            hadirMessage.style.color = "#1b5e20";
-            hadirMessage.textContent = "Kehadiran Anda pada pertemuan hari ini berhasil dicatat!";
-        });
-    }
-
-    // 8. Siswa: Kuis Detail Pilihan & Navigasi Nomor Soal (kuis-detail.html)
-    var quizOptions = document.querySelectorAll(".lms-quiz-option");
-    if (quizOptions.length > 0) {
-        quizOptions.forEach(function (opt) {
-            opt.addEventListener("click", function () {
-                quizOptions.forEach(function (o) {
-                    o.classList.remove("selected");
-                });
-                opt.classList.add("selected");
-            });
-        });
-    }
-
-    var numBoxes = document.querySelectorAll(".lms-number-box");
-    if (numBoxes.length > 0) {
-        numBoxes.forEach(function (box) {
-            box.addEventListener("click", function () {
-                numBoxes.forEach(function (b) {
-                    if (b.classList.contains("current")) {
-                        b.classList.remove("current");
-                        b.classList.add("answered");
-                    }
-                });
-                box.classList.remove("answered");
-                box.classList.add("current");
-                var no = box.getAttribute("data-no");
-                var progressText = document.getElementById("progressText");
-                var quizProgressBar = document.getElementById("quizProgressBar");
-                if (progressText && no) {
-                    progressText.textContent = "Soal " + no + " dari 10";
-                }
-                if (quizProgressBar && no) {
-                    quizProgressBar.style.width = (parseInt(no, 10) * 10) + "%";
-                }
-            });
-        });
-    }
-
-    // 9. Siswa: Modal Ubah Foto Profil (profil.html)
+    // 6. Siswa: Modal Ubah Foto Profil (profil.html)
     var inputFotoProfil = document.getElementById("inputFotoProfil");
-    var previewFotoModal = document.getElementById("previewFotoModal");
+    var avatarPreviewImg = document.getElementById("avatarPreviewImg");
+    var avatarPreviewDefault = document.getElementById("avatarPreviewDefault");
     var btnSimpanFoto = document.getElementById("btnSimpanFoto");
-    var avatarPreview = document.getElementById("avatarPreview");
+    var avatarContainer = document.querySelector(".lms-siswa-avatar-wrap");
 
-    if (inputFotoProfil && previewFotoModal) {
+    if (inputFotoProfil && avatarPreviewImg) {
         inputFotoProfil.addEventListener("change", function () {
             var file = inputFotoProfil.files && inputFotoProfil.files[0];
             if (!file) return;
             var reader = new FileReader();
             reader.onload = function (ev) {
-                previewFotoModal.innerHTML = "<img src=\"" + ev.target.result + "\" alt=\"Preview\" class=\"w-100 h-100 object-fit-cover rounded-circle\">";
+                avatarPreviewImg.src = ev.target.result;
+                avatarPreviewImg.style.display = "block";
+                if (avatarPreviewDefault) avatarPreviewDefault.style.display = "none";
             };
             reader.readAsDataURL(file);
         });
     }
 
-    if (btnSimpanFoto && previewFotoModal && avatarPreview) {
+    if (btnSimpanFoto && avatarPreviewImg && avatarContainer) {
         btnSimpanFoto.addEventListener("click", function () {
-            var img = previewFotoModal.querySelector("img");
-            if (img) {
-                avatarPreview.innerHTML = "<img src=\"" + img.src + "\" alt=\"Foto Profil\" class=\"w-100 h-100 object-fit-cover rounded-circle\">";
+            if (avatarPreviewImg.src) {
+                var img = document.createElement("img");
+                img.src = avatarPreviewImg.src;
+                img.alt = "Foto Profil";
+                img.className = "w-100 h-100 object-fit-cover rounded-circle";
+                avatarContainer.innerHTML = "";
+                avatarContainer.appendChild(img);
             }
         });
     }
 
-    // 10. Siswa: Filter Tab Materi, Tugas, & Kuis (UI Filter)
-    function bindFilterTabs(containerId, itemSelector, dataAttr, btnAttr) {
-        var container = document.getElementById(containerId);
-        if (!container) return;
-        var buttons = container.querySelectorAll("button[" + btnAttr + "]");
-        buttons.forEach(function (btn) {
-            btn.addEventListener("click", function () {
-                var val = btn.getAttribute(btnAttr);
-                buttons.forEach(function (b) {
-                    b.classList.remove("btn-primary");
-                    b.classList.add("btn-outline-secondary");
-                });
-                btn.classList.remove("btn-outline-secondary");
-                btn.classList.add("btn-primary");
-                document.querySelectorAll(itemSelector).forEach(function (item) {
-                    var itemVal = item.getAttribute(dataAttr);
-                    item.classList.toggle("d-none", val !== "semua" && itemVal !== val);
-                });
-            });
-        });
-    }
+    // 7. Sinkronisasi Nama & Email Pengguna Asli di Halaman Tanpa siswa-common.js (mis. profil / ubah-password)
+    if (document.body && document.body.getAttribute("data-role") === "siswa") {
+        if (typeof getCurrentUser === "function") {
+            var loggedUser = getCurrentUser();
+            if (loggedUser && loggedUser.role === "siswa") {
+                var welcomeEl = document.getElementById("welcomeText");
+                var sidebarEmailEl = document.getElementById("sidebarUserEmail");
+                var topbarNameEl = document.getElementById("topbarUserName");
+                var topbarEmailEl = document.getElementById("topbarUserEmail");
 
-    bindFilterTabs("materiTypeTabs", "[data-materi-type]", "data-materi-type", "data-filter-type");
-    bindFilterTabs("tugasStatusTabs", "[data-tugas-status]", "data-tugas-status", "data-filter-status");
-
-    // Kuis filter tabs (supports .lms-kuis-card badge text)
-    var kuisStatusTabs = document.getElementById("kuisStatusTabs");
-    if (kuisStatusTabs) {
-        var kuisBtns = kuisStatusTabs.querySelectorAll("button[data-kuis-tab]");
-        kuisBtns.forEach(function (btn) {
-            btn.addEventListener("click", function () {
-                var tab = btn.getAttribute("data-kuis-tab");
-                kuisBtns.forEach(function (b) {
-                    b.classList.remove("btn-primary");
-                    b.classList.add("btn-outline-secondary");
-                });
-                btn.classList.remove("btn-outline-secondary");
-                btn.classList.add("btn-primary");
-                document.querySelectorAll(".lms-kuis-card").forEach(function (card) {
-                    var txt = card.textContent.toLowerCase();
-                    var show = tab === "semua" ||
-                        (tab === "tersedia" && txt.indexOf("tersedia") !== -1) ||
-                        (tab === "selesai" && txt.indexOf("selesai") !== -1) ||
-                        (tab === "terlewat" && txt.indexOf("lewat waktu") !== -1);
-                    card.classList.toggle("d-none", !show);
-                });
-            });
-        });
-    }
-
-    // 11. Siswa: Tandai Materi Dipelajari, Kirim Izin Absensi UI & Cetak Rapor
-    var btnTandaiSelesai = document.getElementById("btnTandaiSelesai");
-    if (btnTandaiSelesai) {
-        btnTandaiSelesai.addEventListener("click", function () {
-            btnTandaiSelesai.classList.remove("btn-outline-success");
-            btnTandaiSelesai.classList.add("btn-success");
-            btnTandaiSelesai.textContent = "✓ Sudah Dipelajari";
-            btnTandaiSelesai.disabled = true;
-        });
-    }
-
-    var btnKirimIzin = document.getElementById("btnKirimIzin");
-    if (btnKirimIzin && hadirMessage) {
-        btnKirimIzin.addEventListener("click", function () {
-            var jenis = document.getElementById("izinJenis");
-            var label = jenis && jenis.value === "sakit" ? "Sakit" : "Izin";
-            if (btnHadir) {
-                btnHadir.disabled = true;
-                btnHadir.textContent = "Tercatat " + label;
-                btnHadir.classList.remove("btn-submit-attendance");
-                btnHadir.classList.add("btn-sm", "btn-warning");
+                if (welcomeEl && (!welcomeEl.textContent || welcomeEl.textContent.trim() === "Memuat..." || welcomeEl.textContent.indexOf("Halo, ") === 0 || welcomeEl.textContent.indexOf("Siswa: ") === 0)) {
+                    welcomeEl.textContent = loggedUser.nama || "Siswa";
+                }
+                if (sidebarEmailEl && (!sidebarEmailEl.textContent || sidebarEmailEl.textContent.trim() === "-")) {
+                    sidebarEmailEl.textContent = loggedUser.email || "Email belum diatur";
+                }
+                if (topbarNameEl && (!topbarNameEl.textContent || topbarNameEl.textContent.trim() === "-")) {
+                    topbarNameEl.textContent = loggedUser.nama || "Siswa";
+                }
+                if (topbarEmailEl && (!topbarEmailEl.textContent || topbarEmailEl.textContent.trim() === "-")) {
+                    topbarEmailEl.textContent = loggedUser.email || "-";
+                }
             }
-            hadirMessage.hidden = false;
-            hadirMessage.style.background = "#fffbeb";
-            hadirMessage.style.borderColor = "#d97706";
-            hadirMessage.style.color = "#92400e";
-            hadirMessage.textContent = "Pengajuan " + label + " hari ini telah dicatat (UI Preview).";
-        });
+        }
     }
 
+    // 7. Siswa: Cetak Rapor (report.html)
     var btnCetakRapor = document.getElementById("btnCetakRapor");
     if (btnCetakRapor) {
         btnCetakRapor.addEventListener("click", function () {

@@ -2,13 +2,10 @@
 ================================================================================
 LOKASI FILE : frontend/assets/js/siswa-tugas-detail.js
 GUNA FILE   : Detail satu tugas (frontend/siswa/tugas-detail.html).
-                GET  ../../backend/api/siswa/tugas/list.php?id_kelas=
-                     (tugas dicari berdasarkan id_tugas di URL)
+                GET  ../../backend/api/siswa/tugas/list.php
                 GET  ../../backend/api/siswa/tugas/download_lampiran.php?id_tugas=
-                POST ../../backend/api/pengumpulan_tugas/upload.php  (multipart)
-                POST ../../backend/api/pengumpulan_tugas/delete.php  Body: { id_tugas }
-                     (hanya menghapus file; teks jawaban tetap tersimpan)
-              Bergantung pada: siswa-common.js dan pengajar-kelas-download.js.
+              Mengisi elemen Figma secara langsung & menyediakan tautan ke
+              halaman pengumpulan tugas (tugas-submit.html).
 ================================================================================
 */
 
@@ -19,203 +16,153 @@ GUNA FILE   : Detail satu tugas (frontend/siswa/tugas-detail.html).
 
     const API = {
         tugasList: "../../backend/api/siswa/tugas/list.php",
-        lampiran: "../../backend/api/siswa/tugas/download_lampiran.php",
-        upload: "../../backend/api/pengumpulan_tugas/upload.php",
-        deleteFile: "../../backend/api/pengumpulan_tugas/delete.php"
+        lampiran:  "../../backend/api/siswa/tugas/download_lampiran.php"
     };
 
     const MESSAGE_ID = "pageMessage";
-    const UPLOAD_MESSAGE_ID = "uploadMessage";
-
     const params = new URLSearchParams(window.location.search);
     const idTugas = parseInt(params.get("id_tugas"), 10);
     const idKelasUrl = parseInt(params.get("id_kelas"), 10);
 
-    const submitSection = document.getElementById("submitSection");
-    const form = document.getElementById("uploadTugasForm");
-
-    function formatWaktu(value) {
-        if (!value) return "-";
-        const date = new Date(String(value).replace(" ", "T"));
-        if (isNaN(date.getTime())) return value;
-
-        return date.toLocaleString("id-ID", {
-            day: "numeric", month: "short", year: "numeric",
-            hour: "2-digit", minute: "2-digit"
-        });
-    }
-
     function describePengumpulan(tugas) {
         if (!tugas.sudah_mengumpulkan) return "Belum mengumpulkan.";
-
         const data = tugas.pengumpulan || {};
         const isi = [];
-        if (data.teks) isi.push("teks");
-        if (data.file) isi.push("file");
+        if (data.teks) isi.push("jawaban teks");
+        if (data.file) isi.push("lampiran file");
 
-        return "Sudah dikumpulkan" +
-            (data.waktu_pengumpulan ? " (" + formatWaktu(data.waktu_pengumpulan) + ")" : "") +
-            (isi.length > 0 ? " - " + isi.join(" + ") : "") + ".";
+        let info = "Sudah dikumpulkan" +
+            (data.waktu_pengumpulan ? " (" + SiswaCommon.formatWaktuPendek(data.waktu_pengumpulan) + ")" : "") +
+            (isi.length > 0 ? " - " + isi.join(" & ") : "") + ".";
+        if (data.teks) {
+            info += " Ringkasan jawaban: \"" + data.teks.slice(0, 120) + (data.teks.length > 120 ? "..." : "") + "\"";
+        }
+        return info;
     }
 
     function render(tugas) {
-        const isOpen = tugas.status_tugas === "terbuka";
+        const backUrl = "tugas.html" + (tugas.id_kelas ? ("?id_kelas=" + encodeURIComponent(tugas.id_kelas)) : "");
+        const backBreadcrumb = document.getElementById("backToKelasLink");
+        const backBtn = document.getElementById("btnKembaliDaftarTugas");
+        if (backBreadcrumb) backBreadcrumb.href = backUrl;
+        if (backBtn) backBtn.href = backUrl;
 
-        document.getElementById("backToKelasLink").href =
-            "kelas-detail.html?id_kelas=" + encodeURIComponent(tugas.id_kelas) + "&tab=aktivitas";
+        const dJudul = document.getElementById("dJudul");
+        const dKelas = document.getElementById("dKelas");
+        const dDibuat = document.getElementById("dDibuat");
+        const dMulai = document.getElementById("dMulai");
+        const dDeadline = document.getElementById("dDeadline");
+        const dStatus = document.getElementById("dStatus");
+        const dDeskripsi = document.getElementById("dDeskripsi");
+        const dPengumpulan = document.getElementById("dPengumpulan");
 
-        document.getElementById("dJudul").textContent = tugas.judul;
-        document.getElementById("dKelas").textContent = tugas.nama_kelas || "-";
-        document.getElementById("dDibuat").textContent = formatWaktu(tugas.waktu_dibuat);
-        document.getElementById("dMulai").textContent = formatWaktu(tugas.waktu_mulai);
-        document.getElementById("dDeadline").textContent = formatWaktu(tugas.deadline);
-        document.getElementById("dStatus").textContent = tugas.status_tugas || "-";
-        document.getElementById("dDeskripsi").textContent = tugas.deskripsi || "-";
+        const dlMs = tugas.deadline ? new Date(String(tugas.deadline).replace(" ", "T")).getTime() : 0;
+        const pastDeadline = dlMs > 0 && dlMs < Date.now();
+        const isOpen = tugas.status_tugas === "terbuka" && !pastDeadline;
+
+        if (dJudul) dJudul.textContent = tugas.judul;
+        if (dKelas) dKelas.textContent = tugas.nama_kelas || "-";
+        if (dDibuat) dDibuat.textContent = SiswaCommon.formatWaktuPendek(tugas.waktu_dibuat);
+        if (dMulai) dMulai.textContent = SiswaCommon.formatWaktuPendek(tugas.waktu_mulai);
+        if (dDeadline) dDeadline.textContent = SiswaCommon.formatWaktuPendek(tugas.deadline);
+        if (dDeskripsi) dDeskripsi.textContent = tugas.deskripsi || "Tidak ada catatan instruksi tambahan.";
+        if (dPengumpulan) dPengumpulan.textContent = describePengumpulan(tugas);
+
+        if (dStatus) {
+            if (isOpen) {
+                dStatus.textContent = "Masih Dibuka";
+                dStatus.className = "text-success fw-bold";
+            } else {
+                dStatus.textContent = pastDeadline ? "Melewati Deadline" : "Ditutup";
+                dStatus.className = "text-danger fw-bold";
+            }
+        }
+
         document.title = tugas.judul + " - Siswa LMS";
 
-        // Soal / lampiran dari pengajar.
+        // Lampiran file soal dari pengajar
         const lampiranEl = document.getElementById("dLampiran");
-        lampiranEl.textContent = "";
+        if (lampiranEl) {
+            lampiranEl.textContent = "";
+            if (tugas.file) {
+                const fileName = String(tugas.file).split("/").pop();
+                const card = document.createElement("div");
+                card.className = "lms-file-soal-card";
 
-        if (tugas.file) {
-            const button = document.createElement("button");
-            button.type = "button";
-            button.textContent = "Unduh soal";
-            button.addEventListener("click", async function () {
-                SiswaCommon.hideMessage(MESSAGE_ID);
-                button.disabled = true;
+                const left = document.createElement("div");
+                left.className = "lms-file-soal-left";
+                left.innerHTML =
+                    '<img src="../assets/images/figma/icon-pdf.png" alt="Lampiran" width="28" height="28" class="object-fit-contain">' +
+                    '<span class="fw-medium small text-dark">' + SiswaCommon.escapeHtml(fileName) + "</span>";
 
-                try {
-                    await KelasDownload.saveFromUrl(
-                        API.lampiran + "?id_tugas=" + encodeURIComponent(tugas.id_tugas),
-                        tugas.judul
-                    );
-                } catch (error) {
-                    SiswaCommon.showMessage(MESSAGE_ID, error.message || "Gagal mengunduh soal.", "error");
-                } finally {
-                    button.disabled = false;
-                }
-            });
-            lampiranEl.appendChild(button);
-        } else {
-            lampiranEl.textContent = "Tidak ada lampiran.";
-        }
+                const btnUnduh = document.createElement("button");
+                btnUnduh.type = "button";
+                btnUnduh.className = "btn btn-sm btn-outline-primary fw-semibold";
+                btnUnduh.style.borderRadius = "6px";
+                btnUnduh.textContent = "Unduh Soal";
+                btnUnduh.addEventListener("click", async function () {
+                    SiswaCommon.hideMessage(MESSAGE_ID);
+                    btnUnduh.disabled = true;
+                    btnUnduh.textContent = "Mengunduh...";
+                    try {
+                        await KelasDownload.saveFromUrl(
+                            API.lampiran + "?id_tugas=" + encodeURIComponent(tugas.id_tugas),
+                            tugas.judul
+                        );
+                    } catch (err) {
+                        SiswaCommon.showMessage(MESSAGE_ID, err.message || "Gagal mengunduh soal.", "error");
+                    } finally {
+                        btnUnduh.disabled = false;
+                        btnUnduh.textContent = "Unduh Soal";
+                    }
+                });
 
-        // Status pengumpulan + tombol hapus file (hanya selama tugas terbuka).
-        const pengumpulanEl = document.getElementById("dPengumpulan");
-        pengumpulanEl.textContent = describePengumpulan(tugas);
-
-        if (isOpen && tugas.sudah_mengumpulkan && tugas.pengumpulan && tugas.pengumpulan.file) {
-            const hapusButton = document.createElement("button");
-            hapusButton.type = "button";
-            hapusButton.textContent = "Hapus file";
-            hapusButton.addEventListener("click", function () {
-                hapusFile(hapusButton);
-            });
-            pengumpulanEl.appendChild(document.createTextNode(" "));
-            pengumpulanEl.appendChild(hapusButton);
-        }
-
-        // Formulir kumpul hanya muncul selama tugas masih terbuka.
-        if (isOpen) {
-            document.getElementById("submitTitle").textContent =
-                tugas.sudah_mengumpulkan ? "Kirim Ulang Tugas" : "Kumpulkan Tugas";
-            submitSection.hidden = false;
-        } else {
-            submitSection.hidden = true;
-        }
-
-        document.getElementById("detailSection").hidden = false;
-    }
-
-    async function loadTugas() {
-        const url = API.tugasList + (idKelasUrl > 0 ? "?id_kelas=" + encodeURIComponent(idKelasUrl) : "");
-        const result = await apiRequest(url, { method: "GET" });
-        const rows = result.data || [];
-        const tugas = rows.find(function (row) {
-            return row.id_tugas === idTugas;
-        });
-
-        if (!tugas) throw new Error("Tugas tidak ditemukan.");
-
-        render(tugas);
-    }
-
-    async function hapusFile(button) {
-        if (!window.confirm("Hapus file pengumpulan untuk tugas ini?\nJawaban teks tetap tersimpan.")) return;
-
-        SiswaCommon.hideMessage(MESSAGE_ID);
-        button.disabled = true;
-        button.textContent = "...";
-
-        try {
-            const result = await apiRequest(API.deleteFile, { method: "POST", body: { id_tugas: idTugas } });
-            await loadTugas();
-            SiswaCommon.showMessage(MESSAGE_ID, result.message || "File berhasil dihapus.", "success");
-        } catch (error) {
-            SiswaCommon.showMessage(MESSAGE_ID, error.message || "Gagal menghapus file.", "error");
-            button.disabled = false;
-            button.textContent = "Hapus file";
-        }
-    }
-
-    async function submitPengumpulan(event) {
-        event.preventDefault();
-        SiswaCommon.hideMessage(UPLOAD_MESSAGE_ID);
-
-        const teks = document.getElementById("uploadTeks").value.trim();
-        const fileInput = document.getElementById("uploadFile");
-        const button = document.getElementById("uploadTugasButton");
-        const hasFile = fileInput.files && fileInput.files.length > 0;
-
-        if (!teks && !hasFile) {
-            SiswaCommon.showMessage(UPLOAD_MESSAGE_ID, "Isi jawaban teks atau unggah file (minimal salah satu).", "error");
-            return;
-        }
-
-        const formData = new FormData();
-        formData.append("id_tugas", idTugas);
-        if (teks) formData.append("teks", teks);
-        if (hasFile) formData.append("file", fileInput.files[0]);
-
-        SiswaCommon.setButtonLoading(button, true, "Kirim Pengumpulan");
-
-        try {
-            const response = await fetch(API.upload, { method: "POST", credentials: "include", body: formData });
-
-            let data;
-            try {
-                data = await response.json();
-            } catch (parseError) {
-                throw new Error("Respons server tidak valid.");
+                card.appendChild(left);
+                card.appendChild(btnUnduh);
+                lampiranEl.appendChild(card);
+            } else {
+                lampiranEl.innerHTML = '<span class="text-muted small">Tidak ada berkas lampiran soal.</span>';
             }
+        }
 
-            if (!response.ok || !data.success) {
-                throw new Error((data && data.message) || "Gagal mengumpulkan tugas.");
+        const btnSubmitLink = document.getElementById("btnLanjutSubmitTugas");
+        if (btnSubmitLink) {
+            const submitHref = "tugas-submit.html?id_tugas=" + encodeURIComponent(tugas.id_tugas) +
+                "&id_kelas=" + encodeURIComponent(tugas.id_kelas);
+            btnSubmitLink.href = submitHref;
+
+            if (!isOpen) {
+                btnSubmitLink.classList.add("disabled");
+                btnSubmitLink.setAttribute("aria-disabled", "true");
+                btnSubmitLink.textContent = "Pengumpulan Ditutup";
+            } else if (tugas.sudah_mengumpulkan) {
+                btnSubmitLink.textContent = "Perbarui Jawaban Tugas →";
+            } else {
+                btnSubmitLink.textContent = "Kumpulkan Tugas →";
             }
-
-            form.reset();
-            await loadTugas();
-            SiswaCommon.showMessage(MESSAGE_ID, data.message || "Tugas berhasil dikumpulkan.", "success");
-        } catch (error) {
-            SiswaCommon.showMessage(UPLOAD_MESSAGE_ID, error.message || "Gagal mengumpulkan tugas.", "error");
-        } finally {
-            SiswaCommon.setButtonLoading(button, false, "Kirim Pengumpulan");
         }
     }
 
     async function start() {
         if (!idTugas || idTugas < 1) {
-            SiswaCommon.showMessage(MESSAGE_ID, "Tugas tidak valid. Buka dari daftar aktivitas kelas.", "error");
+            SiswaCommon.showMessage(MESSAGE_ID, "Tugas tidak valid. Buka dari daftar tugas.", "error");
             return;
         }
 
-        form.addEventListener("submit", submitPengumpulan);
-
         try {
-            await loadTugas();
+            const url = API.tugasList + (idKelasUrl > 0 ? "?id_kelas=" + encodeURIComponent(idKelasUrl) : "");
+            const result = await apiRequest(url, { method: "GET" });
+            const tugas = (result.data || []).find(function (item) {
+                return Number(item.id_tugas) === idTugas;
+            });
+
+            if (!tugas) {
+                SiswaCommon.showMessage(MESSAGE_ID, "Tugas tidak ditemukan atau Anda tidak memiliki akses.", "error");
+                return;
+            }
+            render(tugas);
         } catch (error) {
-            SiswaCommon.showMessage(MESSAGE_ID, error.message || "Gagal memuat tugas.", "error");
+            SiswaCommon.showMessage(MESSAGE_ID, error.message || "Gagal memuat detail tugas.", "error");
         }
     }
 

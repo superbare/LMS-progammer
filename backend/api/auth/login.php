@@ -25,18 +25,16 @@ if (session_status() === PHP_SESSION_NONE) {
 }
 
 require_once "../../config/database.php";
+require_once "../../config/app.php";
 require_once "../../functions/auth.php";
+
+sendRestrictedCorsHeaders('POST, OPTIONS');
 
 /*
 |--------------------------------------------------------------------------
 | Konfigurasi Cloudflare Turnstile
 |--------------------------------------------------------------------------
 */
-
-// Secret key pengujian Cloudflare untuk development lokal.
-// Ganti dengan secret key produksi ketika website sudah online.
-const TURNSTILE_SECRET_KEY =
-    "1x0000000000000000000000000000000AA";
 
 const TURNSTILE_VERIFY_URL =
     "https://challenges.cloudflare.com/turnstile/v0/siteverify";
@@ -96,7 +94,7 @@ function verifyTurnstileToken($token)
     }
 
     $postData = [
-        "secret" => TURNSTILE_SECRET_KEY,
+        "secret" => getTurnstileSecretKey(),
         "response" => $token
     ];
 
@@ -249,23 +247,7 @@ if (!$captchaResult["success"]) {
 |--------------------------------------------------------------------------
 */
 
-$roleConfig = [
-    "admin" => [
-        "table" => "admin",
-        "kode_column" => "kode_admin",
-        "id_column" => "id_admin"
-    ],
-    "pengajar" => [
-        "table" => "pengajar",
-        "kode_column" => "kode_pengajar",
-        "id_column" => "id_pengajar"
-    ],
-    "siswa" => [
-        "table" => "siswa",
-        "kode_column" => "kode_siswa",
-        "id_column" => "id_siswa"
-    ]
-];
+$roleConfig = getAllRoleTableConfigs();
 
 try {
     $database = new Database();
@@ -336,6 +318,8 @@ try {
     $_SESSION["id"] = $user[$config["id_column"]];
     $_SESSION["role"] = $role;
     $_SESSION["nama"] = $user["nama"];
+    $_SESSION["email"] = $user["email"] ?? null;
+    $_SESSION["kode"] = $user[$config["kode_column"]] ?? $kode;
 
     /*
     |----------------------------------------------------------------------
@@ -349,7 +333,9 @@ try {
         "session" => [
             "id" => $user[$config["id_column"]],
             "role" => $role,
-            "nama" => $user["nama"]
+            "nama" => $user["nama"],
+            "email" => $user["email"] ?? null,
+            "kode" => $user[$config["kode_column"]] ?? $kode
         ]
     ]);
 

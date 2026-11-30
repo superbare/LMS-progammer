@@ -230,3 +230,23 @@ Role desainer ui/ux harus membaca file di frontend/rule_desainer.md
 
 
 jadi ai yang membaca ini,tolong tanyakan dulu user mu perannya adalah apa.
+
+
+---
+
+## Panduan Menjalankan Modul & Pengujian Otomatis (Standar Programmer)
+
+1. **Prasyarat Lokal:** Jalankan **Apache** dan **MySQL** melalui XAMPP, lalu pastikan database `lmsdb` sudah terpasang (beserta migrasi `database/migrations/016_materi_detail_dan_progres.sql` dan seeder 3-role):
+   ```bash
+   /Applications/XAMPP/xamppfiles/bin/php database/seed_siswa_sma.php
+   ```
+2. **Akses Aplikasi:** Buka `http://localhost/LMS/frontend/login.html`.
+   - Admin Simulasi: `7700` / `1234` (`Admin Sekolah`)
+   - Pengajar Utama: `4400` / `1234` (`Ibu Nur Siti, S.Pd., M.Pd.`)
+   - Siswa: `3300` / `1234` (`Akbar`) & `3301` / `1234` (`Budi Santoso`)
+3. **Menjalankan Pemeriksaan Sintaks & Pengujian Otomatis (Pure PHP):**
+   ```bash
+   find backend tests -name "*.php" -print0 | xargs -0 -n1 /Applications/XAMPP/xamppfiles/bin/php -l
+   /Applications/XAMPP/xamppfiles/bin/php tests/run_tests.php
+   ```
+4. **Laporan Programmer (PDF):** Dokumentasi teknis pembuatan web, arsitektur, alur kerja sistem, rekomendasi hosting gratis PHP+MySQL, dan panduan penggunaan lengkap tersedia pada [docs/Laporan_Programmer_LMS.pdf](docs/Laporan_Programmer_LMS.pdf).

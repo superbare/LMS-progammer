@@ -3,10 +3,8 @@
 LOKASI FILE : frontend/assets/js/siswa-kuis-detail.js
 GUNA FILE   : Detail satu kuis (frontend/siswa/kuis-detail.html).
                 GET ../../backend/api/kuis/tersedia.php
-                    (kuis dicari berdasarkan id_kuis di URL)
-              Kuis baru dimulai setelah siswa menekan "Kerjakan" dan menyetujui
-              konfirmasi; setelah itu halaman dialihkan ke kuis-kerjakan.html.
-              Bergantung pada: siswa-common.js.
+              Mengisi seluruh info kuis nyata & tombol Mulai / Lanjutkan ke
+              kuis-kerjakan.html.
 ================================================================================
 */
 
@@ -34,18 +32,6 @@ GUNA FILE   : Detail satu kuis (frontend/siswa/kuis-detail.html).
 
     const params = new URLSearchParams(window.location.search);
     const idKuis = parseInt(params.get("id_kuis"), 10);
-    const idKelasUrl = parseInt(params.get("id_kelas"), 10);
-
-    function formatWaktu(value) {
-        if (!value) return "-";
-        const date = new Date(String(value).replace(" ", "T"));
-        if (isNaN(date.getTime())) return value;
-
-        return date.toLocaleString("id-ID", {
-            day: "numeric", month: "short", year: "numeric",
-            hour: "2-digit", minute: "2-digit"
-        });
-    }
 
     function buildKerjakanUrl(kuis) {
         return "kuis-kerjakan.html?id_kuis=" + encodeURIComponent(kuis.id_kuis) +
@@ -54,12 +40,15 @@ GUNA FILE   : Detail satu kuis (frontend/siswa/kuis-detail.html).
 
     function renderAksi(kuis) {
         const aksiEl = document.getElementById("dAksi");
+        if (!aksiEl) return;
         aksiEl.textContent = "";
 
         if (kuis.status_pengerjaan === "sedang_dikerjakan") {
             const link = document.createElement("a");
             link.href = buildKerjakanUrl(kuis);
-            link.textContent = "Lanjutkan";
+            link.className = "btn btn-warning fw-bold px-4 py-2";
+            link.style.borderRadius = "8px";
+            link.textContent = "Lanjutkan Kuis →";
             aksiEl.appendChild(link);
             return;
         }
@@ -67,10 +56,11 @@ GUNA FILE   : Detail satu kuis (frontend/siswa/kuis-detail.html).
         if (kuis.status_pengerjaan === "belum_dikerjakan" && kuis.ketersediaan === "dibuka") {
             const button = document.createElement("button");
             button.type = "button";
-            button.textContent = "Kerjakan";
+            button.className = "btn btn-primary fw-bold px-4 py-2";
+            button.style.borderRadius = "8px";
+            button.textContent = "Mulai Kerjakan Kuis →";
             button.addEventListener("click", function () {
-                // Waktu langsung berjalan dan kuis hanya satu kali, jadi minta konfirmasi dulu.
-                if (window.confirm("Kuis hanya bisa dikerjakan satu kali dan waktu langsung berjalan.\nMulai sekarang?")) {
+                if (window.confirm("Kuis hanya bisa dikerjakan satu kali dan timer langsung berjalan.\nMulai sekarang?")) {
                     window.location.href = buildKerjakanUrl(kuis);
                 }
             });
@@ -80,63 +70,76 @@ GUNA FILE   : Detail satu kuis (frontend/siswa/kuis-detail.html).
 
         if (kuis.status_pengerjaan === "belum_dikerjakan") {
             const alasan = {
-                belum_dimulai: "Kuis belum dibuka.",
+                belum_dimulai: "Kuis belum dibuka sesuai jadwal.",
                 berakhir: "Waktu kuis sudah berakhir.",
-                ditutup: "Kuis sudah ditutup."
+                ditutup: "Kuis telah ditutup oleh pengajar."
             };
-            aksiEl.textContent = alasan[kuis.ketersediaan] || "-";
+            const span = document.createElement("span");
+            span.className = "badge bg-light text-secondary border px-3 py-2";
+            span.textContent = alasan[kuis.ketersediaan] || "-";
+            aksiEl.appendChild(span);
             return;
         }
 
-        aksiEl.textContent = "-";
+        const doneBadge = document.createElement("span");
+        doneBadge.className = "badge bg-success-subtle text-success border border-success-subtle px-3 py-2 fw-semibold";
+        doneBadge.textContent = kuis.status_pengerjaan === "selesai" ? "Sudah Selesai Dikerjakan" : "Menunggu Penilaian";
+        aksiEl.appendChild(doneBadge);
     }
 
     function render(kuis) {
-        document.getElementById("backToKelasLink").href =
-            "kelas-detail.html?id_kelas=" + encodeURIComponent(kuis.id_kelas) + "&tab=aktivitas";
+        const backLink = document.getElementById("backToKelasLink");
+        if (backLink) backLink.href = "kuis.html";
 
-        document.getElementById("dJudul").textContent = kuis.judul;
-        document.getElementById("dKelas").textContent = kuis.nama_kelas || "-";
-        document.getElementById("dDibuat").textContent = formatWaktu(kuis.waktu_dibuat);
-        document.getElementById("dDeskripsi").textContent = kuis.deskripsi || "-";
-        document.getElementById("dDurasi").textContent = kuis.durasi_menit + " menit";
-        document.getElementById("dSoal").textContent = kuis.jumlah_soal + " soal (total " + kuis.total_poin + " poin)";
-        document.getElementById("dMulai").textContent = formatWaktu(kuis.waktu_mulai);
-        document.getElementById("dSelesai").textContent = formatWaktu(kuis.waktu_selesai);
-        document.getElementById("dKetersediaan").textContent =
-            KETERSEDIAAN_LABEL[kuis.ketersediaan] || kuis.ketersediaan;
-        document.getElementById("dStatus").textContent =
-            PENGERJAAN_LABEL[kuis.status_pengerjaan] || kuis.status_pengerjaan;
-        document.getElementById("dNilai").textContent =
-            kuis.nilai_total === null || kuis.nilai_total === undefined ? "-" : kuis.nilai_total;
+        const setText = function (id, value) {
+            const el = document.getElementById(id);
+            if (el) el.textContent = value;
+        };
+
+        setText("dJudul", kuis.judul);
+        setText("dKelas", kuis.nama_kelas || "-");
+        setText("dDeskripsi", kuis.deskripsi || "Kerjakan soal pilihan ganda / isian dengan teliti sebelum batas waktu berakhir.");
+        setText("dDibuat", SiswaCommon.formatWaktuPendek(kuis.waktu_dibuat));
+        setText("dMulai", kuis.waktu_mulai ? SiswaCommon.formatWaktuPendek(kuis.waktu_mulai) : "Segera");
+        setText("dSelesai", kuis.waktu_selesai ? SiswaCommon.formatWaktuPendek(kuis.waktu_selesai) : "Tidak dibatasi");
+        setText("dSoal", Number(kuis.jumlah_soal || 0) + " Soal");
+        setText("dDurasi", Number(kuis.durasi_menit || 0) + " Menit");
+        setText("dKetersediaan", KETERSEDIAAN_LABEL[kuis.ketersediaan] || kuis.ketersediaan || "-");
+        setText("dStatus", PENGERJAAN_LABEL[kuis.status_pengerjaan] || kuis.status_pengerjaan || "-");
+
+        let nilaiStr = "-";
+        if (kuis.status_pengerjaan === "selesai" && kuis.nilai_total !== null) {
+            const tp = Number(kuis.total_poin || 0);
+            const scaled = tp > 0 ? Math.round((Number(kuis.nilai_total) / tp) * 100) : Number(kuis.nilai_total);
+            nilaiStr = scaled + " / 100";
+        } else if (kuis.status_pengerjaan === "menunggu_penilaian") {
+            nilaiStr = "Menunggu Nilai";
+        }
+        setText("dNilai", nilaiStr);
+
         document.title = kuis.judul + " - Siswa LMS";
-
         renderAksi(kuis);
-        document.getElementById("detailSection").hidden = false;
     }
 
     async function start() {
         if (!idKuis || idKuis < 1) {
-            SiswaCommon.showMessage(MESSAGE_ID, "Kuis tidak valid. Buka dari daftar aktivitas kelas.", "error");
+            SiswaCommon.showMessage(MESSAGE_ID, "Kuis tidak valid. Buka dari daftar kuis.", "error");
             return;
         }
 
         try {
             const result = await apiRequest(API_TERSEDIA, { method: "GET" });
-            const rows = result.data || [];
-            const kuis = rows.find(function (row) {
-                return row.id_kuis === idKuis &&
-                    (!(idKelasUrl > 0) || row.id_kelas === idKelasUrl);
+            const kuis = (result.data || []).find(function (item) {
+                return Number(item.id_kuis) === idKuis;
             });
 
             if (!kuis) {
-                SiswaCommon.showMessage(MESSAGE_ID, "Kuis tidak ditemukan atau belum tersedia.", "error");
+                SiswaCommon.showMessage(MESSAGE_ID, "Kuis tidak ditemukan atau Anda tidak memiliki akses.", "error");
                 return;
             }
-
             render(kuis);
         } catch (error) {
-            SiswaCommon.showMessage(MESSAGE_ID, error.message || "Gagal memuat kuis.", "error");
+            SiswaCommon.showMessage(MESSAGE_ID, error.message || "Gagal memuat detail kuis.", "error");
         }
     }
 

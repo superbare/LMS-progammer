@@ -36,62 +36,86 @@ $idSiswa = (int) $session['id'];
 
 $rawIdKelas = $_GET['id_kelas'] ?? '';
 
-if (!is_string($rawIdKelas) || !ctype_digit($rawIdKelas) || (int) $rawIdKelas < 1) {
-    sendError('ID kelas tidak valid.', 400);
+$idKelas = null;
+if ($rawIdKelas !== '') {
+    if (!is_string($rawIdKelas) || !ctype_digit($rawIdKelas) || (int) $rawIdKelas < 1) {
+        sendError('ID kelas tidak valid.', 400);
+    }
+    $idKelas = (int) $rawIdKelas;
 }
-
-$idKelas = (int) $rawIdKelas;
 
 $database = new Database();
 $db = $database->getConnection();
 
 try {
-    // Pastikan siswa terdaftar di kelas ini.
-    $checkStatement = $db->prepare(
-        'SELECT id_kelas_siswa FROM kelas_siswa
-         WHERE id_kelas = :id_kelas AND id_siswa = :id_siswa
-         LIMIT 1'
-    );
-    $checkStatement->execute([
-        ':id_kelas' => $idKelas,
-        ':id_siswa' => $idSiswa,
-    ]);
+    // Jika id_kelas diisi, pastikan siswa terdaftar di kelas ini.
+    if ($idKelas !== null) {
+        $checkStatement = $db->prepare(
+            'SELECT id_kelas_siswa FROM kelas_siswa
+             WHERE id_kelas = :id_kelas AND id_siswa = :id_siswa
+             LIMIT 1'
+        );
+        $checkStatement->execute([
+            ':id_kelas' => $idKelas,
+            ':id_siswa' => $idSiswa,
+        ]);
 
-    if (!$checkStatement->fetch()) {
-        sendError('Anda tidak terdaftar di kelas ini.', 403);
+        if (!$checkStatement->fetch()) {
+            sendError('Anda tidak terdaftar di kelas ini.', 403);
+        }
     }
 
     // Sesi yang sudah lewat waktu_tutup otomatis menjadi 'tertutup'.
     closeExpiredAbsensi($db, $idKelas);
 
-    $statement = $db->prepare(
-        'SELECT a.id_absensi, a.tanggal, a.waktu_buka, a.waktu_tutup, a.status, a.mode,
-                (a.waktu_buka > NOW()) AS belum_dimulai,
-                kh.status AS status_kehadiran, kh.waktu_absen, kh.catatan_siswa
-           FROM absensi a
-           LEFT JOIN kehadiran kh
-                  ON kh.id_absensi = a.id_absensi AND kh.id_siswa = :id_siswa
-          WHERE a.id_kelas = :id_kelas
-          ORDER BY a.tanggal DESC, a.id_absensi DESC'
-    );
-    $statement->execute([
-        ':id_siswa' => $idSiswa,
-        ':id_kelas' => $idKelas,
-    ]);
+    $sql = 'SELECT a.id_absensi, a.id_kelas, k.nama_kelas, k.id_tahun_ajaran, ta.nama_tahun_ajaran, k.semester,
+                   a.tanggal, a.waktu_buka, a.waktu_tutup, a.status, a.mode,
+                   (a.waktu_buka > NOW()) AS belum_dimulai,
+                   kh.status AS status_kehadiran, kh.waktu_absen, kh.catatan_siswa
+              FROM absensi a
+             INNER JOIN kelas k ON k.id_kelas = a.id_kelas
+              LEFT JOIN tahun_ajaran ta ON ta.id_tahun_ajaran = k.id_tahun_ajaran
+             INNER JOIN kelas_siswa ks ON ks.id_kelas = a.id_kelas AND ks.id_siswa = :id_siswa_ks
+              LEFT JOIN kehadiran kh ON kh.id_absensi = a.id_absensi AND kh.id_siswa = :id_siswa_kh
+             WHERE 1 = 1';
+    $params = [
+        ':id_siswa_ks' => $idSiswa,
+        ':id_siswa_kh' => $idSiswa,
+    ];
+
+    if ($idKelas !== null) {
+        $sql .= ' AND a.id_kelas = :id_kelas';
+        $params[':id_kelas'] = $idKelas;
+    }
+
+    if (isset($_GET['id_tahun_ajaran']) && $_GET['id_tahun_ajaran'] !== '' && ctype_digit((string) $_GET['id_tahun_ajaran'])) {
+        $sql .= ' AND k.id_tahun_ajaran = :id_tahun_ajaran';
+        $params[':id_tahun_ajaran'] = (int) $_GET['id_tahun_ajaran'];
+    }
+
+    $sql .= ' ORDER BY a.tanggal DESC, a.id_absensi DESC';
+
+    $statement = $db->prepare($sql);
+    $statement->execute($params);
 
     $sessions = [];
     foreach ($statement->fetchAll(PDO::FETCH_ASSOC) as $row) {
         $sessions[] = [
-            'id_absensi' => (int) $row['id_absensi'],
-            'tanggal' => $row['tanggal'],
-            'waktu_buka' => $row['waktu_buka'],
-            'waktu_tutup' => $row['waktu_tutup'],
-            'status' => $row['status'],
-            'mode' => $row['mode'],
-            'belum_dimulai' => (int) $row['belum_dimulai'] === 1,
-            'status_kehadiran' => $row['status_kehadiran'],
-            'waktu_absen' => $row['waktu_absen'],
-            'catatan_siswa' => $row['catatan_siswa'],
+            'id_absensi'        => (int) $row['id_absensi'],
+            'id_kelas'          => (int) $row['id_kelas'],
+            'nama_kelas'        => $row['nama_kelas'],
+            'id_tahun_ajaran'   => $row['id_tahun_ajaran'] === null ? null : (int) $row['id_tahun_ajaran'],
+            'nama_tahun_ajaran' => $row['nama_tahun_ajaran'],
+            'semester'          => $row['semester'],
+            'tanggal'           => $row['tanggal'],
+            'waktu_buka'        => $row['waktu_buka'],
+            'waktu_tutup'       => $row['waktu_tutup'],
+            'status'            => $row['status'],
+            'mode'              => $row['mode'],
+            'belum_dimulai'     => (int) $row['belum_dimulai'] === 1,
+            'status_kehadiran'  => $row['status_kehadiran'],
+            'waktu_absen'       => $row['waktu_absen'],
+            'catatan_siswa'     => $row['catatan_siswa'],
         ];
     }
 

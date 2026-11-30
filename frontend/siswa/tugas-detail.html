@@ -44,12 +44,12 @@ GUNA FILE   : Halaman detail satu tugas (siswa).
                         </svg>
                     </div>
                     <div class="lms-sidebar-userinfo">
-                        <p class="lms-sidebar-username" id="welcomeText">Budi Santoso</p>
-                        <p class="lms-sidebar-role">budisansss@gmail.com</p>
+                        <p class="lms-sidebar-username" id="welcomeText">Memuat...</p>
+                        <p class="lms-sidebar-role" id="sidebarUserEmail">-</p>
                     </div>
                 </a>
 
-                <!-- Navigasi Menu Siswa Master Uniform (8 Menu Utama) -->
+                <!-- Navigasi Menu Siswa Master Uniform (7 Menu Utama) -->
                 <nav>
                     <ul class="lms-sidebar-nav">
                         <li>
@@ -75,17 +75,6 @@ GUNA FILE   : Halaman detail satu tugas (siswa).
                                     </svg>
                                 </span>
                                 <span>Kelas Saya</span>
-                            </a>
-                        </li>
-                        <li>
-                            <a href="materi.html" class="lms-sidebar-link">
-                                <span class="lms-sidebar-icon">
-                                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                                        <path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/>
-                                        <path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/>
-                                    </svg>
-                                </span>
-                                <span>Materi Pembelajaran</span>
                             </a>
                         </li>
                         <li>
@@ -198,19 +187,10 @@ GUNA FILE   : Halaman detail satu tugas (siswa).
                         <ul class="dropdown-menu dropdown-menu-end shadow border-0 py-2" aria-labelledby="notifDropdown" style="width: 320px;">
                             <li class="px-3 py-2 border-bottom d-flex justify-content-between align-items-center">
                                 <span class="fw-bold small text-dark">Notifikasi</span>
-                                <span class="badge bg-primary-subtle text-primary small">3 Baru</span>
+                                <span class="badge bg-primary-subtle text-primary small" id="notifBadgeCount">0 Baru</span>
                             </li>
-                            <li>
-                                <a class="dropdown-item py-2 px-3 d-flex flex-column text-wrap" href="tugas.html">
-                                    <span class="fw-semibold small text-dark">Tugas Baru: Matematika Bab 3</span>
-                                    <span class="text-muted" style="font-size: 0.75rem;">Deadline: 25 Agustus 2026</span>
-                                </a>
-                            </li>
-                            <li>
-                                <a class="dropdown-item py-2 px-3 d-flex flex-column text-wrap" href="kuis.html">
-                                    <span class="fw-semibold small text-dark">Kuis Tersedia: Persamaan Linear</span>
-                                    <span class="text-muted" style="font-size: 0.75rem;">Durasi 30 Menit</span>
-                                </a>
+                            <li id="notifListContainer">
+                                <span class="dropdown-item-text py-2 px-3 small text-muted d-block">Memuat aktivitas terbaru...</span>
                             </li>
                         </ul>
                     </div>
@@ -225,8 +205,8 @@ GUNA FILE   : Halaman detail satu tugas (siswa).
                         </button>
                         <ul class="dropdown-menu dropdown-menu-end shadow border-0 py-2" aria-labelledby="userDropdown" style="min-width: 210px;">
                             <li class="px-3 py-2 border-bottom">
-                                <div class="fw-bold text-dark small">Budi Santoso</div>
-                                <div class="text-muted" style="font-size: 0.78rem;">budisansss@gmail.com</div>
+                                <div class="fw-bold text-dark small" id="topbarUserName">-</div>
+                                <div class="text-muted" style="font-size: 0.78rem;" id="topbarUserEmail">-</div>
                             </li>
                             <li>
                                 <a class="dropdown-item d-flex align-items-center gap-2 py-2 small" href="profil.html">
@@ -269,24 +249,24 @@ GUNA FILE   : Halaman detail satu tugas (siswa).
                 <div class="lms-data-card p-4">
 
                     <!-- Judul Tugas -->
-                    <h2 class="h4 fw-bold text-dark mb-3" id="dJudul">Tugas 1</h2>
+                    <h2 class="h4 fw-bold text-dark mb-3" id="dJudul">Memuat detail tugas...</h2>
 
-                    <!-- Meta Info: Pembuat, Deadline, Status -->
+                    <!-- Meta Info: Kelas, Deadline, Status -->
                     <div class="d-flex flex-column gap-2 mb-4">
                         <div class="d-flex align-items-center gap-2 text-secondary small">
-                            <img src="../assets/images/figma/icon-user.png" alt="Pengajar" width="18" height="18" class="object-fit-contain">
-                            <span>Dibuat oleh : <strong class="text-dark" id="dPembuat">Muh Toha Mahfud</strong></span>
+                            <img src="../assets/images/figma/icon-user.png" alt="Kelas" width="18" height="18" class="object-fit-contain">
+                            <span>Mata Pelajaran : <strong class="text-dark" id="dKelas">-</strong></span>
                         </div>
                         <div class="d-flex align-items-center gap-2 text-secondary small">
                             <img src="../assets/images/figma/icon-clock.png" alt="Deadline" width="18" height="18" class="object-fit-contain">
-                            <span>Deadline : <strong class="text-dark" id="dDeadline">18-10-2026</strong></span>
+                            <span>Deadline : <strong class="text-dark" id="dDeadline">-</strong></span>
                         </div>
                         <div class="d-flex align-items-center gap-2 small">
                             <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#16a34a" stroke-width="2.5">
                                 <circle cx="12" cy="12" r="10"/>
                                 <polyline points="9 12 12 15 16 10"/>
                             </svg>
-                            <span class="text-secondary">Status : <strong class="text-success fw-bold" id="dStatus">Masih Dibuka</strong></span>
+                            <span class="text-secondary">Status : <strong class="text-dark fw-bold" id="dStatus">-</strong></span>
                         </div>
                     </div>
 
@@ -294,45 +274,45 @@ GUNA FILE   : Halaman detail satu tugas (siswa).
                     <div class="mb-4">
                         <h3 class="h6 fw-bold text-dark mb-2">Deskripsi</h3>
                         <p class="text-secondary leading-relaxed mb-0" id="dDeskripsi">
-                            Lorem Ipsum Dolor sit Amet.............. Silakan kerjakan soal matematika pada berkas lampiran dengan teliti, kemudian kumpulkan jawaban Anda sebelum batas waktu yang ditentukan.
+                            Memuat instruksi tugas...
                         </p>
                     </div>
 
                     <!-- Bagian File Soal Sesuai Figma -->
                     <div class="mb-4">
-                        <h3 class="h6 fw-bold text-dark mb-2">File Soal</h3>
+                        <h3 class="h6 fw-bold text-dark mb-2">File Soal / Lampiran</h3>
                         <div id="dLampiran">
-                            <div class="lms-file-soal-card">
-                                <div class="lms-file-soal-left">
-                                    <img src="../assets/images/figma/icon-pdf.png" alt="PDF" width="28" height="28" class="object-fit-contain">
-                                    <span class="fw-medium small text-dark">Soal_tugas_Matematika_1.pdf(1,3mb)</span>
-                                </div>
-                                <button type="button" class="btn btn-sm btn-outline-primary fw-semibold" style="border-radius: 6px;">
-                                    Unduh
-                                </button>
-                            </div>
+                            <span class="text-muted small">Memeriksa lampiran...</span>
                         </div>
                     </div>
 
+                    <!-- Status Pengumpulan Siswa -->
+                    <div class="mb-4 p-3 rounded border bg-light" id="dPengumpulanBox">
+                        <div class="fw-bold small text-dark mb-1">Status Pengumpulan Anda</div>
+                        <div class="text-secondary small" id="dPengumpulan">Memeriksa status pengumpulan...</div>
+                    </div>
+
                     <!-- Tombol Aksi Kumpulkan Tugas Sesuai Figma -->
-                    <div class="d-flex justify-content-end pt-3 border-top">
-                        <a href="tugas-submit.html?id_tugas=1" class="btn btn-primary fw-bold px-4 py-2" style="border-radius: 8px;">
-                            Kumpulkan Tugas
+                    <div class="d-flex flex-wrap align-items-center justify-content-between gap-2 pt-3 border-top">
+                        <a href="tugas.html" id="btnKembaliDaftarTugas" class="btn btn-outline-secondary fw-semibold px-4 py-2" style="border-radius: 8px;">
+                            &larr; Kembali ke Daftar Tugas
+                        </a>
+                        <a href="tugas-submit.html" id="btnLanjutSubmitTugas" class="btn btn-primary fw-bold px-4 py-2" style="border-radius: 8px;">
+                            Kumpulkan Tugas &rarr;
                         </a>
                     </div>
 
-                    <!-- Elemen Kompatibilitas Tersembunyi untuk siswa-tugas-detail.js -->
+                    <!-- Elemen Kompatibilitas Tersembunyi -->
                     <section id="detailSection" class="d-none">
-                        <span id="dKelas">-</span>
                         <span id="dDibuat">-</span>
                         <span id="dMulai">-</span>
-                        <span id="dPengumpulan">-</span>
                     </section>
 
                     <section id="submitSection" class="d-none">
                         <h2 id="submitTitle">Kumpulkan Tugas</h2>
                         <div id="uploadMessage" class="message" role="alert" aria-live="polite" hidden></div>
                         <form id="uploadTugasForm" enctype="multipart/form-data" novalidate>
+                            <input type="hidden" id="uploadIdTugas">
                             <textarea id="uploadTeks" name="teks"></textarea>
                             <input type="file" id="uploadFile" name="file">
                             <button type="submit" id="uploadTugasButton">Kirim Pengumpulan</button>

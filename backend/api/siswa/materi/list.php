@@ -50,24 +50,40 @@ try {
                 m.id_materi,
                 m.id_kelas,
                 k.nama_kelas,
+                k.id_tahun_ajaran,
+                ta.nama_tahun_ajaran,
+                k.semester,
                 m.judul,
+                m.deskripsi,
+                m.pertemuan,
                 m.tipe,
                 m.file,
                 m.link,
-                m.waktu_upload
+                m.waktu_upload,
+                (ms.id_materi_selesai IS NOT NULL) AS sudah_dipelajari
             FROM materi m
             INNER JOIN kelas k ON k.id_kelas = m.id_kelas
+            LEFT JOIN tahun_ajaran ta ON ta.id_tahun_ajaran = k.id_tahun_ajaran
             INNER JOIN kelas_siswa ks ON ks.id_kelas = m.id_kelas
+            LEFT JOIN materi_selesai ms ON ms.id_materi = m.id_materi AND ms.id_siswa = :id_siswa_ms
             WHERE ks.id_siswa = :id_siswa";
 
-    $params = [':id_siswa' => $idSiswa];
+    $params = [
+        ':id_siswa'    => $idSiswa,
+        ':id_siswa_ms' => $idSiswa,
+    ];
 
     if ($idKelas !== null) {
         $sql .= ' AND m.id_kelas = :id_kelas';
         $params[':id_kelas'] = $idKelas;
     }
 
-    $sql .= ' ORDER BY m.waktu_upload DESC';
+    if (isset($_GET['id_tahun_ajaran']) && $_GET['id_tahun_ajaran'] !== '' && ctype_digit((string) $_GET['id_tahun_ajaran'])) {
+        $sql .= ' AND k.id_tahun_ajaran = :id_tahun_ajaran';
+        $params[':id_tahun_ajaran'] = (int) $_GET['id_tahun_ajaran'];
+    }
+
+    $sql .= ' ORDER BY COALESCE(m.pertemuan, 999) ASC, m.waktu_upload ASC, m.id_materi ASC';
 
     $statement = $db->prepare($sql);
     $statement->execute($params);
@@ -75,14 +91,20 @@ try {
     $list = [];
     foreach ($statement->fetchAll(PDO::FETCH_ASSOC) as $row) {
         $list[] = [
-            'id_materi'    => (int) $row['id_materi'],
-            'id_kelas'     => (int) $row['id_kelas'],
-            'nama_kelas'   => $row['nama_kelas'],
-            'judul'        => $row['judul'],
-            'tipe'         => $row['tipe'],
-            'file'         => $row['file'],
-            'link'         => $row['link'],
-            'waktu_upload' => $row['waktu_upload'],
+            'id_materi'         => (int) $row['id_materi'],
+            'id_kelas'          => (int) $row['id_kelas'],
+            'nama_kelas'        => $row['nama_kelas'],
+            'id_tahun_ajaran'   => $row['id_tahun_ajaran'] === null ? null : (int) $row['id_tahun_ajaran'],
+            'nama_tahun_ajaran' => $row['nama_tahun_ajaran'],
+            'semester'          => $row['semester'],
+            'judul'             => $row['judul'],
+            'deskripsi'         => $row['deskripsi'],
+            'pertemuan'         => $row['pertemuan'] === null ? null : (int) $row['pertemuan'],
+            'tipe'              => $row['tipe'],
+            'file'              => $row['file'],
+            'link'              => $row['link'],
+            'waktu_upload'      => $row['waktu_upload'],
+            'sudah_dipelajari'  => (int) $row['sudah_dipelajari'] === 1,
         ];
     }
 

@@ -48,8 +48,7 @@ html, body {
 .lms-sidebar {
     width: var(--lms-sidebar-width);
     min-width: var(--lms-sidebar-width);
-    background: linear-gradient(180deg, rgba(7, 25, 59, 0.52) 0%, rgba(7, 25, 59, 0.66) 70%, rgba(7, 25, 59, 0.85) 100%),
-                url("../images/background.jpg") center top / cover no-repeat;
+    background: var(--lms-sidebar-gradient);
     color: #ffffff;
     display: flex;
     flex-direction: column;
@@ -63,9 +62,20 @@ html, body {
     transition: transform 0.3s ease, margin-left 0.3s ease;
 }
 
-/* Efek Bintang Lembut pada Sidebar (digantikan oleh background.jpg) */
+/* Efek Bintang Lembut pada Sidebar */
 .lms-sidebar-stars {
-    display: none;
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background-image: radial-gradient(#ffffff 1px, transparent 1px),
+                      radial-gradient(#ffffff 1.5px, transparent 1.5px);
+    background-size: 35px 35px, 70px 70px;
+    background-position: 0 0, 15px 15px;
+    opacity: 0.18;
+    pointer-events: none;
+    z-index: 1;
 }
 
 .lms-sidebar-inner {

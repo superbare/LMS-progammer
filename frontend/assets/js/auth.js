@@ -131,7 +131,9 @@ GUNA FILE   :
                     JSON.stringify({
                         id: result.session.id,
                         role: role,
-                        nama: result.session.nama
+                        nama: result.session.nama,
+                        email: result.session.email || null,
+                        kode: result.session.kode || null
                     })
                 );
 

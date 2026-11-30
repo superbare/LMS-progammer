@@ -42,12 +42,12 @@ GUNA FILE   : Halaman Presensi / Absensi Siswa.
                         </svg>
                     </div>
                     <div class="lms-sidebar-userinfo">
-                        <p class="lms-sidebar-username" id="welcomeText">Budi Santoso</p>
-                        <p class="lms-sidebar-role">budisansss@gmail.com</p>
+                        <p class="lms-sidebar-username" id="welcomeText">Memuat...</p>
+                        <p class="lms-sidebar-role" id="sidebarUserEmail">-</p>
                     </div>
                 </a>
 
-                <!-- Navigasi Menu Siswa Master Uniform (8 Menu Utama) -->
+                <!-- Navigasi Menu Siswa Master Uniform (7 Menu Utama) -->
                 <nav>
                     <ul class="lms-sidebar-nav">
                         <li>
@@ -73,17 +73,6 @@ GUNA FILE   : Halaman Presensi / Absensi Siswa.
                                     </svg>
                                 </span>
                                 <span>Kelas Saya</span>
-                            </a>
-                        </li>
-                        <li>
-                            <a href="materi.html" class="lms-sidebar-link">
-                                <span class="lms-sidebar-icon">
-                                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                                        <path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/>
-                                        <path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/>
-                                    </svg>
-                                </span>
-                                <span>Materi Pembelajaran</span>
                             </a>
                         </li>
                         <li>
@@ -196,19 +185,10 @@ GUNA FILE   : Halaman Presensi / Absensi Siswa.
                         <ul class="dropdown-menu dropdown-menu-end shadow border-0 py-2" aria-labelledby="notifDropdown" style="width: 320px;">
                             <li class="px-3 py-2 border-bottom d-flex justify-content-between align-items-center">
                                 <span class="fw-bold small text-dark">Notifikasi</span>
-                                <span class="badge bg-primary-subtle text-primary small">3 Baru</span>
+                                <span class="badge bg-primary-subtle text-primary small" id="notifBadgeCount">0 Baru</span>
                             </li>
-                            <li>
-                                <a class="dropdown-item py-2 px-3 d-flex flex-column text-wrap" href="tugas.html">
-                                    <span class="fw-semibold small text-dark">Tugas Baru: Matematika Bab 3</span>
-                                    <span class="text-muted" style="font-size: 0.75rem;">Deadline: 25 Agustus 2026</span>
-                                </a>
-                            </li>
-                            <li>
-                                <a class="dropdown-item py-2 px-3 d-flex flex-column text-wrap" href="kuis.html">
-                                    <span class="fw-semibold small text-dark">Kuis Tersedia: Persamaan Linear</span>
-                                    <span class="text-muted" style="font-size: 0.75rem;">Durasi 30 Menit</span>
-                                </a>
+                            <li id="notifListContainer">
+                                <span class="dropdown-item-text py-2 px-3 small text-muted d-block">Memuat aktivitas terbaru...</span>
                             </li>
                         </ul>
                     </div>
@@ -223,8 +203,8 @@ GUNA FILE   : Halaman Presensi / Absensi Siswa.
                         </button>
                         <ul class="dropdown-menu dropdown-menu-end shadow border-0 py-2" aria-labelledby="userDropdown" style="min-width: 210px;">
                             <li class="px-3 py-2 border-bottom">
-                                <div class="fw-bold text-dark small">Budi Santoso</div>
-                                <div class="text-muted" style="font-size: 0.78rem;">budisansss@gmail.com</div>
+                                <div class="fw-bold text-dark small" id="topbarUserName">-</div>
+                                <div class="text-muted" style="font-size: 0.78rem;" id="topbarUserEmail">-</div>
                             </li>
                             <li>
                                 <a class="dropdown-item d-flex align-items-center gap-2 py-2 small" href="profil.html">
@@ -262,13 +242,14 @@ GUNA FILE   : Halaman Presensi / Absensi Siswa.
                         <h2 class="h5 fw-bold text-dark mb-1">Absensi Presensi</h2>
                         <p class="text-secondary small mb-0">Catat kehadiran harian atau ajukan izin/sakit sesuai mata pelajaran</p>
                     </div>
-                    <select id="filterMapelAbsensi" class="form-select form-select-sm" style="width: auto; min-width: 200px;">
-                        <option value="">Semua Mata Pelajaran</option>
-                        <option value="matematika" selected>Matematika XI IPA 3</option>
-                        <option value="b-indonesia">Bahasa Indonesia XI IPA 3</option>
-                        <option value="ipa">IPA / Fisika XI IPA 3</option>
-                        <option value="b-inggris">Bahasa Inggris XI IPA 3</option>
-                    </select>
+                    <div class="d-flex flex-wrap align-items-center gap-2">
+                        <select id="filterTahunAjaranAbsensi" class="form-select form-select-sm" style="width: auto; min-width: 185px;" aria-label="Filter Tahun Ajaran">
+                            <option value="">Semua Tahun Ajaran</option>
+                        </select>
+                        <select id="filterMapelAbsensi" class="form-select form-select-sm" style="width: auto; min-width: 220px;" aria-label="Filter Mata Pelajaran">
+                            <option value="">Memuat mata pelajaran...</option>
+                        </select>
+                    </div>
                 </div>
 
                 <!-- 4 Kotak Ringkasan Kehadiran SMA (Hadir, Izin, Sakit, Alpa) -->
@@ -276,25 +257,25 @@ GUNA FILE   : Halaman Presensi / Absensi Siswa.
                     <div class="col-6 col-md-3">
                         <div class="lms-data-card p-3 border-start border-4 border-success">
                             <div class="small text-secondary fw-semibold">Hadir</div>
-                            <div class="h4 fw-bold text-success mb-0">8</div>
+                            <div class="h4 fw-bold text-success mb-0" id="countHadir">0</div>
                         </div>
                     </div>
                     <div class="col-6 col-md-3">
                         <div class="lms-data-card p-3 border-start border-4 border-warning">
                             <div class="small text-secondary fw-semibold">Izin</div>
-                            <div class="h4 fw-bold text-warning-emphasis mb-0">1</div>
+                            <div class="h4 fw-bold text-warning-emphasis mb-0" id="countIzin">0</div>
                         </div>
                     </div>
                     <div class="col-6 col-md-3">
                         <div class="lms-data-card p-3 border-start border-4 border-info">
                             <div class="small text-secondary fw-semibold">Sakit</div>
-                            <div class="h4 fw-bold text-info-emphasis mb-0">0</div>
+                            <div class="h4 fw-bold text-info-emphasis mb-0" id="countSakit">0</div>
                         </div>
                     </div>
                     <div class="col-6 col-md-3">
                         <div class="lms-data-card p-3 border-start border-4 border-danger">
                             <div class="small text-secondary fw-semibold">Alpa</div>
-                            <div class="h4 fw-bold text-danger mb-0">1</div>
+                            <div class="h4 fw-bold text-danger mb-0" id="countAlpa">0</div>
                         </div>
                     </div>
                 </div>
@@ -304,137 +285,25 @@ GUNA FILE   : Halaman Presensi / Absensi Siswa.
 
                     <!-- Info Header: Kelas & Poin Kehadiran -->
                     <div class="d-flex flex-wrap justify-content-between align-items-center mb-3">
-                        <h3 class="h6 fw-bold text-dark mb-1">Matematika XI IPA 3</h3>
-                        <p class="small text-secondary mb-1">Poin Kehadiran : <strong class="text-primary">8/10 (80%)</strong></p>
+                        <h3 class="h6 fw-bold text-dark mb-1" id="absensiClassTitle">Semua Mata Pelajaran</h3>
+                        <p class="small text-secondary mb-1">Poin Kehadiran : <strong class="text-primary" id="absensiRateText">0/0 (0%)</strong></p>
                     </div>
 
-                    <!-- Tabel Riwayat Presensi Responsif Sesuai Figma -->
+                    <!-- Tabel Riwayat Presensi Responsif -->
                     <div class="table-responsive">
                         <table class="table lms-attendance-table mb-0">
                             <thead>
                                 <tr>
                                     <th>Tanggal</th>
                                     <th>Mata Pelajaran</th>
-                                    <th>Waktu</th>
+                                    <th>Waktu / Aksi</th>
                                     <th>Status</th>
                                     <th>Keterangan</th>
                                 </tr>
                             </thead>
-                            <tbody>
-                                <!-- Baris 1: Hari ini dengan tombol Submit Attendance -->
-                                <tr class="table-primary-subtle">
-                                    <td class="fw-semibold">12 Oktober 2026</td>
-                                    <td>Matematika</td>
-                                    <td>
-                                        <div class="d-flex flex-wrap gap-2">
-                                            <button type="button" class="btn-submit-attendance" id="btnHadirHariIni">
-                                                Hadir
-                                            </button>
-                                            <button type="button" class="btn btn-sm btn-outline-warning fw-semibold" id="btnBukaIzinModal" data-bs-toggle="modal" data-bs-target="#modalIzinAbsensi" style="border-radius: 6px;">
-                                                Izin / Sakit
-                                            </button>
-                                        </div>
-                                    </td>
-                                    <td>-</td>
-                                    <td>-</td>
-                                </tr>
+                            <tbody id="absensiSiswaBody">
                                 <tr>
-                                    <td>10 Oktober 2026</td>
-                                    <td>Matematika</td>
-                                    <td>08.00 WIB</td>
-                                    <td><span class="badge-hadir">Hadir</span></td>
-                                    <td>-</td>
-                                </tr>
-                                <tr>
-                                    <td>09 Oktober 2026</td>
-                                    <td>Matematika</td>
-                                    <td>08.30 WIB</td>
-                                    <td><span class="badge-hadir">Hadir</span></td>
-                                    <td>-</td>
-                                </tr>
-                                <tr>
-                                    <td>04 Oktober 2026</td>
-                                    <td>Matematika</td>
-                                    <td>07.47 WIB</td>
-                                    <td><span class="badge-hadir">Hadir</span></td>
-                                    <td>-</td>
-                                </tr>
-                                <tr>
-                                    <td>02 Oktober 2026</td>
-                                    <td>Matematika</td>
-                                    <td>07.15 WIB</td>
-                                    <td><span class="badge-izin">Izin</span></td>
-                                    <td>Sakit</td>
-                                </tr>
-                                <tr>
-                                    <td>28 September 2026</td>
-                                    <td>Matematika</td>
-                                    <td>08.00 WIB</td>
-                                    <td><span class="badge-hadir">Hadir</span></td>
-                                    <td>-</td>
-                                </tr>
-                                <tr>
-                                    <td>25 September 2026</td>
-                                    <td>Matematika</td>
-                                    <td>08.45 WIB</td>
-                                    <td><span class="badge-hadir">Hadir</span></td>
-                                    <td>-</td>
-                                </tr>
-                                <tr>
-                                    <td>24 September 2026</td>
-                                    <td>Matematika</td>
-                                    <td>07.50 WIB</td>
-                                    <td><span class="badge-hadir">Hadir</span></td>
-                                    <td>-</td>
-                                </tr>
-                                <tr>
-                                    <td>20 September 2026</td>
-                                    <td>Matematika</td>
-                                    <td>07.20 WIB</td>
-                                    <td><span class="badge-hadir">Hadir</span></td>
-                                    <td>-</td>
-                                </tr>
-                                <tr>
-                                    <td>17 September 2026</td>
-                                    <td>Matematika</td>
-                                    <td>07.15 WIB</td>
-                                    <td><span class="badge-hadir">Hadir</span></td>
-                                    <td>-</td>
-                                </tr>
-                                <tr>
-                                    <td>15 September 2026</td>
-                                    <td>Matematika</td>
-                                    <td>07.45 WIB</td>
-                                    <td><span class="badge-hadir">Hadir</span></td>
-                                    <td>-</td>
-                                </tr>
-                                <tr>
-                                    <td>10 September 2026</td>
-                                    <td>Matematika</td>
-                                    <td>08.30 WIB</td>
-                                    <td><span class="badge-hadir">Hadir</span></td>
-                                    <td>-</td>
-                                </tr>
-                                <tr>
-                                    <td>07 September 2026</td>
-                                    <td>Matematika</td>
-                                    <td>07.30 WIB</td>
-                                    <td><span class="badge-hadir">Hadir</span></td>
-                                    <td>-</td>
-                                </tr>
-                                <tr>
-                                    <td>27 Agustus 2026</td>
-                                    <td>Matematika</td>
-                                    <td>07.13 WIB</td>
-                                    <td><span class="badge-sakit">Absen</span></td>
-                                    <td>-</td>
-                                </tr>
-                                <tr>
-                                    <td>24 Agustus 2026</td>
-                                    <td>Matematika</td>
-                                    <td>07.35 WIB</td>
-                                    <td><span class="badge-hadir">Hadir</span></td>
-                                    <td>-</td>
+                                    <td colspan="5" class="text-muted small py-3">Memuat riwayat dan sesi absensi...</td>
                                 </tr>
                             </tbody>
                         </table>
@@ -442,7 +311,7 @@ GUNA FILE   : Halaman Presensi / Absensi Siswa.
 
                     <!-- Elemen Form Kompatibilitas untuk siswa-absensi.js -->
                     <form id="hadirForm" class="d-none">
-                        <input type="hidden" id="idAbsensi" value="1">
+                        <input type="hidden" id="idAbsensi" value="">
                         <button type="submit" id="hadirButton">Saya Hadir</button>
                     </form>
 
@@ -462,6 +331,7 @@ GUNA FILE   : Halaman Presensi / Absensi Siswa.
                     <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
                 </div>
                 <form id="formIzinSiswa" novalidate>
+                    <input type="hidden" id="izinIdAbsensi" value="">
                     <div class="mb-3">
                         <label for="izinJenis" class="form-label fw-semibold small">Keterangan Status</label>
                         <select id="izinJenis" class="form-select">

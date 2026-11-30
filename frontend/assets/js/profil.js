@@ -92,6 +92,10 @@ api.js dan auth.js
             const namaElement = document.getElementById("profilNama");
             const kodeElement = document.getElementById("profilKode");
             const roleElement = document.getElementById("profilRole");
+            const displayNamaEl = document.getElementById("profilNamaDisplay");
+            const inputNamaEl = document.getElementById("inputNamaLengkap");
+            const inputKodeEl = document.getElementById("inputNisn");
+            const inputKelasEl = document.getElementById("inputKelas");
 
             if (namaElement) {
                 namaElement.textContent = data.nama || "-";
@@ -101,12 +105,55 @@ api.js dan auth.js
                 kodeElement.textContent = data.kode || "-";
             }
 
+            if (displayNamaEl) {
+                displayNamaEl.textContent = data.nama || "-";
+            }
+
+            if (inputNamaEl) {
+                inputNamaEl.value = data.nama || "-";
+            }
+
+            if (inputKodeEl) {
+                inputKodeEl.value = data.kode || "-";
+            }
+
+            if (emailInput) {
+                emailInput.value = data.email || "";
+            }
+
+            const sidebarNameEl = document.getElementById("welcomeText");
+            const sidebarEmailEl = document.getElementById("sidebarUserEmail");
+            const topbarNameEl = document.getElementById("topbarUserName");
+            const topbarEmailEl = document.getElementById("topbarUserEmail");
+            if (sidebarNameEl) sidebarNameEl.textContent = data.nama || "-";
+            if (sidebarEmailEl) sidebarEmailEl.textContent = data.email || "Email belum diatur";
+            if (topbarNameEl) topbarNameEl.textContent = data.nama || "-";
+            if (topbarEmailEl) topbarEmailEl.textContent = data.email || "-";
+
             if (roleElement) {
                 roleElement.textContent =
                     ROLE_LABEL[data.role] || data.role || "-";
             }
 
             showCurrentEmail(data.email);
+
+            if (inputKelasEl && data.role === "siswa") {
+                try {
+                    const kRes = await apiRequest("../../backend/api/siswa/kelas/list.php", { method: "GET" });
+                    const activeClasses = (kRes.data || []).filter(function (k) {
+                        return k.status_tahun_ajaran === "aktif";
+                    });
+                    const targetList = activeClasses.length > 0 ? activeClasses : (kRes.data || []);
+                    if (targetList.length > 0) {
+                        const firstTa = targetList[0].nama_tahun_ajaran || "";
+                        inputKelasEl.value = targetList.length + " Mata Pelajaran" + (firstTa ? (" (TA " + firstTa + ")") : "");
+                    } else {
+                        inputKelasEl.value = "Belum terdaftar kelas";
+                    }
+                } catch (errKelas) {
+                    inputKelasEl.value = "-";
+                }
+            }
 
         } catch (error) {
             showMessage(
@@ -162,18 +209,30 @@ api.js dan auth.js
                 }
             });
 
-            showCurrentEmail(
-                result.data && result.data.email
-                    ? result.data.email
-                    : newEmail
-            );
+            const savedEmail = (result.data && result.data.email) ? result.data.email : newEmail;
+            showCurrentEmail(savedEmail);
+
+            if (emailInput) {
+                emailInput.value = savedEmail;
+            }
+
+            const sidebarEmailEl = document.getElementById("sidebarUserEmail");
+            const topbarEmailEl = document.getElementById("topbarUserEmail");
+            if (sidebarEmailEl) sidebarEmailEl.textContent = savedEmail;
+            if (topbarEmailEl) topbarEmailEl.textContent = savedEmail;
+
+            try {
+                const cached = JSON.parse(sessionStorage.getItem("lms_user") || "{}");
+                cached.email = savedEmail;
+                sessionStorage.setItem("lms_user", JSON.stringify(cached));
+            } catch (e) {
+                // abaikan
+            }
 
             showMessage(
                 result.message || "Email berhasil diperbarui.",
                 "success"
             );
-
-            form.reset();
 
         } catch (error) {
             showMessage(
@@ -187,11 +246,23 @@ api.js dan auth.js
         }
     }
 
+    // Kompatibilitas tombol form password profil -> arahkan ke tombol kirim tautan email
+    const formPassProfil = document.getElementById("formPasswordProfil");
+    if (formPassProfil) {
+        formPassProfil.addEventListener("submit", function (e) {
+            e.preventDefault();
+            const reqBtn = document.getElementById("requestPasswordButton");
+            if (reqBtn) {
+                reqBtn.click();
+            }
+        });
+    }
+
     // Kompatibilitas jika halaman masih menggunakan elemen navbar lama.
     const welcomeText = document.getElementById("welcomeText");
     const logoutButton = document.getElementById("logoutButton");
 
-    if (welcomeText) {
+    if (welcomeText && !document.getElementById("sidebarUserEmail")) {
         welcomeText.textContent =
             "Halo, " + (user.nama || "pengguna") + ".";
     }

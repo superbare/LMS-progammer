@@ -488,7 +488,9 @@ function fetchKuisForStudent(PDO $db, int $idSiswa, ?int $idKuis = null): array
 {
     closeExpiredAttemptsForSiswa($db, $idSiswa);
 
-    $query = "SELECT k.id_kuis, k.id_kelas, kl.nama_kelas, k.judul, k.deskripsi,
+    $query = "SELECT k.id_kuis, k.id_kelas, kl.nama_kelas,
+                     kl.id_tahun_ajaran, ta.nama_tahun_ajaran, kl.semester,
+                     k.judul, k.deskripsi,
                      k.waktu_mulai, k.waktu_selesai, k.durasi_menit, k.waktu_dibuat,
                      CASE
                          WHEN k.status <> :status_terbit THEN 'ditutup'
@@ -502,6 +504,7 @@ function fetchKuisForStudent(PDO $db, int $idSiswa, ?int $idKuis = null): array
               FROM kuis k
               INNER JOIN kelas_siswa ks ON ks.id_kelas = k.id_kelas AND ks.id_siswa = :id_siswa
               INNER JOIN kelas kl ON kl.id_kelas = k.id_kelas
+              LEFT JOIN tahun_ajaran ta ON ta.id_tahun_ajaran = kl.id_tahun_ajaran
               LEFT JOIN percobaan_kuis p
                      ON p.id_kuis = k.id_kuis AND p.id_siswa = ks.id_siswa AND p.nomor_percobaan = 1
               WHERE k.status <> :status_draft";
@@ -539,6 +542,9 @@ function fetchKuisForStudent(PDO $db, int $idSiswa, ?int $idKuis = null): array
             "id_kuis" => (int) $row['id_kuis'],
             "id_kelas" => (int) $row['id_kelas'],
             "nama_kelas" => $row['nama_kelas'],
+            "id_tahun_ajaran" => $row['id_tahun_ajaran'] === null ? null : (int) $row['id_tahun_ajaran'],
+            "nama_tahun_ajaran" => $row['nama_tahun_ajaran'],
+            "semester" => $row['semester'],
             "judul" => $row['judul'],
             "deskripsi" => $row['deskripsi'],
             "waktu_mulai" => $row['waktu_mulai'],

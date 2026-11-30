@@ -77,12 +77,21 @@ GUNA FILE   : Hanya mengumpulkan jawaban kuis.
 
             const data = result.data || {};
             let msg = result.message || "Jawaban berhasil dikumpulkan.";
-            if (data.nilai_akhir !== undefined && data.nilai_akhir !== null) {
-                msg += " Nilai: " + data.nilai_akhir;
+            const finalScore = data.nilai_total !== undefined && data.nilai_total !== null
+                ? data.nilai_total
+                : data.nilai_akhir;
+            if (finalScore !== undefined && finalScore !== null) {
+                msg += " Nilai diperoleh: " + finalScore;
             }
 
             SiswaCommon.showMessage("kuisMessage", msg, "success");
             if (btn) btn.disabled = true;
+
+            const backLink = document.getElementById("backToKelasLink");
+            if (backLink) {
+                backLink.innerHTML = "&larr; Lihat Daftar &amp; Hasil Kuis";
+                backLink.href = "kuis.html";
+            }
 
             // Nonaktifkan form
             form.querySelectorAll("input, textarea, button").forEach(function (el) {

@@ -43,12 +43,12 @@ GUNA FILE   : Halaman profil Siswa LMS & Form Ubah Password.
                         </svg>
                     </div>
                     <div class="lms-sidebar-userinfo">
-                        <p class="lms-sidebar-username" id="welcomeText">Budi Santoso</p>
-                        <p class="lms-sidebar-role">budisansss@gmail.com</p>
+                        <p class="lms-sidebar-username" id="welcomeText">Memuat...</p>
+                        <p class="lms-sidebar-role" id="sidebarUserEmail">-</p>
                     </div>
                 </a>
 
-                <!-- Navigasi Menu Siswa Master Uniform (8 Menu Utama) -->
+                <!-- Navigasi Menu Siswa Master Uniform (7 Menu Utama) -->
                 <nav>
                     <ul class="lms-sidebar-nav">
                         <li>
@@ -74,17 +74,6 @@ GUNA FILE   : Halaman profil Siswa LMS & Form Ubah Password.
                                     </svg>
                                 </span>
                                 <span>Kelas Saya</span>
-                            </a>
-                        </li>
-                        <li>
-                            <a href="materi.html" class="lms-sidebar-link">
-                                <span class="lms-sidebar-icon">
-                                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                                        <path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/>
-                                        <path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/>
-                                    </svg>
-                                </span>
-                                <span>Materi Pembelajaran</span>
                             </a>
                         </li>
                         <li>
@@ -197,19 +186,10 @@ GUNA FILE   : Halaman profil Siswa LMS & Form Ubah Password.
                         <ul class="dropdown-menu dropdown-menu-end shadow border-0 py-2" aria-labelledby="notifDropdown" style="width: 320px;">
                             <li class="px-3 py-2 border-bottom d-flex justify-content-between align-items-center">
                                 <span class="fw-bold small text-dark">Notifikasi</span>
-                                <span class="badge bg-primary-subtle text-primary small">3 Baru</span>
+                                <span class="badge bg-primary-subtle text-primary small" id="notifBadgeCount">0 Baru</span>
                             </li>
-                            <li>
-                                <a class="dropdown-item py-2 px-3 d-flex flex-column text-wrap" href="tugas.html">
-                                    <span class="fw-semibold small text-dark">Tugas Baru: Matematika Bab 3</span>
-                                    <span class="text-muted" style="font-size: 0.75rem;">Deadline: 25 Agustus 2026</span>
-                                </a>
-                            </li>
-                            <li>
-                                <a class="dropdown-item py-2 px-3 d-flex flex-column text-wrap" href="kuis.html">
-                                    <span class="fw-semibold small text-dark">Kuis Tersedia: Persamaan Linear</span>
-                                    <span class="text-muted" style="font-size: 0.75rem;">Durasi 30 Menit</span>
-                                </a>
+                            <li id="notifListContainer">
+                                <span class="dropdown-item-text py-2 px-3 small text-muted d-block">Memuat aktivitas terbaru...</span>
                             </li>
                         </ul>
                     </div>
@@ -224,8 +204,8 @@ GUNA FILE   : Halaman profil Siswa LMS & Form Ubah Password.
                         </button>
                         <ul class="dropdown-menu dropdown-menu-end shadow border-0 py-2" aria-labelledby="userDropdown" style="min-width: 210px;">
                             <li class="px-3 py-2 border-bottom">
-                                <div class="fw-bold text-dark small">Budi Santoso</div>
-                                <div class="text-muted" style="font-size: 0.78rem;">budisansss@gmail.com</div>
+                                <div class="fw-bold text-dark small" id="topbarUserName">-</div>
+                                <div class="text-muted" style="font-size: 0.78rem;" id="topbarUserEmail">-</div>
                             </li>
                             <li>
                                 <a class="dropdown-item d-flex align-items-center gap-2 py-2 small" href="profil.html">
@@ -284,7 +264,7 @@ GUNA FILE   : Halaman profil Siswa LMS & Form Ubah Password.
                                     </button>
                                 </div>
                                 <div>
-                                    <h2 class="h5 fw-bold text-dark mb-1" id="profilNamaDisplay">Budi Santoso</h2>
+                                    <h2 class="h5 fw-bold text-dark mb-1" id="profilNamaDisplay">Memuat...</h2>
                                     <span class="badge bg-primary-subtle text-primary fw-bold px-2 py-1" id="profilRole">Siswa</span>
                                 </div>
                             </div>
@@ -296,7 +276,7 @@ GUNA FILE   : Halaman profil Siswa LMS & Form Ubah Password.
                                     <line x1="12" y1="16" x2="12" y2="12"/>
                                     <line x1="12" y1="8" x2="12.01" y2="8"/>
                                 </svg>
-                                <span>Data NISN dan Kelas Tidak Dapat Diubah</span>
+                                <span>Data Kode Siswa dan Kelas Tidak Dapat Diubah</span>
                             </div>
 
                             <!-- Form Informasi Pribadi -->
@@ -310,34 +290,34 @@ GUNA FILE   : Halaman profil Siswa LMS & Form Ubah Password.
                                         type="text"
                                         id="inputNamaLengkap"
                                         class="form-control"
-                                        value="Budi Santoso"
+                                        value="-"
                                         readonly
                                     >
                                 </div>
 
                                 <div class="form-field mb-3">
-                                    <label for="inputNisn" class="form-label text-muted small fw-semibold">NISN</label>
+                                    <label for="inputNisn" class="form-label text-muted small fw-semibold">Kode Siswa / NIS</label>
                                     <div class="d-flex align-items-center gap-2">
                                         <input
                                             type="text"
                                             id="inputNisn"
                                             class="form-control lms-input-readonly"
                                             readonly
-                                            value="0075286"
+                                            value="-"
                                         >
                                         <span class="text-muted small text-nowrap">(Tidak dapat diubah)</span>
                                     </div>
                                 </div>
 
                                 <div class="form-field mb-3">
-                                    <label for="inputKelas" class="form-label text-muted small fw-semibold">Kelas</label>
+                                    <label for="inputKelas" class="form-label text-muted small fw-semibold">Kelas Terdaftar</label>
                                     <div class="d-flex align-items-center gap-2">
                                         <input
                                             type="text"
                                             id="inputKelas"
                                             class="form-control lms-input-readonly"
                                             readonly
-                                            value="XI MIPA 3"
+                                            value="-"
                                         >
                                         <span class="text-muted small text-nowrap">(Tidak dapat diubah)</span>
                                     </div>
@@ -352,8 +332,8 @@ GUNA FILE   : Halaman profil Siswa LMS & Form Ubah Password.
                                         required
                                         maxlength="100"
                                         autocomplete="email"
-                                        placeholder="budisansss@gmail.com"
-                                        value="budisansss@gmail.com"
+                                        placeholder="nama@email.com"
+                                        value=""
                                         class="form-control"
                                     >
                                 </div>
@@ -363,7 +343,7 @@ GUNA FILE   : Halaman profil Siswa LMS & Form Ubah Password.
                                 <span id="profilKode" class="d-none"></span>
                                 <span id="profilEmailSaatIni" class="d-none"></span>
 
-                                <!-- Tombol Aksi Simpan Perubahan (Sesuai Checklist 5) -->
+                                <!-- Tombol Aksi Simpan Perubahan -->
                                 <div class="d-flex align-items-center gap-2 mt-4 pt-2 border-top">
                                     <button type="submit" id="saveEmailButton" class="btn btn-primary fw-bold px-4 py-2 d-inline-flex align-items-center gap-2" style="border-radius: 8px;">
                                         <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
@@ -371,9 +351,9 @@ GUNA FILE   : Halaman profil Siswa LMS & Form Ubah Password.
                                             <polyline points="17 21 17 13 7 13 7 21"/>
                                             <polyline points="7 3 7 8 15 8"/>
                                         </svg>
-                                        Simpan Perubahan
+                                        Simpan Perubahan Email
                                     </button>
-                                    <button type="button" class="btn btn-light fw-semibold px-4 py-2 border" style="border-radius: 8px;" onclick="window.history.back()">
+                                    <button type="button" class="btn btn-light fw-semibold px-4 py-2 border js-history-back" style="border-radius: 8px;">
                                         Batal
                                     </button>
                                 </div>

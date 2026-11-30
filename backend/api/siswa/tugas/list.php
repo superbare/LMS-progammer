@@ -49,6 +49,9 @@ try {
                 t.id_tugas,
                 t.id_kelas,
                 k.nama_kelas,
+                k.id_tahun_ajaran,
+                ta.nama_tahun_ajaran,
+                k.semester,
                 t.judul,
                 t.deskripsi,
                 t.file,
@@ -62,6 +65,7 @@ try {
                 pt.waktu_pengumpulan
             FROM tugas t
             INNER JOIN kelas k ON k.id_kelas = t.id_kelas
+            LEFT JOIN tahun_ajaran ta ON ta.id_tahun_ajaran = k.id_tahun_ajaran
             INNER JOIN kelas_siswa ks ON ks.id_kelas = t.id_kelas AND ks.id_siswa = :id_siswa
             LEFT JOIN pengumpulan_tugas pt
                 ON pt.id_tugas = t.id_tugas AND pt.id_siswa = :id_siswa2
@@ -77,6 +81,11 @@ try {
         $params[':id_kelas'] = $idKelas;
     }
 
+    if (isset($_GET['id_tahun_ajaran']) && $_GET['id_tahun_ajaran'] !== '' && ctype_digit((string) $_GET['id_tahun_ajaran'])) {
+        $sql .= ' AND k.id_tahun_ajaran = :id_tahun_ajaran';
+        $params[':id_tahun_ajaran'] = (int) $_GET['id_tahun_ajaran'];
+    }
+
     $sql .= ' ORDER BY t.deadline ASC';
 
     $statement = $db->prepare($sql);
@@ -90,6 +99,9 @@ try {
             'id_tugas'          => (int) $row['id_tugas'],
             'id_kelas'          => (int) $row['id_kelas'],
             'nama_kelas'        => $row['nama_kelas'],
+            'id_tahun_ajaran'   => $row['id_tahun_ajaran'] === null ? null : (int) $row['id_tahun_ajaran'],
+            'nama_tahun_ajaran' => $row['nama_tahun_ajaran'],
+            'semester'          => $row['semester'],
             'judul'             => $row['judul'],
             'deskripsi'         => $row['deskripsi'],
             'file'              => $row['file'],

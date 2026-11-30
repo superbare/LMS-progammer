@@ -27,19 +27,11 @@ $session = requireLogin();
 $role = (string) $session['role'];
 $idPengguna = (int) $session['id'];
 
-// Daftar putih tabel per peran. Nama tabel/kolom di bawah ini tidak pernah berasal
-// dari input pengguna, jadi aman dipakai dalam query. (Sama dengan get.php.)
-$tableMap = [
-    'admin'    => ['table' => 'admin',    'primary' => 'id_admin'],
-    'pengajar' => ['table' => 'pengajar', 'primary' => 'id_pengajar'],
-    'siswa'    => ['table' => 'siswa',    'primary' => 'id_siswa'],
-];
+$config = getRoleTableConfig($role);
 
-if (!isset($tableMap[$role])) {
+if ($config === null) {
     sendError('Peran pengguna tidak dikenal.', 403);
 }
-
-$config = $tableMap[$role];
 
 $body = readJsonBody();
 $email = $body['email'] ?? '';

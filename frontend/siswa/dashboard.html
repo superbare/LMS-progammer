@@ -42,12 +42,12 @@ GUNA FILE   : Halaman utama beranda siswa setelah login.
                         </svg>
                     </div>
                     <div class="lms-sidebar-userinfo">
-                        <p class="lms-sidebar-username" id="welcomeText">Budi Santoso</p>
-                        <p class="lms-sidebar-role">budisansss@gmail.com</p>
+                        <p class="lms-sidebar-username" id="welcomeText">Memuat...</p>
+                        <p class="lms-sidebar-role" id="sidebarUserEmail">-</p>
                     </div>
                 </a>
 
-                <!-- Navigasi Menu Siswa Master Uniform (8 Menu Utama) -->
+                <!-- Navigasi Menu Siswa Master Uniform (7 Menu Utama) -->
                 <nav>
                     <ul class="lms-sidebar-nav">
                         <li>
@@ -73,17 +73,6 @@ GUNA FILE   : Halaman utama beranda siswa setelah login.
                                     </svg>
                                 </span>
                                 <span>Kelas Saya</span>
-                            </a>
-                        </li>
-                        <li>
-                            <a href="materi.html" class="lms-sidebar-link">
-                                <span class="lms-sidebar-icon">
-                                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                                        <path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/>
-                                        <path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/>
-                                    </svg>
-                                </span>
-                                <span>Materi Pembelajaran</span>
                             </a>
                         </li>
                         <li>
@@ -181,7 +170,7 @@ GUNA FILE   : Halaman utama beranda siswa setelah login.
                             <line x1="4" x2="20" y1="18" y2="18"/>
                         </svg>
                     </button>
-                    <span class="lms-topbar-meta">Portal Belajar Siswa &bull; Tahun Ajaran 2026/2027</span>
+                    <span class="lms-topbar-meta">Portal Belajar Siswa &bull; <span id="topbarTahunAjaran">Tahun Ajaran Aktif</span></span>
                 </div>
 
                 <div class="lms-topbar-right">
@@ -192,35 +181,14 @@ GUNA FILE   : Halaman utama beranda siswa setelah login.
                                 <path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/>
                                 <path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/>
                             </svg>
-                            <span class="position-absolute top-0 start-100 translate-middle p-1 bg-danger border border-light rounded-circle">
-                                <span class="visually-hidden">Notifikasi Baru</span>
-                            </span>
                         </button>
                         <ul class="dropdown-menu dropdown-menu-end shadow border-0 py-2" aria-labelledby="notifDropdown" style="width: 320px;">
                             <li class="px-3 py-2 border-bottom d-flex justify-content-between align-items-center">
                                 <span class="fw-bold small text-dark">Notifikasi</span>
-                                <span class="badge bg-primary-subtle text-primary small">3 Baru</span>
+                                <span class="badge bg-primary-subtle text-primary small" id="notifBadgeCount">0 Baru</span>
                             </li>
-                            <li>
-                                <a class="dropdown-item py-2 px-3 d-flex flex-column text-wrap" href="tugas.html">
-                                    <span class="fw-semibold small text-dark">Tugas Baru: Matematika Bab 3</span>
-                                    <span class="text-muted" style="font-size: 0.75rem;">Deadline: 25 Agustus 2026</span>
-                                </a>
-                            </li>
-                            <li>
-                                <a class="dropdown-item py-2 px-3 d-flex flex-column text-wrap" href="kuis.html">
-                                    <span class="fw-semibold small text-dark">Kuis Tersedia: Persamaan Linear</span>
-                                    <span class="text-muted" style="font-size: 0.75rem;">Durasi 30 Menit &bull; 10 Soal</span>
-                                </a>
-                            </li>
-                            <li>
-                                <a class="dropdown-item py-2 px-3 d-flex flex-column text-wrap" href="materi.html">
-                                    <span class="fw-semibold small text-dark">Materi Baru: Modul Trigonometri</span>
-                                    <span class="text-muted" style="font-size: 0.75rem;">Diunggah oleh Guru Matematika</span>
-                                </a>
-                            </li>
-                            <li class="border-top pt-1 text-center">
-                                <a class="dropdown-item text-primary small fw-semibold" href="#">Tandai semua dibaca</a>
+                            <li id="notifListContainer">
+                                <span class="dropdown-item-text py-2 px-3 small text-muted d-block">Memuat aktivitas terbaru...</span>
                             </li>
                         </ul>
                     </div>
@@ -235,8 +203,8 @@ GUNA FILE   : Halaman utama beranda siswa setelah login.
                         </button>
                         <ul class="dropdown-menu dropdown-menu-end shadow border-0 py-2" aria-labelledby="userDropdown" style="min-width: 210px;">
                             <li class="px-3 py-2 border-bottom">
-                                <div class="fw-bold text-dark small" id="topbarUserName">Budi Santoso</div>
-                                <div class="text-muted" style="font-size: 0.78rem;">budisansss@gmail.com</div>
+                                <div class="fw-bold text-dark small" id="topbarUserName">-</div>
+                                <div class="text-muted" style="font-size: 0.78rem;" id="topbarUserEmail">-</div>
                             </li>
                             <li>
                                 <a class="dropdown-item d-flex align-items-center gap-2 py-2 small" href="profil.html">
@@ -283,7 +251,8 @@ GUNA FILE   : Halaman utama beranda siswa setelah login.
                         </svg>
                         <div class="lms-date-badge-text">
                             <small>Hari Ini</small>
-                            <strong id="currentDateText">Aktif</strong>
+                            <strong id="currentDateText">Memuat...</strong>
+                            <small id="currentTimeText" class="d-block text-primary fw-semibold mt-1">--:--:-- WIB</small>
                         </div>
                     </div>
                 </div>
@@ -348,16 +317,15 @@ GUNA FILE   : Halaman utama beranda siswa setelah login.
                     </div>
                 </div>
 
-                <!-- Kartu Akses Cepat Kelas Saya Terhubung ke mapel.html Sesuai Checklist -->
+                <!-- Kartu Akses Cepat Kelas Saya Terhubung ke mapel.html (Satu Tombol Utama Jelas) -->
                 <section class="lms-card">
                     <div class="lms-card-header d-flex justify-content-between align-items-center">
                         <h2 class="lms-card-title mb-0">Kelas Saya</h2>
-                        <a href="mapel.html" class="lms-card-link text-primary fw-semibold">Buka Daftar Kelas &rarr;</a>
                     </div>
                     <div class="lms-card-body">
-                        <p class="text-muted mb-3">Seluruh materi pelajaran, pengumpulan tugas, kuis, dan pencatatan absensi harian dapat Anda akses langsung di dalam menu Kelas Saya.</p>
+                        <p class="text-muted mb-3">Seluruh daftar mata pelajaran, materi pembelajaran, pengumpulan tugas, kuis, dan absensi dapat Anda akses langsung melalui menu Kelas Saya.</p>
                         <a href="mapel.html" class="btn btn-primary fw-bold px-4 py-2 text-decoration-none d-inline-block" style="border-radius: 8px;">
-                            Masuk ke Ruang Kelas
+                            Masuk ke Kelas Saya &rarr;
                         </a>
                     </div>
                 </section>

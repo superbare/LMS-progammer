@@ -47,10 +47,28 @@ if ($className !== '') {
         $stmt = $db->prepare($query);
 
         $executed = $stmt->execute([
-            ":nama_kelas" => $data->nama_kelas,
+            ":nama_kelas" => $className,
             ":id_tahun_ajaran" => $idTahunAjaran,
             ":semester" => $semester
-        ]); catch (PDOException $e) {
+        ]);
+
+        if ($executed) {
+            http_response_code(201);
+            echo json_encode([
+                "success" => true,
+                "message" => "Kelas berhasil dibuat.",
+                "data" => [
+                    "id_kelas" => (int) $db->lastInsertId(),
+                    "nama_kelas" => $className,
+                    "id_tahun_ajaran" => $idTahunAjaran,
+                    "semester" => $semester
+                ]
+            ]);
+        } else {
+            http_response_code(500);
+            echo json_encode(["success" => false, "message" => "Gagal membuat kelas."]);
+        }
+    } catch (PDOException $e) {
         error_log("Gagal membuat kelas: " . $e->getMessage());
         http_response_code(500);
         echo json_encode(["success" => false, "message" => "Terjadi kesalahan pada server."]);
