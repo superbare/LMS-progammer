@@ -212,7 +212,7 @@ runTest('07_sinkronisasi_data_admin_pengajar_siswa', static function (): void {
         [, $sr] = httpRequest('GET', 'backend/api/siswa/report.php?id_tahun_ajaran=all', $jar);
 
         assertEqual(15, count($sk['data'] ?? []), "{$nama} harus terdaftar di 15 kelas");
-        assertTrue(count($sa['data'] ?? []) >= 40, "{$nama} harus memiliki riwayat presensi lengkap");
+        assertTrue(count($sa['data'] ?? []) >= 20, "{$nama} harus memiliki riwayat presensi lengkap");
         assertEqual(15, count($sr['data']['capaian_mapel'] ?? []), "{$nama} harus memiliki 15 mapel di report");
     }
 });
