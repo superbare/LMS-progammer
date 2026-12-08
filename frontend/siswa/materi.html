@@ -20,8 +20,8 @@ GUNA FILE   : Daftar Materi Siswa per Mata Pelajaran.
     <!-- Bootstrap 5 CSS Lokal -->
     <link rel="stylesheet" href="../assets/bootstrap/css/bootstrap.min.css">
 
-    <!-- Custom CSS Siswa (meng-import kelas-detail.css) -->
-    <link rel="stylesheet" href="../assets/css/siswa.css?v=2">
+    <!-- Custom CSS Siswa (meng-import kelas-detail.css?v=6) -->
+    <link rel="stylesheet" href="../assets/css/siswa.css?v=6">
 </head>
 <body data-role="siswa">
 
@@ -256,6 +256,11 @@ GUNA FILE   : Daftar Materi Siswa per Mata Pelajaran.
                             <p class="text-muted small mb-0">Filter berdasarkan mata pelajaran, jenis materi, dan urutan pertemuan</p>
                         </div>
                         <div class="d-flex flex-wrap align-items-center gap-2">
+                            <div class="input-group input-group-sm" style="max-width: 240px;">
+                                <input type="text" id="searchMateriSiswa" list="suggestMateriSiswa" class="form-control" placeholder="Cari materi..." maxlength="100" autocomplete="off">
+                                <datalist id="suggestMateriSiswa"></datalist>
+                                <button type="button" id="btnCariMateriSiswa" class="btn btn-primary fw-semibold">Cari</button>
+                            </div>
                             <select id="filterTahunAjaranMateri" class="form-select form-select-sm" style="min-width: 185px;" aria-label="Filter Tahun Ajaran">
                                 <option value="">Semua Tahun Ajaran</option>
                             </select>
@@ -319,6 +324,7 @@ GUNA FILE   : Daftar Materi Siswa per Mata Pelajaran.
     <!-- Scripts Logika Siswa -->
     <script src="../assets/js/api.js"></script>
     <script src="../assets/js/auth.js"></script>
+    <script src="../assets/js/hybrid-search.js"></script>
     <script src="../assets/js/siswa-common.js"></script>
     <script src="../assets/js/siswa-materi-list.js"></script>
     <script src="../assets/js/ui-common.js"></script>

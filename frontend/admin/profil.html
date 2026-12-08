@@ -22,7 +22,7 @@ GUNA FILE   : Halaman profil Admin LMS.
     <link rel="stylesheet" href="../assets/bootstrap/css/bootstrap.min.css">
 
     <!-- Master CSS Desktop Web (Figma LMS) -->
-    <link rel="stylesheet" href="../assets/css/kelas-detail.css?v=5">
+    <link rel="stylesheet" href="../assets/css/kelas-detail.css?v=6">
 </head>
 <body data-role="admin">
 
@@ -254,17 +254,33 @@ GUNA FILE   : Halaman profil Admin LMS.
 
                         <!-- Tab 2 Content: Ganti Password -->
                         <div id="contentTabKeamanan" class="d-none">
-                            <h3 class="h6 fw-bold text-dark mb-2">Atur Ulang Kata Sandi</h3>
-                            <p class="text-muted small mb-3">Untuk keamanan, penggantian kata sandi dilakukan melalui tautan rahasia yang dikirimkan ke email akun terdaftar Anda.</p>
+                            <h3 class="h6 fw-bold text-dark mb-2">Ubah Kata Sandi Administrator</h3>
+                            <p class="text-muted small mb-3">Masukkan kata sandi lama Anda lalu buat kata sandi baru minimal 8 karakter.</p>
 
                             <div id="passwordMessage" class="alert d-none" role="alert" aria-live="polite"></div>
 
-                            <div class="p-3 rounded-3 mb-4" style="background: #eff6ff; border: 1px solid #bfdbfe; max-width: 600px;">
+                            <form id="directChangePasswordForm" novalidate class="mb-4" style="max-width: 540px;">
+                                <div class="mb-3">
+                                    <label for="passwordLama" class="form-label fw-bold small">Password Lama <span class="text-danger">*</span></label>
+                                    <input type="password" id="passwordLama" name="password_lama" class="form-control" required autocomplete="current-password" placeholder="Masukkan password saat ini">
+                                </div>
+                                <div class="mb-3">
+                                    <label for="passwordBaru" class="form-label fw-bold small">Password Baru <span class="text-danger">*</span></label>
+                                    <input type="password" id="passwordBaru" name="password_baru" class="form-control" required minlength="8" maxlength="72" autocomplete="new-password" placeholder="Minimal 8 karakter">
+                                </div>
+                                <div class="mb-3">
+                                    <label for="konfirmasiPassword" class="form-label fw-bold small">Konfirmasi Password Baru <span class="text-danger">*</span></label>
+                                    <input type="password" id="konfirmasiPassword" name="konfirmasi_password" class="form-control" required minlength="8" maxlength="72" autocomplete="new-password" placeholder="Ulangi password baru">
+                                </div>
+                                <button type="submit" id="btnSubmitPassword" class="btn-lms-simpan">
+                                    Simpan Password Baru
+                                </button>
+                            </form>
+
+                            <hr class="my-4">
+                            <h4 class="h6 fw-bold text-dark mb-2">Atau Reset via Tautan Email</h4>
+                            <div class="p-3 rounded-3 mb-2" style="background: #eff6ff; border: 1px solid #bfdbfe; max-width: 600px;">
                                 <p class="text-primary small mb-3">
-                                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="me-1">
-                                        <rect width="18" height="11" x="3" y="11" rx="2" ry="2"/>
-                                        <path d="M7 11V7a5 5 0 0 1 10 0v4"/>
-                                    </svg>
                                     Tautan reset password berlaku selama <strong>15 menit</strong> dan hanya dapat digunakan satu kali.
                                 </p>
                                 <button type="button" id="requestPasswordButton" class="btn btn-primary fw-bold" style="border-radius: 8px;">
@@ -307,6 +323,7 @@ GUNA FILE   : Halaman profil Admin LMS.
     <script src="../assets/js/auth.js"></script>
     <script src="../assets/js/profil.js"></script>
     <script src="../assets/js/profil-password.js"></script>
+    <script src="../assets/js_style/admin-profil-style.js"></script>
     <script src="../assets/js/ui-common.js"></script>
 
 </body>

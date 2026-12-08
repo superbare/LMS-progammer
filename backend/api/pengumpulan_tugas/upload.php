@@ -201,9 +201,11 @@ try {
     $db->beginTransaction();
     $transaksiDimulai = true;
 
-    // Ambil dan kunci data tugas selama proses pengumpulan.
+    // Ambil dan kunci data tugas selama proses pengumpulan (pakai jam DB NOW() agar bebas beda timezone).
     $stmtTugas = $db->prepare("
-        SELECT id_kelas, status, deadline, waktu_mulai
+        SELECT id_kelas, status, deadline, waktu_mulai,
+               (waktu_mulai IS NOT NULL AND waktu_mulai > NOW()) AS belum_dimulai,
+               (deadline IS NULL OR deadline < NOW()) AS sudah_lewat
         FROM tugas
         WHERE id_tugas = :id_tugas
         LIMIT 1
@@ -226,17 +228,14 @@ try {
         ]);
     }
 
-    // Pastikan waktu mulai sudah tercapai.
-    if (
-        $tugas['waktu_mulai'] !== null &&
-        strtotime($tugas['waktu_mulai']) > time()
-    ) {
+    // Pastikan waktu mulai sudah tercapai (berdasarkan jam database NOW()).
+    if ((int) ($tugas['belum_dimulai'] ?? 0) === 1) {
         $db->rollBack();
         $transaksiDimulai = false;
 
         responseJson(400, [
             "success" => false,
-            "message" => "Tugas belum dapat dikerjakan."
+            "message" => "Tugas belum dapat dikerjakan. Mulai dibuka pada " . $tugas['waktu_mulai'] . "."
         ]);
     }
 
@@ -251,12 +250,8 @@ try {
         ]);
     }
 
-    // Deadline wajib valid dan belum terlewat.
-    if (
-        empty($tugas['deadline']) ||
-        strtotime($tugas['deadline']) === false ||
-        strtotime($tugas['deadline']) < time()
-    ) {
+    // Deadline wajib valid dan belum terlewat (berdasarkan jam database NOW()).
+    if ((int) ($tugas['sudah_lewat'] ?? 0) === 1) {
         $db->rollBack();
         $transaksiDimulai = false;
 

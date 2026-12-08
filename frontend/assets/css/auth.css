@@ -145,18 +145,19 @@ body.auth-page {
     flex-direction: column;
     justify-content: center;
     align-items: center;
-    padding: 2.5rem 1.5rem;
+    padding: 1.5rem 1.25rem;
     z-index: 2;
 }
 
 /* Tagline di atas kanan */
 .auth-tagline {
     color: #cbd5e1;
-    font-size: 0.95rem;
+    font-size: 0.92rem;
     font-weight: 500;
-    letter-spacing: 0.5px;
-    margin-bottom: 1.5rem;
+    letter-spacing: 0.4px;
+    margin-bottom: 1.25rem;
     text-align: center;
+    white-space: nowrap;
 }
 
 .auth-tagline span {

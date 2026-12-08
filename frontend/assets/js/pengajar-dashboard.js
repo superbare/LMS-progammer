@@ -154,6 +154,8 @@ GUNA FILE   : Hanya untuk dashboard pengajar (frontend/pengajar/dashboard.html).
             if (thisRequest !== requestCounter) return;
 
             const rows = result.data || [];
+            const statKelasEl = document.getElementById("statPengajarKelas");
+            if (statKelasEl) statKelasEl.textContent = String(rows.length);
 
             if (rows.length === 0) {
                 const filterText = describeFilter();
@@ -172,8 +174,8 @@ GUNA FILE   : Hanya untuk dashboard pengajar (frontend/pengajar/dashboard.html).
                     "<td>" + (index + 1) + "</td>" +
                     "<td>" + PengajarCommon.escapeHtml(item.nama_kelas) + "</td>" +
                     "<td>" + PengajarCommon.escapeHtml(item.jumlah_siswa) + "</td>" +
-                    "<td><a href=\"kelas-detail.html?id_kelas=" + encodeURIComponent(item.id_kelas) +
-                    "\">Buka Kelas</a></td>" +
+                    "<td><a class=\"btn btn-sm btn-primary fw-semibold\" style=\"border-radius: 8px;\" href=\"kelas-detail.html?id_kelas=" + encodeURIComponent(item.id_kelas) +
+                    "\">Buka Kelas &rarr;</a></td>" +
                     "</tr>"
                 );
             }).join("");
@@ -185,9 +187,36 @@ GUNA FILE   : Hanya untuk dashboard pengajar (frontend/pengajar/dashboard.html).
         }
     }
 
+    async function loadDashboardCounters() {
+        const setTxt = function (id, val) {
+            const el = document.getElementById(id);
+            if (el) el.textContent = String(val);
+        };
+        try {
+            const [materiRes, kuisRes, absRes] = await Promise.all([
+                apiRequest("../../backend/api/pengajar/materi/list.php", { method: "GET" }).catch(function () { return { data: [] }; }),
+                apiRequest("../../backend/api/kuis/list.php", { method: "GET" }).catch(function () { return { data: [] }; }),
+                apiRequest("../../backend/api/pengajar/absensi/list.php", { method: "GET" }).catch(function () { return { data: { sesi: [] } }; })
+            ]);
+            const materiCount = Array.isArray(materiRes.data) ? materiRes.data.length : 0;
+            const kuisTerbitCount = (Array.isArray(kuisRes.data) ? kuisRes.data : []).filter(function (q) {
+                return q.status === "terbit";
+            }).length;
+            const sesiList = absRes.data && Array.isArray(absRes.data.sesi) ? absRes.data.sesi : [];
+            const absOpenCount = sesiList.filter(function (s) { return s.status === "terbuka"; }).length;
+
+            setTxt("statPengajarMateri", materiCount);
+            setTxt("statPengajarKuis", kuisTerbitCount);
+            setTxt("statPengajarAbsensi", absOpenCount);
+        } catch (e) {
+            // abaikan
+        }
+    }
+
     if (tahunSelect) tahunSelect.addEventListener("change", loadKelasDashboard);
     if (semesterSelect) semesterSelect.addEventListener("change", loadKelasDashboard);
 
     // Filter diisi dulu (nilai awal = periode sekarang), baru daftar kelas dimuat.
     loadFilters().then(loadKelasDashboard);
+    loadDashboardCounters();
 })();

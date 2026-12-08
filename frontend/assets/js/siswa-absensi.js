@@ -54,8 +54,10 @@ GUNA FILE   : Halaman Absensi Presensi Siswa (frontend/siswa/absensi.html) serta
             total++;
             if (r.status_kehadiran === "hadir") {
                 cHadir++;
+            } else if (r.status_kehadiran === "sakit") {
+                cSakit++;
             } else if (r.status_kehadiran === "izin") {
-                const cat = String(r.catatan_siswa || "").toLowerCase();
+                const cat = String(r.catatan_siswa || r.catatan_pengajar || "").toLowerCase();
                 if (cat.indexOf("[sakit]") !== -1 || cat.indexOf("sakit") === 0) {
                     cSakit++;
                 } else {
@@ -90,8 +92,9 @@ GUNA FILE   : Halaman Absensi Presensi Siswa (frontend/siswa/absensi.html) serta
             return '<span class="badge-sakit">Tidak Mengisi / Alpa</span>';
         }
         if (item.status_kehadiran === "hadir") return '<span class="badge-hadir">Hadir</span>';
+        if (item.status_kehadiran === "sakit") return '<span class="badge-izin">Sakit</span>';
         if (item.status_kehadiran === "izin") {
-            const cat = String(item.catatan_siswa || "").toLowerCase();
+            const cat = String(item.catatan_siswa || item.catatan_pengajar || "").toLowerCase();
             if (cat.indexOf("[sakit]") !== -1 || cat.indexOf("sakit") === 0) {
                 return '<span class="badge-izin">Sakit</span>';
             }
@@ -151,14 +154,18 @@ GUNA FILE   : Halaman Absensi Presensi Siswa (frontend/siswa/absensi.html) serta
             const isOpenSelf = item.status === "terbuka" && item.mode === "siswa" && !item.belum_dimulai && !item.status_kehadiran;
             const rowClass = isOpenSelf ? ' class="table-primary-subtle"' : "";
             const mapelText = item.nama_kelas + (item.nama_tahun_ajaran ? (" (" + item.nama_tahun_ajaran + ")") : "");
+            const jamBuka = item.waktu_buka ? String(item.waktu_buka).substring(11, 16) : "-";
+            const jamTutup = item.waktu_tutup ? String(item.waktu_tutup).substring(11, 16) : "-";
+            const jadwalHtml = '<div class="text-muted fw-normal" style="font-size: 0.76rem;">Buka: ' +
+                SiswaCommon.escapeHtml(jamBuka) + ' &bull; Tutup: ' + SiswaCommon.escapeHtml(jamTutup) + '</div>';
 
             return (
                 "<tr" + rowClass + ">" +
-                '<td class="fw-semibold">' + SiswaCommon.escapeHtml(SiswaCommon.formatTanggalSaja(item.tanggal)) + "</td>" +
+                '<td class="fw-semibold">' + SiswaCommon.escapeHtml(SiswaCommon.formatTanggalSaja(item.tanggal)) + jadwalHtml + "</td>" +
                 "<td>" + SiswaCommon.escapeHtml(mapelText) + "</td>" +
                 "<td>" + formatWaktuOrAction(item) + "</td>" +
                 "<td>" + formatStatusBadge(item) + "</td>" +
-                "<td>" + SiswaCommon.escapeHtml(item.catatan_siswa || "-") + "</td>" +
+                "<td>" + SiswaCommon.escapeHtml(item.catatan_siswa || item.catatan_pengajar || "-") + "</td>" +
                 "</tr>"
             );
         }).join("");
@@ -169,7 +176,12 @@ GUNA FILE   : Halaman Absensi Presensi Siswa (frontend/siswa/absensi.html) serta
                 if (!idAbs) return;
                 btn.disabled = true;
                 btn.textContent = "Menyimpan...";
-                await submitAttendance({ id_absensi: idAbs, status: "hadir" });
+                try {
+                    await submitAttendance({ id_absensi: idAbs, status: "hadir" });
+                } finally {
+                    btn.disabled = false;
+                    btn.textContent = "Hadir";
+                }
             });
         });
 
@@ -230,11 +242,11 @@ GUNA FILE   : Halaman Absensi Presensi Siswa (frontend/siswa/absensi.html) serta
                 return;
             }
 
-            const finalCatatan = (jenis === "sakit" ? "[Sakit] " : "") + alasan;
+            const statusToSend = jenis === "sakit" ? "sakit" : "izin";
             await submitAttendance({
                 id_absensi: idAbs,
-                status: "izin",
-                catatan: finalCatatan.slice(0, 255)
+                status: statusToSend,
+                catatan: alasan.slice(0, 255)
             });
 
             if (izinModalEl && window.bootstrap) {

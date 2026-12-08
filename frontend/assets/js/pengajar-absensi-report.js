@@ -167,6 +167,17 @@ GUNA FILE   : Halaman report absensi pengajar (frontend/pengajar/absensi-report.
         document.getElementById("backToKelasLink").href =
             "kelas-detail.html?id_kelas=" + encodeURIComponent(idKelas) + "&tab=absensi";
 
+        const exportBtn = document.getElementById("btnExportAbsensiCsv");
+        if (exportBtn) {
+            exportBtn.href = "../../backend/api/pengajar/absensi/export.php?id_kelas=" + encodeURIComponent(idKelas);
+        }
+        const printBtn = document.getElementById("btnPrintAbsensi");
+        if (printBtn) {
+            printBtn.addEventListener("click", function () {
+                window.print();
+            });
+        }
+
         try {
             const url = API_REPORT + "?id_kelas=" + encodeURIComponent(idKelas);
             const result = await apiRequest(url, { method: "GET" });

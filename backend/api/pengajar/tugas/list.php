@@ -111,6 +111,22 @@ try {
         $params[":id_kelas"] = $id_kelas;
     }
 
+    // Pencarian kata kunci aman (?q=...) dengan escaping karakter wildcard LIKE
+    $rawKeyword = isset($_GET['q']) && is_string($_GET['q']) ? trim($_GET['q']) : '';
+    if (mb_strlen($rawKeyword, 'UTF-8') > 100) {
+        http_response_code(400);
+        echo json_encode(["success" => false, "message" => "Kata kunci pencarian maksimal 100 karakter.", "data" => null]);
+        exit;
+    }
+    if ($rawKeyword !== '') {
+        $escapedKeyword = str_replace(['\\', '%', '_'], ['\\\\', '\\%', '\\_'], $rawKeyword);
+        $like = '%' . $escapedKeyword . '%';
+        $query .= " AND (t.judul LIKE :kw1 OR t.deskripsi LIKE :kw2 OR k.nama_kelas LIKE :kw3)";
+        $params[":kw1"] = $like;
+        $params[":kw2"] = $like;
+        $params[":kw3"] = $like;
+    }
+
     $query .= "
         GROUP BY
             t.id_tugas,

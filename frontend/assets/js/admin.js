@@ -14,14 +14,20 @@ GUNA FILE   : Logika bersama halaman admin:
     "use strict";
 
     const API = {
-        kelasCreate:    "../../backend/api/kelas/create.php",
-        kelasList:      "../../backend/api/admin/kelas/list.php",
-        pengajarCreate: "../../backend/api/pengajar/create.php",
-        pengajarList:   "../../backend/api/admin/pengajar/list.php",
-        pengajarAssign: "../../backend/api/admin/pengajar/assign.php",
-        siswaCreate:    "../../backend/api/siswa/create.php",
-        siswaList:      "../../backend/api/admin/siswa/list.php",
-        siswaAssign:    "../../backend/api/admin/siswa/assign.php"
+        kelasCreate:        "../../backend/api/kelas/create.php",
+        kelasList:          "../../backend/api/admin/kelas/list.php",
+        tahunAjaranList:    "../../backend/api/tahun_ajaran/list.php",
+        pengajarCreate:     "../../backend/api/pengajar/create.php",
+        pengajarList:       "../../backend/api/admin/pengajar/list.php",
+        pengajarAssign:     "../../backend/api/admin/pengajar/assign.php",
+        pengajarUnassign:   "../../backend/api/admin/pengajar/unassign.php",
+        pengajarAssignments:"../../backend/api/admin/pengajar/assignments.php",
+        siswaCreate:        "../../backend/api/siswa/create.php",
+        siswaList:          "../../backend/api/admin/siswa/list.php",
+        siswaAssign:        "../../backend/api/admin/siswa/assign.php",
+        userDelete:         "../../backend/api/admin/users/delete.php",
+        userRestore:        "../../backend/api/admin/users/restore.php",
+        userDeleted:        "../../backend/api/admin/users/deleted.php"
     };
 
     // ---------- Proteksi ----------
@@ -46,8 +52,20 @@ GUNA FILE   : Logika bersama halaman admin:
         if (!el) return;
 
         el.hidden = false;
+        el.classList.remove("d-none", "alert-success", "alert-danger");
         el.textContent = text;
         el.dataset.type = type || "error";
+        if (type === "success") {
+            el.classList.add("alert-success");
+            el.style.background = "#e8f8e8";
+            el.style.borderColor = "#2e7d32";
+            el.style.color = "#1b5e20";
+        } else {
+            el.classList.add("alert-danger");
+            el.style.background = "#fdecea";
+            el.style.borderColor = "#c62828";
+            el.style.color = "#b71c1c";
+        }
     }
 
     function hideMessage(elementId) {
@@ -55,6 +73,9 @@ GUNA FILE   : Logika bersama halaman admin:
         if (!el) return;
 
         el.hidden = true;
+        if (el.classList.contains("alert")) {
+            el.classList.add("d-none");
+        }
         el.textContent = "";
     }
 
@@ -150,15 +171,120 @@ GUNA FILE   : Logika bersama halaman admin:
         }
     }
 
+    function showAdminAlert(text, type) {
+        const el = document.getElementById("adminUsersMessage");
+        if (!el) return;
+        el.classList.remove("d-none", "alert-success", "alert-danger");
+        el.classList.add(type === "success" ? "alert-success" : "alert-danger");
+        el.textContent = text;
+    }
+
+    async function handleDeleteUser(role, id, label) {
+        if (!window.confirm("Nonaktifkan / hapus akun " + role + " \"" + label + "\"?\n(Jika masih punya riwayat kelas/nilai akan di-Soft Delete dan dapat dipulihkan.)")) {
+            return;
+        }
+        try {
+            const res = await apiRequest(API.userDelete, {
+                method: "POST",
+                body: { role: role, id: id, mode: "conditional" }
+            });
+            showAdminAlert(res.message || "Akun berhasil diproses.", "success");
+            const q = (document.getElementById("cariPenggunaInput") || {}).value || "";
+            loadPengajarList(q);
+            loadSiswaList(q);
+            loadRecoveryAndAudit();
+        } catch (err) {
+            showAdminAlert(err.message || "Gagal menghapus akun.", "error");
+        }
+    }
+
+    async function handleRestoreUser(role, id, label) {
+        if (!window.confirm("Pulihkan akun " + role + " \"" + label + "\" agar aktif kembali?")) {
+            return;
+        }
+        try {
+            const res = await apiRequest(API.userRestore, {
+                method: "POST",
+                body: { role: role, id: id }
+            });
+            showAdminAlert(res.message || "Akun berhasil dipulihkan.", "success");
+            loadPengajarList();
+            loadSiswaList();
+            loadRecoveryAndAudit();
+        } catch (err) {
+            showAdminAlert(err.message || "Gagal memulihkan akun.", "error");
+        }
+    }
+
+    async function loadRecoveryAndAudit() {
+        const delBody = document.getElementById("deletedUsersTableBody");
+        const auditBody = document.getElementById("auditLogsTableBody");
+        if (!delBody && !auditBody) return;
+
+        try {
+            const res = await apiRequest(API.userDeleted, { method: "GET" });
+            const data = res.data || {};
+            const deleted = data.deleted_users || [];
+            const logs = data.audit_logs || [];
+
+            if (delBody) {
+                if (deleted.length === 0) {
+                    delBody.innerHTML = '<tr><td colspan="6" class="text-center py-3 text-muted">Tidak ada akun nonaktif saat ini.</td></tr>';
+                } else {
+                    delBody.innerHTML = deleted.map(function (u, i) {
+                        return (
+                            "<tr>" +
+                            "<td>" + (i + 1) + "</td>" +
+                            "<td>" + escapeHtml(u.role) + "</td>" +
+                            "<td>" + escapeHtml(u.kode) + "</td>" +
+                            "<td>" + escapeHtml(u.nama) + "</td>" +
+                            "<td>" + escapeHtml(u.deleted_at || "-") + "</td>" +
+                            '<td><button type="button" class="btn btn-sm btn-outline-success js-restore-user"' +
+                            ' data-role="' + escapeHtml(u.role) + '" data-id="' + Number(u.id) + '" data-nama="' + escapeHtml(u.nama) + '">Pulihkan</button></td>' +
+                            "</tr>"
+                        );
+                    }).join("");
+
+                    delBody.querySelectorAll(".js-restore-user").forEach(function (btn) {
+                        btn.addEventListener("click", function () {
+                            handleRestoreUser(btn.getAttribute("data-role"), Number(btn.getAttribute("data-id")), btn.getAttribute("data-nama"));
+                        });
+                    });
+                }
+            }
+
+            if (auditBody) {
+                if (logs.length === 0) {
+                    auditBody.innerHTML = '<tr><td colspan="4" class="text-center py-3 text-muted">Belum ada catatan aktivitas admin.</td></tr>';
+                } else {
+                    auditBody.innerHTML = logs.map(function (l) {
+                        return (
+                            "<tr>" +
+                            "<td>" + escapeHtml(l.created_at) + "</td>" +
+                            "<td>" + escapeHtml(l.nama_admin + " (" + l.kode_admin + ")") + "</td>" +
+                            "<td><code>" + escapeHtml(l.aksi) + "</code></td>" +
+                            "<td>" + escapeHtml(l.detail || "-") + "</td>" +
+                            "</tr>"
+                        );
+                    }).join("");
+                }
+            }
+        } catch (err) {
+            if (delBody) delBody.innerHTML = '<tr><td colspan="6" class="text-danger py-3">' + escapeHtml(err.message) + "</td></tr>";
+        }
+    }
+
     // ---------- Muat daftar pengajar ----------
-    async function loadPengajarList() {
+    async function loadPengajarList(keyword) {
         const tbody = document.getElementById("pengajarTableBody");
         if (!tbody) return;
 
-        tbody.innerHTML = '<tr><td colspan="5">Memuat data...</td></tr>';
+        tbody.innerHTML = '<tr><td colspan="6">Memuat data...</td></tr>';
+        const q = typeof keyword === "string" ? keyword.trim() : "";
+        const url = API.pengajarList + (q ? ("?q=" + encodeURIComponent(q)) : "");
 
         try {
-            const result = await apiRequest(API.pengajarList, {
+            const result = await apiRequest(url, {
                 method: "GET"
             });
 
@@ -166,7 +292,7 @@ GUNA FILE   : Logika bersama halaman admin:
 
             if (rows.length === 0) {
                 tbody.innerHTML =
-                    '<tr><td colspan="5">Belum ada data pengajar.</td></tr>';
+                    '<tr><td colspan="6">Belum ada data pengajar.</td></tr>';
                 return;
             }
 
@@ -178,27 +304,37 @@ GUNA FILE   : Logika bersama halaman admin:
                     "<td>" + escapeHtml(item.nama) + "</td>" +
                     "<td>" + escapeHtml(item.email || "-") + "</td>" +
                     "<td>Pengajar</td>" +
+                    '<td><button type="button" class="btn btn-sm btn-outline-danger js-delete-user"' +
+                    ' data-role="pengajar" data-id="' + Number(item.id_pengajar) + '" data-nama="' + escapeHtml(item.nama) + '">Hapus</button></td>' +
                     "</tr>"
                 );
             }).join("");
 
+            tbody.querySelectorAll(".js-delete-user").forEach(function (btn) {
+                btn.addEventListener("click", function () {
+                    handleDeleteUser(btn.getAttribute("data-role"), Number(btn.getAttribute("data-id")), btn.getAttribute("data-nama"));
+                });
+            });
+
         } catch (error) {
             tbody.innerHTML =
-                '<tr><td colspan="5">Gagal memuat: ' +
+                '<tr><td colspan="6">Gagal memuat: ' +
                 escapeHtml(error.message) +
                 "</td></tr>";
         }
     }
 
     // ---------- Muat daftar siswa ----------
-    async function loadSiswaList() {
+    async function loadSiswaList(keyword) {
         const tbody = document.getElementById("siswaTableBody");
         if (!tbody) return;
 
-        tbody.innerHTML = '<tr><td colspan="5">Memuat data...</td></tr>';
+        tbody.innerHTML = '<tr><td colspan="6">Memuat data...</td></tr>';
+        const q = typeof keyword === "string" ? keyword.trim() : "";
+        const url = API.siswaList + (q ? ("?q=" + encodeURIComponent(q)) : "");
 
         try {
-            const result = await apiRequest(API.siswaList, {
+            const result = await apiRequest(url, {
                 method: "GET"
             });
 
@@ -206,7 +342,7 @@ GUNA FILE   : Logika bersama halaman admin:
 
             if (rows.length === 0) {
                 tbody.innerHTML =
-                    '<tr><td colspan="5">Belum ada data siswa.</td></tr>';
+                    '<tr><td colspan="6">Belum ada data siswa.</td></tr>';
                 return;
             }
 
@@ -218,54 +354,241 @@ GUNA FILE   : Logika bersama halaman admin:
                     "<td>" + escapeHtml(item.nama) + "</td>" +
                     "<td>" + escapeHtml(item.email || "-") + "</td>" +
                     "<td>Siswa</td>" +
+                    '<td><button type="button" class="btn btn-sm btn-outline-danger js-delete-user"' +
+                    ' data-role="siswa" data-id="' + Number(item.id_siswa) + '" data-nama="' + escapeHtml(item.nama) + '">Hapus</button></td>' +
                     "</tr>"
                 );
             }).join("");
 
+            tbody.querySelectorAll(".js-delete-user").forEach(function (btn) {
+                btn.addEventListener("click", function () {
+                    handleDeleteUser(btn.getAttribute("data-role"), Number(btn.getAttribute("data-id")), btn.getAttribute("data-nama"));
+                });
+            });
+
         } catch (error) {
             tbody.innerHTML =
-                '<tr><td colspan="5">Gagal memuat: ' +
+                '<tr><td colspan="6">Gagal memuat: ' +
                 escapeHtml(error.message) +
                 "</td></tr>";
         }
     }
 
-    // ---------- Muat dropdown anggota kelas ----------
-    async function loadAssignDropdowns() {
-        const kelasSelect = document.getElementById("idKelas");
-        const pengajarSelect = document.getElementById("idPengajar");
-        const siswaSelect = document.getElementById("idSiswa");
+    // ---------- Inisialisasi Tab Recovery & Hybrid Search Admin Pengguna ----------
+    (function initAdminUserControls() {
+        const tabRecovery = document.getElementById("tabPenggunaRecovery");
+        const secRecovery = document.getElementById("sectionRecoveryAudit");
+        const secSiswa = document.getElementById("sectionTabelSiswa");
+        const secPengajar = document.getElementById("sectionTabelPengajar");
+        const tabSemua = document.getElementById("tabPenggunaSemua");
+        const tabSiswa = document.getElementById("tabPenggunaSiswa");
+        const tabPengajar = document.getElementById("tabPenggunaPengajar");
 
-        if (!kelasSelect && !pengajarSelect && !siswaSelect) return;
+        if (tabRecovery && secRecovery) {
+            tabRecovery.addEventListener("click", function () {
+                if (secSiswa) secSiswa.classList.add("d-none");
+                if (secPengajar) secPengajar.classList.add("d-none");
+                secRecovery.classList.remove("d-none");
+                loadRecoveryAndAudit();
+            });
+            [tabSemua, tabSiswa, tabPengajar].forEach(function (btn) {
+                if (!btn) return;
+                btn.addEventListener("click", function () {
+                    secRecovery.classList.add("d-none");
+                });
+            });
+        }
+
+        const searchInput = document.getElementById("cariPenggunaInput");
+        const searchBtn = document.getElementById("btnCariPengguna");
+        const roleFilter = document.getElementById("filterRolePengguna");
+        if (searchInput && typeof HybridSearch !== "undefined") {
+            HybridSearch.attach({
+                inputEl: searchInput,
+                datalistId: "suggestPenggunaList",
+                buttonEl: searchBtn,
+                getType: function () {
+                    const r = roleFilter ? roleFilter.value : "semua";
+                    return r === "pengajar" ? "pengajar" : "siswa";
+                },
+                onSearch: function (keyword) {
+                    const r = roleFilter ? roleFilter.value : "semua";
+                    if (r === "semua" || r === "siswa") loadSiswaList(keyword);
+                    if (r === "semua" || r === "pengajar") loadPengajarList(keyword);
+                }
+            });
+        }
+    })();
+
+    // ---------- Modul Penugasan Guru (Pilih Kelas & Mata Pelajaran Terpisah + List Penugasan Baru) ----------
+    async function handleUnassignPengajar(idKelasPengajar, labelText) {
+        if (!idKelasPengajar) return;
+        if (!window.confirm("Hapus penugasan guru \"" + labelText + "\"?")) {
+            return;
+        }
+        hideMessage("assignPengajarMessage");
+        try {
+            const res = await apiRequest(API.pengajarUnassign, {
+                method: "POST",
+                body: { id_kelas_pengajar: idKelasPengajar }
+            });
+            showMessage("assignPengajarMessage", res.message || "Penugasan guru berhasil dihapus.", "success");
+            await loadPenugasanGuru();
+        } catch (err) {
+            showMessage("assignPengajarMessage", err.message || "Gagal menghapus penugasan guru.", "error");
+        }
+    }
+
+    function populateSimpleStringSelect(selectId, list, placeholderText, selectedValue) {
+        const sel = document.getElementById(selectId);
+        if (!sel) return;
+        let html = '<option value="">' + escapeHtml(placeholderText) + "</option>";
+        (list || []).forEach(function (val) {
+            const isSel = selectedValue && String(val) === String(selectedValue) ? " selected" : "";
+            html += '<option value="' + escapeHtml(val) + '"' + isSel + ">" + escapeHtml(val) + "</option>";
+        });
+        sel.innerHTML = html;
+    }
+
+    async function loadPenugasanGuru(customKeyword) {
+        const mainTbody = document.getElementById("penugasanTableBody");
+        const recentTbody = document.getElementById("recentPenugasanTableBody");
+        if (!mainTbody && !recentTbody) return;
+
+        const searchEl = document.getElementById("cariPenugasanInput");
+        const filterPengajarEl = document.getElementById("filterPengajarPenugasan");
+        const filterKelasEl = document.getElementById("filterKelasPenugasan");
+        const totalBadgeEl = document.getElementById("totalPenugasanBadge");
+
+        const q = customKeyword !== undefined
+            ? String(customKeyword).trim()
+            : (searchEl ? searchEl.value.trim() : "");
+        const idPengajarFilter = filterPengajarEl ? filterPengajarEl.value : "";
+        const tingkatFilter = filterKelasEl ? filterKelasEl.value : "";
+
+        const qs = [];
+        if (q) qs.push("q=" + encodeURIComponent(q));
+        if (idPengajarFilter) qs.push("id_pengajar=" + encodeURIComponent(idPengajarFilter));
+        if (tingkatFilter) qs.push("tingkat_kelas=" + encodeURIComponent(tingkatFilter));
+
+        const url = API.pengajarAssignments + (qs.length > 0 ? ("?" + qs.join("&")) : "");
+
+        try {
+            const res = await apiRequest(url, { method: "GET" });
+            const payload = res.data || {};
+            const rows = payload.assignments || [];
+            const rombelOpts = payload.rombel_options || [];
+            const mapelOpts = payload.mapel_options || [];
+
+            if (totalBadgeEl) {
+                totalBadgeEl.textContent = rows.length + " Penugasan";
+            }
+
+            // Isi dropdown pilih Kelas (Rombel) & Mata Pelajaran terpisah bila belum terisi
+            const rombelFormSel = document.getElementById("selectRombelPenugasan");
+            if (rombelFormSel && rombelFormSel.options.length <= 1) {
+                populateSimpleStringSelect("selectRombelPenugasan", rombelOpts, "-- Pilih Kelas (Rombel) --", "");
+            }
+            const mapelFormSel = document.getElementById("selectMapelPenugasan");
+            if (mapelFormSel && mapelFormSel.options.length <= 1) {
+                populateSimpleStringSelect("selectMapelPenugasan", mapelOpts, "-- Pilih Mata Pelajaran --", "");
+            }
+            if (filterKelasEl && filterKelasEl.options.length <= 1) {
+                populateSimpleStringSelect("filterKelasPenugasan", rombelOpts, "Semua Kelas", tingkatFilter);
+            }
+
+            if (mainTbody) {
+                if (rows.length === 0) {
+                    mainTbody.innerHTML = '<tr><td colspan="6" class="text-center py-4 text-muted">Belum ada data penugasan guru yang sesuai filter.</td></tr>';
+                } else {
+                    mainTbody.innerHTML = rows.map(function (item, idx) {
+                        const periode = (item.nama_tahun_ajaran ? ("TA " + item.nama_tahun_ajaran) : "-") +
+                            (item.semester ? (" • " + item.semester.charAt(0).toUpperCase() + item.semester.slice(1)) : "");
+                        const labelInfo = item.nama_pengajar + " — " + item.mata_pelajaran + " (" + item.tingkat_kelas + ")";
+                        return (
+                            "<tr>" +
+                            "<td>" + (idx + 1) + "</td>" +
+                            "<td><strong>" + escapeHtml(item.nama_pengajar) + "</strong><br><small class=\"text-muted\">Kode: " + escapeHtml(item.kode_pengajar) + "</small></td>" +
+                            '<td><span class="badge bg-primary-subtle text-primary border border-primary-subtle px-2 py-1">' + escapeHtml(item.mata_pelajaran) + "</span></td>" +
+                            '<td class="fw-semibold">' + escapeHtml(item.tingkat_kelas) + "</td>" +
+                            '<td class="small text-secondary">' + escapeHtml(periode) + "</td>" +
+                            '<td class="text-center">' +
+                                '<button type="button" class="btn btn-sm btn-outline-danger fw-semibold js-unassign-guru" ' +
+                                'data-id="' + Number(item.id_kelas_pengajar) + '" data-label="' + escapeHtml(labelInfo) + '">Hapus</button>' +
+                            "</td>" +
+                            "</tr>"
+                        );
+                    }).join("");
+
+                    mainTbody.querySelectorAll(".js-unassign-guru").forEach(function (btn) {
+                        btn.addEventListener("click", function () {
+                            handleUnassignPengajar(Number(btn.getAttribute("data-id")), btn.getAttribute("data-label"));
+                        });
+                    });
+                }
+            }
+
+            if (recentTbody) {
+                if (rows.length === 0) {
+                    recentTbody.innerHTML = '<tr><td colspan="7" class="text-center py-4 text-muted">Belum ada penugasan guru yang ditambahkan.</td></tr>';
+                } else {
+                    recentTbody.innerHTML = rows.slice(0, 15).map(function (item, idx) {
+                        const periode = (item.nama_tahun_ajaran || "-") +
+                            (item.semester ? (" (" + item.semester.charAt(0).toUpperCase() + item.semester.slice(1) + ")") : "");
+                        const labelInfo = item.nama_pengajar + " — " + item.mata_pelajaran + " (" + item.tingkat_kelas + ")";
+                        return (
+                            "<tr>" +
+                            "<td>" + (idx + 1) + "</td>" +
+                            "<td><code>" + escapeHtml(item.kode_pengajar) + "</code></td>" +
+                            '<td class="fw-semibold">' + escapeHtml(item.nama_pengajar) + "</td>" +
+                            "<td>" + escapeHtml(item.tingkat_kelas) + "</td>" +
+                            '<td><span class="badge bg-primary-subtle text-primary border border-primary-subtle">' + escapeHtml(item.mata_pelajaran) + "</span></td>" +
+                            '<td class="small text-muted">' + escapeHtml(periode) + "</td>" +
+                            '<td class="text-center">' +
+                                '<button type="button" class="btn btn-sm btn-outline-danger fw-semibold js-unassign-guru" ' +
+                                'data-id="' + Number(item.id_kelas_pengajar) + '" data-label="' + escapeHtml(labelInfo) + '">Hapus</button>' +
+                            "</td>" +
+                            "</tr>"
+                        );
+                    }).join("");
+
+                    recentTbody.querySelectorAll(".js-unassign-guru").forEach(function (btn) {
+                        btn.addEventListener("click", function () {
+                            handleUnassignPengajar(Number(btn.getAttribute("data-id")), btn.getAttribute("data-label"));
+                        });
+                    });
+                }
+            }
+        } catch (err) {
+            if (mainTbody) {
+                mainTbody.innerHTML = '<tr><td colspan="6" class="text-center py-4 text-danger">Gagal memuat penugasan: ' + escapeHtml(err.message) + "</td></tr>";
+            }
+        }
+    }
+
+    async function loadAssignDropdowns() {
+        const pengajarSelect = document.getElementById("idPengajar");
+        const filterPengajarEl = document.getElementById("filterPengajarPenugasan");
+        const tahunPenugasanEl = document.getElementById("selectTahunPenugasan");
+        const kelasSelectLegacy = document.getElementById("idKelas");
+
+        if (!pengajarSelect && !filterPengajarEl && !kelasSelectLegacy) return;
 
         const params = new URLSearchParams(window.location.search);
         const idKelasFromUrl = params.get("id_kelas");
 
         try {
-            if (kelasSelect) {
-                const result = await apiRequest(API.kelasList, {
-                    method: "GET"
-                });
+            const [pengajarRes, taRes, kelasRes] = await Promise.all([
+                apiRequest(API.pengajarList, { method: "GET" }).catch(function () { return { data: [] }; }),
+                apiRequest(API.tahunAjaranList, { method: "GET" }).catch(function () { return { data: [] }; }),
+                idKelasFromUrl ? apiRequest(API.kelasList, { method: "GET" }).catch(function () { return { data: [] }; }) : Promise.resolve({ data: [] })
+            ]);
 
-                fillSelect(
-                    "idKelas",
-                    result.data || [],
-                    "id_kelas",
-                    function (item) {
-                        return item.nama_kelas + " (ID: " + item.id_kelas + ")";
-                    },
-                    idKelasFromUrl
-                );
-            }
-
+            const pengajarRows = pengajarRes.data || [];
             if (pengajarSelect) {
-                const result = await apiRequest(API.pengajarList, {
-                    method: "GET"
-                });
-
                 fillSelect(
                     "idPengajar",
-                    result.data || [],
+                    pengajarRows,
                     "id_pengajar",
                     function (item) {
                         return item.nama + " (" + item.kode_pengajar + ")";
@@ -274,36 +597,63 @@ GUNA FILE   : Logika bersama halaman admin:
                 );
             }
 
-            if (siswaSelect) {
-                const result = await apiRequest(API.siswaList, {
-                    method: "GET"
+            if (filterPengajarEl) {
+                let fpHtml = '<option value="">Semua Pengajar</option>';
+                pengajarRows.forEach(function (p) {
+                    fpHtml += '<option value="' + Number(p.id_pengajar) + '">' + escapeHtml(p.nama) + "</option>";
                 });
-
-                fillSelect(
-                    "idSiswa",
-                    result.data || [],
-                    "id_siswa",
-                    function (item) {
-                        return item.nama + " (" + item.kode_siswa + ")";
-                    },
-                    null
-                );
+                filterPengajarEl.innerHTML = fpHtml;
+                filterPengajarEl.addEventListener("change", function () { loadPenugasanGuru(); });
             }
 
+            const filterKelasEl = document.getElementById("filterKelasPenugasan");
+            if (filterKelasEl) {
+                filterKelasEl.addEventListener("change", function () { loadPenugasanGuru(); });
+            }
+
+            const taRows = taRes.data || [];
+            if (tahunPenugasanEl && taRows.length > 0) {
+                const aktifTa = taRows.find(function (t) { return t.status === "aktif"; }) || taRows[0];
+                tahunPenugasanEl.innerHTML = taRows.map(function (t) {
+                    const sel = aktifTa && Number(t.id_tahun_ajaran) === Number(aktifTa.id_tahun_ajaran) ? " selected" : "";
+                    const lbl = t.nama_tahun_ajaran + (t.status === "aktif" ? " (Aktif)" : "");
+                    return '<option value="' + Number(t.id_tahun_ajaran) + '"' + sel + ">" + escapeHtml(lbl) + "</option>";
+                }).join("");
+            }
+
+            await loadPenugasanGuru();
+
+            // Jika dibuka dari Data Kelas (?id_kelas=...), prapilih Rombel & Mata Pelajaran dari kelas tersebut
+            if (idKelasFromUrl && (kelasRes.data || []).length > 0) {
+                const matched = (kelasRes.data || []).find(function (k) { return String(k.id_kelas) === String(idKelasFromUrl); });
+                if (matched) {
+                    const parts = String(matched.nama_kelas || "").split(" - ");
+                    const mp = parts[0] ? parts[0].trim() : "";
+                    const rk = parts[1] ? parts[1].trim() : matched.nama_kelas;
+                    const rombelSel = document.getElementById("selectRombelPenugasan");
+                    const mapelSel = document.getElementById("selectMapelPenugasan");
+                    if (rombelSel && rk) rombelSel.value = rk;
+                    if (mapelSel && mp) mapelSel.value = mp;
+                }
+            }
+
+            // Pasang Hybrid Search pada kolom pencarian Data Penugasan
+            const cariPenugasanInput = document.getElementById("cariPenugasanInput");
+            const btnCariPenugasan = document.getElementById("btnCariPenugasan");
+            if (cariPenugasanInput && typeof HybridSearch !== "undefined") {
+                HybridSearch.attach({
+                    inputEl: cariPenugasanInput,
+                    datalistId: "suggestPenugasanList",
+                    buttonEl: btnCariPenugasan,
+                    getType: function () { return "pengajar"; },
+                    onSearch: function (kw) { loadPenugasanGuru(kw); }
+                });
+            } else if (btnCariPenugasan) {
+                btnCariPenugasan.addEventListener("click", function () { loadPenugasanGuru(); });
+            }
         } catch (error) {
-            if (kelasSelect) {
-                kelasSelect.innerHTML =
-                    '<option value="">Gagal memuat kelas</option>';
-            }
-
             if (pengajarSelect) {
-                pengajarSelect.innerHTML =
-                    '<option value="">Gagal memuat pengajar</option>';
-            }
-
-            if (siswaSelect) {
-                siswaSelect.innerHTML =
-                    '<option value="">Gagal memuat siswa</option>';
+                pengajarSelect.innerHTML = '<option value="">Gagal memuat pengajar</option>';
             }
         }
     }
@@ -525,7 +875,7 @@ GUNA FILE   : Logika bersama halaman admin:
         });
     }
 
-    // ---------- Assign pengajar ----------
+    // ---------- Assign pengajar (Pilih Kelas & Mata Pelajaran Terpisah) ----------
     const assignPengajarForm =
         document.getElementById("assignPengajarForm");
 
@@ -534,63 +884,78 @@ GUNA FILE   : Logika bersama halaman admin:
             event.preventDefault();
             hideMessage("assignPengajarMessage");
 
-            const idKelas = parseInt(
-                document.getElementById("idKelas").value,
-                10
-            );
+            const pengajarEl = document.getElementById("idPengajar");
+            const rombelEl = document.getElementById("selectRombelPenugasan");
+            const mapelEl = document.getElementById("selectMapelPenugasan");
+            const tahunEl = document.getElementById("selectTahunPenugasan");
+            const semEl = document.getElementById("selectSemesterPenugasan");
+            const legacyKelasEl = document.getElementById("idKelas");
 
-            const idPengajar = parseInt(
-                document.getElementById("idPengajar").value,
-                10
-            );
+            const idPengajar = pengajarEl ? parseInt(pengajarEl.value, 10) : 0;
+            const tingkatKelas = rombelEl ? rombelEl.value.trim() : "";
+            const mataPelajaran = mapelEl ? mapelEl.value.trim() : "";
+            const idTahunAjaran = tahunEl && tahunEl.value ? parseInt(tahunEl.value, 10) : null;
+            const semester = semEl && semEl.value ? semEl.value : "ganjil";
+            const legacyIdKelas = legacyKelasEl ? parseInt(legacyKelasEl.value, 10) : 0;
 
             const btn = document.getElementById("assignPengajarButton");
 
-            if (!idKelas || idKelas < 1) {
-                showMessage(
-                    "assignPengajarMessage",
-                    "Silakan pilih kelas.",
-                    "error"
-                );
-                return;
-            }
-
             if (!idPengajar || idPengajar < 1) {
-                showMessage(
-                    "assignPengajarMessage",
-                    "Silakan pilih pengajar.",
-                    "error"
-                );
+                showMessage("assignPengajarMessage", "Silakan pilih pengajar terlebih dahulu.", "error");
                 return;
             }
 
-            setButtonLoading(btn, true, "Assign Pengajar");
+            if (rombelEl && mapelEl) {
+                if (!tingkatKelas) {
+                    showMessage("assignPengajarMessage", "Silakan pilih Kelas (Rombel) terlebih dahulu.", "error");
+                    return;
+                }
+                if (!mataPelajaran) {
+                    showMessage("assignPengajarMessage", "Silakan pilih Mata Pelajaran secara terpisah.", "error");
+                    return;
+                }
+            } else if (!legacyIdKelas || legacyIdKelas < 1) {
+                showMessage("assignPengajarMessage", "Silakan pilih kelas.", "error");
+                return;
+            }
+
+            const payload = (rombelEl && mapelEl)
+                ? {
+                    id_pengajar: idPengajar,
+                    tingkat_kelas: tingkatKelas,
+                    mata_pelajaran: mataPelajaran,
+                    id_tahun_ajaran: idTahunAjaran,
+                    semester: semester
+                }
+                : {
+                    id_pengajar: idPengajar,
+                    id_kelas: legacyIdKelas
+                };
+
+            setButtonLoading(btn, true, "+ Simpan Penugasan Guru");
 
             try {
                 const result = await apiRequest(API.pengajarAssign, {
                     method: "POST",
-                    body: {
-                        id_kelas: idKelas,
-                        id_pengajar: idPengajar
-                    }
+                    body: payload
                 });
 
                 showMessage(
                     "assignPengajarMessage",
-                    result.message || "Pengajar berhasil dimasukkan ke kelas.",
+                    result.message || "Penugasan guru ke kelas dan mata pelajaran berhasil disimpan.",
                     "success"
                 );
 
-                document.getElementById("idPengajar").value = "";
-
+                if (mapelEl) mapelEl.value = "";
+                await loadPenugasanGuru();
             } catch (error) {
                 showMessage(
                     "assignPengajarMessage",
-                    error.message || "Gagal assign pengajar.",
+                    error.message || "Gagal menyimpan penugasan guru.",
                     "error"
                 );
             } finally {
-                setButtonLoading(btn, false, "Assign Pengajar");
+                setButtonLoading(btn, false, "+ Simpan Penugasan Guru");
             }
         });
     }

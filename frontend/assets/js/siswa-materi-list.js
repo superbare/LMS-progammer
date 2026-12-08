@@ -147,6 +147,10 @@ GUNA FILE   : Halaman Materi Pembelajaran (frontend/siswa/materi.html).
         }
     }
 
+    const searchInput = document.getElementById("searchMateriSiswa");
+    const searchBtn = document.getElementById("btnCariMateriSiswa");
+    let currentSearchKeyword = "";
+
     async function loadMateriList(state) {
         currentFilterState = state || currentFilterState;
         const idKelas = currentFilterState.idKelas || "";
@@ -158,10 +162,10 @@ GUNA FILE   : Halaman Materi Pembelajaran (frontend/siswa/materi.html).
         SiswaCommon.hideMessage("materiMessage");
         updateBanner(currentFilterState);
 
-        let url = API.materiList;
-        if (idKelas) {
-            url += "?id_kelas=" + encodeURIComponent(idKelas);
-        }
+        const qs = [];
+        if (idKelas) qs.push("id_kelas=" + encodeURIComponent(idKelas));
+        if (currentSearchKeyword) qs.push("q=" + encodeURIComponent(currentSearchKeyword));
+        const url = API.materiList + (qs.length ? ("?" + qs.join("&")) : "");
 
         try {
             const result = await apiRequest(url, { method: "GET" });
@@ -196,6 +200,19 @@ GUNA FILE   : Halaman Materi Pembelajaran (frontend/siswa/materi.html).
 
     async function init() {
         bindTypeTabs();
+
+        if (searchInput && typeof HybridSearch !== "undefined") {
+            HybridSearch.attach({
+                inputEl: searchInput,
+                datalistId: "suggestMateriSiswa",
+                buttonEl: searchBtn,
+                type: "materi",
+                onSearch: function (keyword) {
+                    currentSearchKeyword = keyword || "";
+                    loadMateriList(currentFilterState);
+                }
+            });
+        }
 
         await SiswaCommon.bindTahunAjaranAndMapelFilter({
             taSelect: filterTahunEl,

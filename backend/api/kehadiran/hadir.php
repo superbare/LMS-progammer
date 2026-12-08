@@ -55,13 +55,13 @@ if (!empty($data->id_absensi)) {
 
         if (!in_array($status, ABSENSI_STATUS_SISWA, true)) {
             http_response_code(400);
-            echo json_encode(["success" => false, "message" => "Status kehadiran tidak valid. Pilih hadir atau izin."]);
+            echo json_encode(["success" => false, "message" => "Status kehadiran tidak valid. Pilih hadir, izin, atau sakit."]);
             exit;
         }
 
         $catatan = null;
 
-        if ($status === 'izin') {
+        if (in_array($status, ['izin', 'sakit'], true)) {
             $catatanInput = $data->catatan ?? '';
 
             if (!is_string($catatanInput)) {
@@ -74,7 +74,7 @@ if (!empty($data->id_absensi)) {
 
             if ($catatan === '') {
                 http_response_code(400);
-                echo json_encode(["success" => false, "message" => "Alasan izin wajib diisi."]);
+                echo json_encode(["success" => false, "message" => "Alasan izin atau sakit wajib diisi."]);
                 exit;
             }
 
@@ -82,7 +82,7 @@ if (!empty($data->id_absensi)) {
                 http_response_code(400);
                 echo json_encode([
                     "success" => false,
-                    "message" => "Alasan izin terlalu panjang. Maksimal " . ABSENSI_CATATAN_MAKS . " karakter."
+                    "message" => "Alasan izin/sakit terlalu panjang. Maksimal " . ABSENSI_CATATAN_MAKS . " karakter."
                 ]);
                 exit;
             }

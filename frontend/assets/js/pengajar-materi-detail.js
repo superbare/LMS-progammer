@@ -83,7 +83,23 @@ GUNA FILE   : Detail satu materi (frontend/pengajar/materi-detail.html).
             }
         }
 
-        if (!materi.file && !materi.link) aksiEl.textContent = "Tidak ada file atau link.";
+        if (!materi.file && !materi.link) {
+            aksiEl.textContent = materi.tipe === "teks"
+                ? "Materi teks / catatan ringkas (baca di bawah)"
+                : "Tidak ada file atau link.";
+        }
+
+        const teksWrap = document.getElementById("dKontenTeksWrap");
+        const teksEl = document.getElementById("dKontenTeks");
+        if (teksWrap && teksEl) {
+            if (materi.deskripsi && String(materi.deskripsi).trim() !== "") {
+                teksEl.textContent = materi.deskripsi;
+                teksWrap.classList.remove("d-none");
+            } else {
+                teksEl.textContent = "";
+                teksWrap.classList.add("d-none");
+            }
+        }
 
         document.getElementById("detailSection").hidden = false;
     }

@@ -66,7 +66,7 @@ function ensureRoleAccount(
     $hash = password_hash($plainPassword, PASSWORD_BCRYPT);
 
     if ($existing !== false) {
-        $db->prepare("UPDATE {$table} SET nama = :nama, password = :password, email = :email WHERE {$idCol} = :id")
+        $db->prepare("UPDATE {$table} SET nama = :nama, password = :password, email = :email, is_active = 1, deleted_at = NULL WHERE {$idCol} = :id")
            ->execute([
                ':nama' => $nama,
                ':password' => $hash,
@@ -76,7 +76,7 @@ function ensureRoleAccount(
         return (int) $existing;
     }
 
-    $db->prepare("INSERT INTO {$table} ({$kodeCol}, nama, password, email) VALUES (:kode, :nama, :password, :email)")
+    $db->prepare("INSERT INTO {$table} ({$kodeCol}, nama, password, email, is_active, deleted_at) VALUES (:kode, :nama, :password, :email, 1, NULL)")
        ->execute([
            ':kode' => $kode,
            ':nama' => $nama,
@@ -103,6 +103,10 @@ function ensureSiswa(PDO $db, string $kode, string $nama, string $plainPassword,
 
 function ensureKelas(PDO $db, string $namaKelas, int $idTahunAjaran, string $semester): int
 {
+    $parts = explode(' - ', $namaKelas, 2);
+    $mapel = trim($parts[0]);
+    $rombel = isset($parts[1]) ? trim($parts[1]) : $namaKelas;
+
     $stmt = $db->prepare(
         'SELECT id_kelas FROM kelas WHERE nama_kelas = :nama AND id_tahun_ajaran = :ta AND semester = :sem LIMIT 1'
     );
@@ -113,14 +117,19 @@ function ensureKelas(PDO $db, string $namaKelas, int $idTahunAjaran, string $sem
     ]);
     $existing = $stmt->fetchColumn();
     if ($existing !== false) {
+        $db->prepare('UPDATE kelas SET tingkat_kelas = :tk, mata_pelajaran = :mp WHERE id_kelas = :id')
+           ->execute([':tk' => $rombel, ':mp' => $mapel, ':id' => (int) $existing]);
         return (int) $existing;
     }
 
     $ins = $db->prepare(
-        'INSERT INTO kelas (nama_kelas, id_tahun_ajaran, semester) VALUES (:nama, :ta, :sem)'
+        'INSERT INTO kelas (nama_kelas, tingkat_kelas, mata_pelajaran, id_tahun_ajaran, semester)
+         VALUES (:nama, :tk, :mp, :ta, :sem)'
     );
     $ins->execute([
         ':nama' => $namaKelas,
+        ':tk' => $rombel,
+        ':mp' => $mapel,
         ':ta' => $idTahunAjaran,
         ':sem' => $semester,
     ]);
@@ -452,9 +461,33 @@ function ensureAbsensiAndAttendance(
 try {
     $db->beginTransaction();
 
-    // 1. Admin & Pengajar simulasi yang sinkron penuh 3 role (data PM ADM001, 7777, 4444 tetap utuh)
+    // 1. Admin & 3 Pengajar resmi sesuai spesifikasi:
+    //    - 4400 : Ibu Nur (Guru IPA)
+    //    - 4401 : Ibu Nia (Guru IPS)
+    //    - 4402 : Pak Ito (Guru Matematika)
     $idAdminSim = ensureAdmin($db, '7700', 'Admin Sekolah', '1234', 'admin.sekolah@lms.sch.id');
-    $idPengajar = ensurePengajar($db, '4400', 'Ibu Nur Siti, S.Pd., M.Pd.', '1234', 'nursiti@lms.sch.id');
+    $idIbuNur   = ensurePengajar($db, '4400', 'Ibu Nur (Guru IPA)', '1234', 'ibu.nur@lms.sch.id');
+    $idIbuNia   = ensurePengajar($db, '4401', 'Ibu Nia (Guru IPS)', '1234', 'ibu.nia@lms.sch.id');
+    $idPakIto   = ensurePengajar($db, '4402', 'Pak Ito (Guru Matematika)', '1234', 'pak.ito@lms.sch.id');
+
+    // Nonaktifkan akun pengajar dummy selain 3 guru utama (Soft Delete agar FK historis tetap aman)
+    $db->prepare(
+        "UPDATE pengajar
+            SET is_active = 0, deleted_at = COALESCE(deleted_at, NOW())
+          WHERE kode_pengajar NOT IN ('4400', '4401', '4402')"
+    )->execute();
+
+    // Helper penentu guru pengampu berdasarkan mata pelajaran (IPA -> Ibu Nur, IPS/Sosial -> Ibu Nia, Matematika -> Pak Ito)
+    $resolveTeacherId = static function (string $namaKelas) use ($idIbuNur, $idIbuNia, $idPakIto): int {
+        $lower = mb_strtolower($namaKelas, 'UTF-8');
+        if (str_contains($lower, 'matematika') || str_contains($lower, 'informatika')) {
+            return $idPakIto;
+        }
+        if (str_contains($lower, 'ipa') && (str_starts_with($lower, 'ipa') || str_contains($lower, 'fisika') || str_contains($lower, 'biologi') || str_contains($lower, 'kimia'))) {
+            return $idIbuNur;
+        }
+        return $idIbuNia;
+    };
 
     // Bersihkan 3 kuis uji sampah dari Lampiran 2 pada kelas 1 (tanpa menghapus kelas 1 PM)
     $junkQuizStmt = $db->prepare(
@@ -795,10 +828,48 @@ try {
                     ['soal' => 'Satuan percepatan dalam SI adalah...', 'a' => 'm/s', 'b' => 'm/s²', 'c' => 'km/jam', 'd' => 's/m', 'kunci' => 'B', 'poin' => 25],
                 ],
             ],
-            'absensi_open_today' => false,
+            'absensi_open_today' => true,
             'absensi_history' => [
                 ['days_ago' => 8, 'akbar' => 'hadir', 'budi' => 'hadir', 'cat' => null],
                 ['days_ago' => 4, 'akbar' => 'hadir', 'budi' => 'hadir', 'cat' => null],
+            ],
+        ],
+        [
+            'nama' => 'IPS - Kelas XII IPA 1',
+            'ta' => $ta2026,
+            'semester' => 'ganjil',
+            'materi' => [
+                [
+                    'p' => 1,
+                    'judul' => 'Catatan Ringkas: Dinamika Ekonomi Makro & Perdagangan Internasional',
+                    'desc' => "1. Pengertian Perdagangan Internasional:\nPertukaran barang dan jasa antarnegara atas dasar keunggulan komparatif (David Ricardo) dan keunggulan mutlak (Adam Smith).\n\n2. Faktor Pendorong:\n- Perbedaan sumber daya alam dan penguasaan IPTEK.\n- Efisiensi biaya produksi dan perluasan pasar.\n\n3. Instrumen Kebijakan:\nTarif bea masuk, kuota impor/ekspor, serta kerja sama ekonomi regional (ASEAN/AFTA).",
+                    'tipe' => 'teks',
+                    'file' => null,
+                    'link' => null,
+                    'done_akbar' => true,
+                    'done_budi' => false,
+                ],
+            ],
+            'tugas_open' => [
+                'judul' => 'Analisis Dampak Perdagangan Internasional terhadap UMKM Lokal',
+                'desc' => 'Susunlah esai analisis 2 paragraf mengenai strategi UMKM Indonesia menghadapi pasar bebas ASEAN.',
+                'file' => null,
+                'deadline' => $inSevenDays,
+            ],
+            'kuis_open' => [
+                'judul' => 'Kuis IPS : Ekonomi & Interaksi Sosial Global',
+                'desc' => 'Evaluasi pemahaman konsep ekonomi makro, inflasi, dan perdagangan internasional.',
+                'durasi' => 30,
+                'questions' => [
+                    ['soal' => 'Teori keunggulan komparatif dalam perdagangan internasional dikemukakan oleh...', 'a' => 'David Ricardo', 'b' => 'Karl Marx', 'c' => 'J.M. Keynes', 'd' => 'Irving Fisher', 'kunci' => 'A', 'poin' => 25],
+                    ['soal' => 'Kebijakan pembatasan jumlah fisik barang yang boleh diimpor disebut...', 'a' => 'Subsidi', 'b' => 'Kuota Impor', 'c' => 'Dumping', 'd' => 'Embargo', 'kunci' => 'B', 'poin' => 25],
+                    ['soal' => 'Lembaga negara yang berwenang menjaga stabilitas nilai rupiah di Indonesia adalah...', 'a' => 'BPS', 'b' => 'Bank Indonesia', 'c' => 'Kemenkeu', 'd' => 'Bappenas', 'kunci' => 'B', 'poin' => 25],
+                    ['soal' => ' Kerja sama ekonomi di kawasan Asia Tenggara berada di bawah naungan organisasi...', 'a' => 'UNI EROPA', 'b' => 'NAFTA', 'c' => 'ASEAN', 'd' => 'OPEC', 'kunci' => 'C', 'poin' => 25],
+                ],
+            ],
+            'absensi_open_today' => true,
+            'absensi_history' => [
+                ['days_ago' => 7, 'akbar' => 'hadir', 'budi' => 'izin', 'cat' => 'Mengikuti kegiatan OSIS tingkat kota'],
             ],
         ],
         [
@@ -1232,6 +1303,7 @@ try {
     ];
 
     foreach ($classesSpec as $spec) {
+        $idPengajar = $resolveTeacherId($spec['nama']);
         $idKelas = ensureKelas($db, $spec['nama'], $spec['ta'], $spec['semester']);
         $db->prepare('DELETE FROM kelas_pengajar WHERE id_kelas = :k AND id_pengajar <> :p')
            ->execute([':k' => $idKelas, ':p' => $idPengajar]);
@@ -1377,7 +1449,9 @@ try {
 
     echo "Seeder SMA & sinkronisasi 3-role selesai dengan sukses!\n";
     echo "- Admin Sim : kode = 7700, pass = 1234, id_admin = {$idAdminSim}, email = admin.sekolah@lms.sch.id\n";
-    echo "- Pengajar  : kode = 4400, pass = 1234, id_pengajar = {$idPengajar}, nama = Ibu Nur Siti, S.Pd., M.Pd., email = nursiti@lms.sch.id\n";
+    echo "- Ibu Nur   : kode = 4400, pass = 1234, id_pengajar = {$idIbuNur} (Guru IPA)\n";
+    echo "- Ibu Nia   : kode = 4401, pass = 1234, id_pengajar = {$idIbuNia} (Guru IPS)\n";
+    echo "- Pak Ito   : kode = 4402, pass = 1234, id_pengajar = {$idPakIto} (Guru Matematika)\n";
     echo "- Akbar     : kode = 3300, pass = 1234, id_siswa = {$idAkbar}, email = maxakbar19@gmail.com\n";
     echo "- Budi      : kode = 3301, pass = 1234, id_siswa = {$idBudi}, email = budisansss@gmail.com\n";
     echo "- Tahun Ajaran IDs: 2023/2024={$ta2023}, 2024/2025={$ta2024}, 2025/2026={$ta2025}, 2026/2027={$ta2026} (aktif)\n";

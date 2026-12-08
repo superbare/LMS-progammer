@@ -1,21 +1,11 @@
-
 /*
 ================================================================================
 LOKASI FILE : frontend/assets/js/profil.js
-GUNA FILE   : Logika halaman profil untuk ketiga peran:
+GUNA FILE   : Logika halaman profil terpadu untuk ketiga peran:
               admin, pengajar, dan siswa.
-
-FUNGSI:
-- Menampilkan nama, kode, peran, dan email.
-- Mengganti email akun.
-- Menampilkan informasi akun dari API.
-
-API:
-GET  ../../backend/api/profil/get.php
-POST ../../backend/api/profil/update_email.php
-
-DEPENDENSI:
-api.js dan auth.js
+              - Menyinkronkan sesi aktif dari GET ../../backend/api/profil/get.php
+              - Memastikan peran cocok dengan halaman aktif (mencegah akun tertukar)
+              - Mengganti email akun (POST ../../backend/api/profil/update_email.php)
 ================================================================================
 */
 
@@ -31,12 +21,13 @@ api.js dan auth.js
     const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
     const ROLE_LABEL = {
-        admin: "Admin",
+        admin: "Administrator",
         pengajar: "Pengajar",
         siswa: "Siswa"
     };
 
-    const user = requireAuth(document.body.getAttribute("data-role"));
+    const expectedRole = document.body.getAttribute("data-role") || null;
+    const user = requireAuth(expectedRole);
 
     if (!user) return;
 
@@ -51,13 +42,16 @@ api.js dan auth.js
         if (!messageEl) return;
 
         messageEl.hidden = false;
+        messageEl.classList.remove("d-none", "alert-success", "alert-danger");
         messageEl.textContent = text;
 
         if (type === "success") {
+            messageEl.classList.add("alert-success");
             messageEl.style.background = "#e8f8e8";
             messageEl.style.borderColor = "#2e7d32";
             messageEl.style.color = "#1b5e20";
         } else {
+            messageEl.classList.add("alert-danger");
             messageEl.style.background = "#fdecea";
             messageEl.style.borderColor = "#c62828";
             messageEl.style.color = "#b71c1c";
@@ -68,6 +62,9 @@ api.js dan auth.js
         if (!messageEl) return;
 
         messageEl.hidden = true;
+        if (messageEl.classList.contains("alert")) {
+            messageEl.classList.add("d-none");
+        }
         messageEl.textContent = "";
     }
 
@@ -75,91 +72,103 @@ api.js dan auth.js
         currentEmail = email || "";
 
         const emailElement = document.getElementById("profilEmailSaatIni");
-
         if (emailElement) {
             emailElement.textContent = currentEmail || "Belum diisi";
         }
     }
 
+    function renderProfileFields(data) {
+        if (!data) return;
+
+        const namaVal = data.nama || "-";
+        const kodeVal = data.kode || "-";
+        const emailVal = data.email || "";
+        const roleVal = data.role || expectedRole || "-";
+
+        const namaElement = document.getElementById("profilNama");
+        const kodeElement = document.getElementById("profilKode");
+        const roleElement = document.getElementById("profilRole");
+        const displayNamaEl = document.getElementById("profilNamaDisplay");
+        const inputNamaEl = document.getElementById("inputNamaLengkap");
+        const inputKodeEl = document.getElementById("inputNisn");
+
+        if (namaElement) namaElement.textContent = namaVal;
+        if (kodeElement) kodeElement.textContent = kodeVal;
+        if (displayNamaEl) displayNamaEl.textContent = namaVal;
+        if (inputNamaEl) inputNamaEl.value = namaVal;
+        if (inputKodeEl) inputKodeEl.value = kodeVal;
+        if (emailInput) emailInput.value = emailVal;
+        if (roleElement) roleElement.textContent = ROLE_LABEL[roleVal] || roleVal;
+
+        const sidebarNameEl = document.getElementById("welcomeText");
+        const sidebarEmailEl = document.getElementById("sidebarUserEmail");
+        const topbarNameEl = document.getElementById("topbarUserName");
+        const topbarEmailEl = document.getElementById("topbarUserEmail");
+
+        if (sidebarNameEl) {
+            sidebarNameEl.textContent = roleVal === "admin"
+                ? ("Admin: " + namaVal)
+                : namaVal;
+        }
+        if (sidebarEmailEl) sidebarEmailEl.textContent = emailVal || "Email belum diatur";
+        if (topbarNameEl) topbarNameEl.textContent = namaVal;
+        if (topbarEmailEl) topbarEmailEl.textContent = emailVal || "-";
+
+        showCurrentEmail(emailVal);
+    }
+
+    // Tampilkan langsung dari cache sesi agar tidak muncul teks default/kosong
+    renderProfileFields(user);
+
     async function loadProfil() {
         try {
-            const result = await apiRequest(API.get, {
-                method: "GET"
-            });
-
+            const result = await apiRequest(API.get, { method: "GET" });
             const data = result.data || {};
 
-            const namaElement = document.getElementById("profilNama");
-            const kodeElement = document.getElementById("profilKode");
-            const roleElement = document.getElementById("profilRole");
-            const displayNamaEl = document.getElementById("profilNamaDisplay");
-            const inputNamaEl = document.getElementById("inputNamaLengkap");
-            const inputKodeEl = document.getElementById("inputNisn");
+            // Cegah akun tertukar antar peran jika cookie sesi berubah di tab lain
+            if (expectedRole && data.role && data.role !== expectedRole) {
+                logout();
+                return;
+            }
+
+            // Sinkronkan sessionStorage dengan data otoritatif dari server PHP session
+            try {
+                sessionStorage.setItem("lms_user", JSON.stringify({
+                    id: data.id || user.id,
+                    role: data.role || expectedRole,
+                    nama: data.nama || user.nama,
+                    email: data.email || null,
+                    kode: data.kode || null
+                }));
+            } catch (e) {
+                // abaikan
+            }
+
+            renderProfileFields(data);
+
             const inputKelasEl = document.getElementById("inputKelas");
-
-            if (namaElement) {
-                namaElement.textContent = data.nama || "-";
-            }
-
-            if (kodeElement) {
-                kodeElement.textContent = data.kode || "-";
-            }
-
-            if (displayNamaEl) {
-                displayNamaEl.textContent = data.nama || "-";
-            }
-
-            if (inputNamaEl) {
-                inputNamaEl.value = data.nama || "-";
-            }
-
-            if (inputKodeEl) {
-                inputKodeEl.value = data.kode || "-";
-            }
-
-            if (emailInput) {
-                emailInput.value = data.email || "";
-            }
-
-            const sidebarNameEl = document.getElementById("welcomeText");
-            const sidebarEmailEl = document.getElementById("sidebarUserEmail");
-            const topbarNameEl = document.getElementById("topbarUserName");
-            const topbarEmailEl = document.getElementById("topbarUserEmail");
-            if (sidebarNameEl) sidebarNameEl.textContent = data.nama || "-";
-            if (sidebarEmailEl) sidebarEmailEl.textContent = data.email || "Email belum diatur";
-            if (topbarNameEl) topbarNameEl.textContent = data.nama || "-";
-            if (topbarEmailEl) topbarEmailEl.textContent = data.email || "-";
-
-            if (roleElement) {
-                roleElement.textContent =
-                    ROLE_LABEL[data.role] || data.role || "-";
-            }
-
-            showCurrentEmail(data.email);
-
-            if (inputKelasEl && data.role === "siswa") {
+            const badgeKelasEl = document.getElementById("profilKelasTerdaftar");
+            if ((inputKelasEl || badgeKelasEl) && data.role === "siswa") {
                 try {
                     const kRes = await apiRequest("../../backend/api/siswa/kelas/list.php", { method: "GET" });
                     const activeClasses = (kRes.data || []).filter(function (k) {
                         return k.status_tahun_ajaran === "aktif";
                     });
                     const targetList = activeClasses.length > 0 ? activeClasses : (kRes.data || []);
+                    let summaryText = "Belum terdaftar kelas";
                     if (targetList.length > 0) {
                         const firstTa = targetList[0].nama_tahun_ajaran || "";
-                        inputKelasEl.value = targetList.length + " Mata Pelajaran" + (firstTa ? (" (TA " + firstTa + ")") : "");
-                    } else {
-                        inputKelasEl.value = "Belum terdaftar kelas";
+                        summaryText = targetList.length + " Mata Pelajaran" + (firstTa ? (" (TA " + firstTa + ")") : "");
                     }
+                    if (inputKelasEl) inputKelasEl.value = summaryText;
+                    if (badgeKelasEl) badgeKelasEl.textContent = summaryText;
                 } catch (errKelas) {
-                    inputKelasEl.value = "-";
+                    if (inputKelasEl) inputKelasEl.value = "-";
+                    if (badgeKelasEl) badgeKelasEl.textContent = "-";
                 }
             }
-
         } catch (error) {
-            showMessage(
-                error.message || "Gagal memuat data profil.",
-                "error"
-            );
+            showMessage(error.message || "Gagal memuat data profil.", "error");
         }
     }
 
@@ -173,28 +182,16 @@ api.js dan auth.js
             showMessage("Email baru wajib diisi.", "error");
             return;
         }
-
         if (newEmail.length > EMAIL_MAX_LENGTH) {
-            showMessage(
-                "Email maksimal " + EMAIL_MAX_LENGTH + " karakter.",
-                "error"
-            );
+            showMessage("Email maksimal " + EMAIL_MAX_LENGTH + " karakter.", "error");
             return;
         }
-
         if (!EMAIL_PATTERN.test(newEmail)) {
-            showMessage(
-                "Format email tidak valid. Contoh: nama@contoh.com",
-                "error"
-            );
+            showMessage("Format email tidak valid. Contoh: nama@contoh.com", "error");
             return;
         }
-
         if (newEmail.toLowerCase() === currentEmail.toLowerCase()) {
-            showMessage(
-                "Email baru sama dengan email saat ini.",
-                "error"
-            );
+            showMessage("Email baru sama dengan email saat ini.", "error");
             return;
         }
 
@@ -204,17 +201,13 @@ api.js dan auth.js
         try {
             const result = await apiRequest(API.updateEmail, {
                 method: "POST",
-                body: {
-                    email: newEmail
-                }
+                body: { email: newEmail }
             });
 
             const savedEmail = (result.data && result.data.email) ? result.data.email : newEmail;
             showCurrentEmail(savedEmail);
 
-            if (emailInput) {
-                emailInput.value = savedEmail;
-            }
+            if (emailInput) emailInput.value = savedEmail;
 
             const sidebarEmailEl = document.getElementById("sidebarUserEmail");
             const topbarEmailEl = document.getElementById("topbarUserEmail");
@@ -229,56 +222,47 @@ api.js dan auth.js
                 // abaikan
             }
 
-            showMessage(
-                result.message || "Email berhasil diperbarui.",
-                "success"
-            );
-
+            showMessage(result.message || "Email berhasil diperbarui.", "success");
         } catch (error) {
-            showMessage(
-                error.message || "Gagal memperbarui email.",
-                "error"
-            );
-
+            showMessage(error.message || "Gagal memperbarui email.", "error");
         } finally {
             saveButton.disabled = false;
             saveButton.textContent = "Simpan Perubahan Email";
         }
     }
 
-    // Kompatibilitas tombol form password profil -> arahkan ke tombol kirim tautan email
-    const formPassProfil = document.getElementById("formPasswordProfil");
-    if (formPassProfil) {
-        formPassProfil.addEventListener("submit", function (e) {
-            e.preventDefault();
-            const reqBtn = document.getElementById("requestPasswordButton");
-            if (reqBtn) {
-                reqBtn.click();
-            }
+    // Tab Navigasi Profil Seragam (Informasi Akun/Pribadi vs Keamanan & Password)
+    const tabPrimary = document.getElementById("tabBtnPribadi") || document.getElementById("tabBtnEmail");
+    const tabSecurity = document.getElementById("tabBtnKeamanan");
+    const contentPrimary = document.getElementById("contentTabPribadi") || document.getElementById("contentTabEmail");
+    const contentSecurity = document.getElementById("contentTabKeamanan");
+
+    if (tabPrimary && tabSecurity && contentPrimary && contentSecurity) {
+        tabPrimary.addEventListener("click", function () {
+            tabPrimary.classList.add("active");
+            tabSecurity.classList.remove("active");
+            contentPrimary.classList.remove("d-none");
+            contentSecurity.classList.add("d-none");
+        });
+        tabSecurity.addEventListener("click", function () {
+            tabSecurity.classList.add("active");
+            tabPrimary.classList.remove("active");
+            contentSecurity.classList.remove("d-none");
+            contentPrimary.classList.add("d-none");
         });
     }
 
-    // Kompatibilitas jika halaman masih menggunakan elemen navbar lama.
-    const welcomeText = document.getElementById("welcomeText");
     const logoutButton = document.getElementById("logoutButton");
-
-    if (welcomeText && !document.getElementById("sidebarUserEmail")) {
-        welcomeText.textContent =
-            "Halo, " + (user.nama || "pengguna") + ".";
-    }
-
-    if (logoutButton) {
+    if (logoutButton && !logoutButton.dataset.boundLogout) {
+        logoutButton.dataset.boundLogout = "1";
         logoutButton.addEventListener("click", function () {
             logout();
         });
     }
 
-    // Event form email.
     if (form) {
         form.addEventListener("submit", submitEmail);
     }
 
-    // Memuat informasi profil.
     loadProfil();
-
 })();

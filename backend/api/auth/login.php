@@ -249,9 +249,82 @@ if (!$captchaResult["success"]) {
 
 $roleConfig = getAllRoleTableConfigs();
 
+const LOGIN_MAX_FAILED_ATTEMPTS = 5;
+const LOGIN_LOCK_MINUTES        = 15;
+
+function getClientIp(): string
+{
+    return substr((string) ($_SERVER['REMOTE_ADDR'] ?? '0.0.0.0'), 0, 45);
+}
+
+function checkLoginRateLimit(PDO $db, string $kode, string $ip): void
+{
+    $stmt = $db->prepare(
+        'SELECT failed_count, locked_until FROM login_attempts
+          WHERE identifier = :identifier AND ip_address = :ip
+          LIMIT 1'
+    );
+    $stmt->execute([':identifier' => $kode, ':ip' => $ip]);
+    $row = $stmt->fetch(PDO::FETCH_ASSOC);
+
+    if ($row && !empty($row['locked_until']) && strtotime((string) $row['locked_until']) > time()) {
+        $sisaMenit = max(1, (int) ceil((strtotime((string) $row['locked_until']) - time()) / 60));
+        sendJsonResponse(429, [
+            'success' => false,
+            'message' => "Terlalu banyak percobaan login gagal. Coba lagi dalam {$sisaMenit} menit."
+        ]);
+    }
+}
+
+function recordFailedLoginAttempt(PDO $db, string $kode, string $ip): void
+{
+    $stmt = $db->prepare(
+        'SELECT id_attempt, failed_count, locked_until FROM login_attempts
+          WHERE identifier = :identifier AND ip_address = :ip
+          LIMIT 1'
+    );
+    $stmt->execute([':identifier' => $kode, ':ip' => $ip]);
+    $row = $stmt->fetch(PDO::FETCH_ASSOC);
+
+    if (!$row) {
+        $db->prepare(
+            'INSERT INTO login_attempts (identifier, ip_address, failed_count, locked_until)
+             VALUES (:identifier, :ip, 1, NULL)'
+        )->execute([':identifier' => $kode, ':ip' => $ip]);
+        return;
+    }
+
+    $wasExpiredLock = !empty($row['locked_until']) && strtotime((string) $row['locked_until']) <= time();
+    $nextCount = $wasExpiredLock ? 1 : ((int) $row['failed_count'] + 1);
+    $lockedUntil = $nextCount >= LOGIN_MAX_FAILED_ATTEMPTS
+        ? date('Y-m-d H:i:s', time() + (LOGIN_LOCK_MINUTES * 60))
+        : null;
+
+    $db->prepare(
+        'UPDATE login_attempts
+            SET failed_count = :cnt, locked_until = :locked
+          WHERE id_attempt = :id'
+    )->execute([
+        ':cnt'    => $nextCount,
+        ':locked' => $lockedUntil,
+        ':id'     => (int) $row['id_attempt'],
+    ]);
+}
+
+function clearLoginAttempts(PDO $db, string $kode, string $ip): void
+{
+    $db->prepare(
+        'DELETE FROM login_attempts WHERE identifier = :identifier AND ip_address = :ip'
+    )->execute([':identifier' => $kode, ':ip' => $ip]);
+}
+
 try {
     $database = new Database();
     $db = $database->getConnection();
+    $clientIp = getClientIp();
+
+    // 5b. Cek brute-force rate limiter sebelum memproses kredensial
+    checkLoginRateLimit($db, $kode, $clientIp);
 
     /*
     |----------------------------------------------------------------------
@@ -272,6 +345,7 @@ try {
     $roleRow = $roleStmt->fetch(PDO::FETCH_ASSOC);
 
     if (!$roleRow || !isset($roleConfig[$roleRow["role"]])) {
+        recordFailedLoginAttempt($db, $kode, $clientIp);
         sendLoginFailed($password);
     }
 
@@ -297,15 +371,26 @@ try {
     $user = $stmt->fetch(PDO::FETCH_ASSOC);
 
     if (!$user || !isset($user["password"])) {
+        recordFailedLoginAttempt($db, $kode, $clientIp);
         sendLoginFailed($password);
     }
 
+    if (array_key_exists('is_active', $user) && (int) $user['is_active'] !== 1) {
+        sendJsonResponse(403, [
+            "success" => false,
+            "message" => "Akun Anda telah dinonaktifkan. Hubungi administrator."
+        ]);
+    }
+
     if (!password_verify($password, $user["password"])) {
+        recordFailedLoginAttempt($db, $kode, $clientIp);
         sendJsonResponse(401, [
             "success" => false,
             "message" => "Kode atau password salah."
         ]);
     }
+
+    clearLoginAttempts($db, $kode, $clientIp);
 
     /*
     |----------------------------------------------------------------------

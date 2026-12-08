@@ -49,6 +49,38 @@ GUNA FILE   : Form buat materi / tugas / kuis (frontend/pengajar/kelas-buat.html
         }, 800);
     }
 
+    const tipeMateriSelect = document.getElementById("materiTipe");
+    const kbLinkWrapper = document.getElementById("kbLinkWrapper");
+    const kbFileWrapper = document.getElementById("kbFileWrapper");
+    const kbTeksLabel = document.getElementById("kbTeksLabel");
+    const kbTeksInput = document.getElementById("materiTeks");
+
+    function syncKbMateriType() {
+        if (!tipeMateriSelect) return;
+        const t = tipeMateriSelect.value;
+        if (t === "teks") {
+            if (kbFileWrapper) kbFileWrapper.classList.add("d-none");
+            if (kbLinkWrapper) kbLinkWrapper.classList.add("d-none");
+            if (kbTeksLabel) kbTeksLabel.textContent = "Isi Teks Materi / Catatan Ringkas *";
+            if (kbTeksInput) kbTeksInput.rows = 8;
+        } else if (t === "link") {
+            if (kbFileWrapper) kbFileWrapper.classList.add("d-none");
+            if (kbLinkWrapper) kbLinkWrapper.classList.remove("d-none");
+            if (kbTeksLabel) kbTeksLabel.textContent = "Ringkasan / Deskripsi Pengantar (Opsional)";
+            if (kbTeksInput) kbTeksInput.rows = 3;
+        } else {
+            if (kbFileWrapper) kbFileWrapper.classList.remove("d-none");
+            if (kbLinkWrapper) kbLinkWrapper.classList.add("d-none");
+            if (kbTeksLabel) kbTeksLabel.textContent = "Ringkasan / Deskripsi Pengantar (Opsional)";
+            if (kbTeksInput) kbTeksInput.rows = 3;
+        }
+    }
+
+    if (tipeMateriSelect) {
+        tipeMateriSelect.addEventListener("change", syncKbMateriType);
+        syncKbMateriType();
+    }
+
     // ----- Materi -----
     async function submitMateri(event) {
         event.preventDefault();
@@ -57,15 +89,25 @@ GUNA FILE   : Form buat materi / tugas / kuis (frontend/pengajar/kelas-buat.html
         const judul = document.getElementById("materiJudul").value.trim();
         const tipe = document.getElementById("materiTipe").value;
         const link = document.getElementById("materiLink").value.trim();
+        const deskripsi = kbTeksInput ? kbTeksInput.value.trim() : "";
         const fileInput = document.getElementById("materiFile");
+        const hasFile = Boolean(fileInput && fileInput.files && fileInput.files.length > 0);
         const button = document.getElementById("createMateriButton");
 
         if (!judul) {
             PengajarCommon.showMessage(MESSAGE_ID, "Judul wajib diisi.", "error");
             return;
         }
-        if (!link && (!fileInput.files || !fileInput.files.length)) {
-            PengajarCommon.showMessage(MESSAGE_ID, "Materi harus memiliki file atau link.", "error");
+        if (tipe === "teks" && !deskripsi) {
+            PengajarCommon.showMessage(MESSAGE_ID, "Isi teks atau catatan ringkas materi wajib diisi.", "error");
+            return;
+        }
+        if (tipe === "link" && !link) {
+            PengajarCommon.showMessage(MESSAGE_ID, "Link URL materi wajib diisi.", "error");
+            return;
+        }
+        if (tipe === "file" && !hasFile) {
+            PengajarCommon.showMessage(MESSAGE_ID, "Silakan pilih berkas dokumen materi.", "error");
             return;
         }
 
@@ -73,8 +115,9 @@ GUNA FILE   : Form buat materi / tugas / kuis (frontend/pengajar/kelas-buat.html
         formData.append("id_kelas", idKelas);
         formData.append("judul", judul);
         formData.append("tipe", tipe);
-        if (link) formData.append("link", link);
-        if (fileInput.files && fileInput.files[0]) formData.append("file", fileInput.files[0]);
+        if (deskripsi) formData.append("deskripsi", deskripsi);
+        if (tipe === "link" && link) formData.append("link", link);
+        if (tipe === "file" && hasFile) formData.append("file", fileInput.files[0]);
 
         await sendMultipart(API.materiCreate, formData, button, "Simpan Materi", "Materi berhasil ditambahkan.");
     }

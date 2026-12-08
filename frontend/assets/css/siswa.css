@@ -1,4 +1,4 @@
-@import url('kelas-detail.css?v=5');
+@import url('kelas-detail.css?v=6');
 
 /* ==========================================================================
    STYLING KHUSUS MODUL SISWA (EDUSISWA LMS)
@@ -952,13 +952,23 @@
     margin-bottom: 1.5rem !important;
 }
 
-.lms-content-body {
-    padding: 1.75rem 2rem 2rem 2rem;
+.lms-content-body,
+.lms-body-area {
+    padding: 28px 32px;
     flex: 1;
 }
 
+.lms-profile-hero .lms-profile-avatar-large.lms-siswa-avatar-wrap {
+    width: 96px;
+    height: 96px;
+    background: rgba(255, 255, 255, 0.14);
+    color: #ffffff;
+    border: 2px solid rgba(255, 255, 255, 0.35);
+}
+
 @media (max-width: 768px) {
-    .lms-content-body {
+    .lms-content-body,
+    .lms-body-area {
         padding: 1.25rem 1rem 1.5rem 1rem;
     }
 }

@@ -83,6 +83,18 @@ try {
         $params[':id_tahun_ajaran'] = (int) $_GET['id_tahun_ajaran'];
     }
 
+    $rawKeyword = isset($_GET['q']) && is_string($_GET['q']) ? trim($_GET['q']) : '';
+    if (mb_strlen($rawKeyword, 'UTF-8') > 100) {
+        sendError('Kata kunci pencarian maksimal 100 karakter.', 400);
+    }
+    if ($rawKeyword !== '') {
+        $escapedKeyword = str_replace(['\\', '%', '_'], ['\\\\', '\\%', '\\_'], $rawKeyword);
+        $like = '%' . $escapedKeyword . '%';
+        $sql .= ' AND (m.judul LIKE :kw1 OR m.deskripsi LIKE :kw2)';
+        $params[':kw1'] = $like;
+        $params[':kw2'] = $like;
+    }
+
     $sql .= ' ORDER BY COALESCE(m.pertemuan, 999) ASC, m.waktu_upload ASC, m.id_materi ASC';
 
     $statement = $db->prepare($sql);

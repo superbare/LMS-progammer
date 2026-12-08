@@ -95,7 +95,7 @@ foreach ($entries as $entry) {
     $status = strtolower(trim($statusInput));
 
     if (!in_array($status, ABSENSI_STATUS_PENGAJAR, true)) {
-        sendError('Status kehadiran tidak valid. Pilih hadir, izin, atau alpa.', 400);
+        sendError('Status kehadiran tidak valid. Pilih hadir, izin, sakit, atau alpa.', 400);
     }
 
     $catatanInput = $entry['catatan'] ?? null;

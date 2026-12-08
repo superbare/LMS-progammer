@@ -20,7 +20,7 @@ GUNA FILE   : Halaman pengajar untuk mengelola tugas siswa.
     <link rel="stylesheet" href="../assets/bootstrap/css/bootstrap.min.css">
 
     <!-- Master CSS Desktop Web (Figma LMS) -->
-    <link rel="stylesheet" href="../assets/css/kelas-detail.css?v=5">
+    <link rel="stylesheet" href="../assets/css/kelas-detail.css?v=6">
 </head>
 <body>
 
@@ -121,6 +121,14 @@ GUNA FILE   : Halaman pengajar untuk mengelola tugas siswa.
                                 <span>Absensi</span>
                             </a>
                         </li>
+                        <li>
+                            <a href="report.html" class="lms-sidebar-link">
+                                <span class="lms-sidebar-icon">
+                                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" x2="18" y1="20" y2="10"/><line x1="12" x2="12" y1="20" y2="4"/><line x1="6" x2="6" y1="20" y2="14"/></svg>
+                                </span>
+                                <span>Rekap Capaian</span>
+                            </a>
+                        </li>
                     </ul>
                 </nav>
 
@@ -207,6 +215,11 @@ GUNA FILE   : Halaman pengajar untuk mengelola tugas siswa.
                             <p class="lms-card-subtitle text-muted mb-0">Pantau pengumpulan dan penilaian tugas kelas</p>
                         </div>
                         <div class="d-flex align-items-center gap-2">
+                            <div class="input-group input-group-sm" style="max-width: 280px;">
+                                <input type="text" id="searchTugasPengajar" list="suggestTugasPengajar" class="form-control" placeholder="Cari tugas / kelas..." maxlength="100" autocomplete="off">
+                                <datalist id="suggestTugasPengajar"></datalist>
+                                <button type="button" id="btnCariTugasPengajar" class="btn btn-primary fw-semibold">Cari</button>
+                            </div>
                             <label for="filterKelasTugas" class="form-label mb-0 text-muted small fw-bold">Filter:</label>
                             <select id="filterKelasTugas" class="form-select form-select-sm" style="min-width: 180px;">
                                 <option value="">Semua Kelas</option>
@@ -383,6 +396,7 @@ GUNA FILE   : Halaman pengajar untuk mengelola tugas siswa.
 
 <script src="../assets/js/api.js"></script>
     <script src="../assets/js/auth.js"></script>
+    <script src="../assets/js/hybrid-search.js"></script>
     <script src="../assets/js/pengajar-common.js"></script>
     <script src="../assets/js/pengajar-tugas.js"></script>
     <script src="../assets/js/ui-common.js"></script>

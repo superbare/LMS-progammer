@@ -18,7 +18,7 @@ GUNA FILE   : Halaman detail satu materi (pengajar). Dibuka dari card materi di
     <link rel="stylesheet" href="../assets/bootstrap/css/bootstrap.min.css">
 
     <!-- Custom CSS Master Layout Pengajar -->
-    <link rel="stylesheet" href="../assets/css/kelas-detail.css?v=5">
+    <link rel="stylesheet" href="../assets/css/kelas-detail.css?v=6">
     <link rel="stylesheet" href="../assets/css/kelas-feed.css">
 </head>
 <body data-role="pengajar">
@@ -105,6 +105,14 @@ GUNA FILE   : Halaman detail satu materi (pengajar). Dibuka dari card materi di
                                 <span>Absensi</span>
                             </a>
                         </li>
+                        <li>
+                            <a href="report.html" class="lms-sidebar-link">
+                                <span class="lms-sidebar-icon">
+                                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" x2="18" y1="20" y2="10"/><line x1="12" x2="12" y1="20" y2="4"/><line x1="6" x2="6" y1="20" y2="14"/></svg>
+                                </span>
+                                <span>Rekap Capaian</span>
+                            </a>
+                        </li>
                     </ul>
                 </nav>
 
@@ -179,8 +187,12 @@ GUNA FILE   : Halaman detail satu materi (pengajar). Dibuka dari card materi di
                         <dt class="col-sm-3 text-secondary">Kelas</dt><dd id="dKelas" class="col-sm-9 fw-semibold">-</dd>
                         <dt class="col-sm-3 text-secondary">Tipe</dt><dd id="dTipe" class="col-sm-9">-</dd>
                         <dt class="col-sm-3 text-secondary">Waktu Upload</dt><dd id="dWaktu" class="col-sm-9">-</dd>
-                        <dt class="col-sm-3 text-secondary">Materi</dt><dd id="dAksi" class="col-sm-9">-</dd>
+                        <dt class="col-sm-3 text-secondary">Lampiran / Tautan</dt><dd id="dAksi" class="col-sm-9">-</dd>
                     </dl>
+                    <div id="dKontenTeksWrap" class="mt-4 pt-3 border-top d-none">
+                        <h3 class="h6 fw-bold text-dark mb-2">Isi Teks / Catatan Materi</h3>
+                        <div id="dKontenTeks" class="p-3 rounded-3 bg-light border text-dark" style="white-space: pre-line; line-height: 1.7;"></div>
+                    </div>
                 </section>
             </main>
         </div>

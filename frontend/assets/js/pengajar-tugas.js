@@ -18,16 +18,25 @@ GUNA FILE   : Hanya fitur tugas pengajar — list, buat, tutup pengumpulan.
 
     const form = document.getElementById("createTugasForm");
     const filterSelect = document.getElementById("filterKelasTugas");
+    const searchInput = document.getElementById("searchTugasPengajar");
+    const searchBtn = document.getElementById("btnCariTugasPengajar");
     const tbody = document.getElementById("tugasTableBody");
 
     if (!form && !filterSelect && !tbody) return;
 
-    async function loadTugasList(idKelas) {
+    let currentSearchKeyword = "";
+
+    async function loadTugasList(idKelas, keyword) {
         if (!tbody) return;
         tbody.innerHTML = "<tr><td colspan=\"8\">Memuat data...</td></tr>";
 
-        let url = API.tugasList;
-        if (idKelas) url += "?id_kelas=" + encodeURIComponent(idKelas);
+        const q = typeof keyword === "string" ? keyword.trim() : currentSearchKeyword;
+        currentSearchKeyword = q;
+
+        const qs = [];
+        if (idKelas) qs.push("id_kelas=" + encodeURIComponent(idKelas));
+        if (q) qs.push("q=" + encodeURIComponent(q));
+        const url = API.tugasList + (qs.length ? ("?" + qs.join("&")) : "");
 
         try {
             const result = await apiRequest(url, { method: "GET" });
@@ -157,6 +166,10 @@ GUNA FILE   : Hanya fitur tugas pengajar — list, buat, tutup pengumpulan.
                 PengajarCommon.showMessage("tugasMessage", "Waktu mulai harus lebih awal dari deadline.", "error");
                 return;
             }
+            if (new Date(deadline) <= new Date()) {
+                PengajarCommon.showMessage("tugasMessage", "Tenggat waktu (deadline) tugas harus lebih akhir dari waktu sekarang.", "error");
+                return;
+            }
 
             const formData = new FormData();
             formData.append("id_kelas", idKelas);
@@ -193,6 +206,18 @@ GUNA FILE   : Hanya fitur tugas pengajar — list, buat, tutup pengumpulan.
                 PengajarCommon.showMessage("tugasMessage", error.message || "Gagal membuat tugas.", "error");
             } finally {
                 PengajarCommon.setButtonLoading(btn, false, "Simpan Tugas");
+            }
+        });
+    }
+
+    if (searchInput && typeof HybridSearch !== "undefined") {
+        HybridSearch.attach({
+            inputEl: searchInput,
+            datalistId: "suggestTugasPengajar",
+            buttonEl: searchBtn,
+            type: "tugas",
+            onSearch: function (keyword) {
+                loadTugasList(filterSelect ? filterSelect.value || null : null, keyword);
             }
         });
     }

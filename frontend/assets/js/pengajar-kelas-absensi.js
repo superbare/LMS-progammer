@@ -48,6 +48,7 @@ GUNA FILE   : Tab Absensi pada halaman kelas pengajar (frontend/pengajar/kelas-d
     const STATUS_OPTIONS = [
         { value: "hadir", label: "Hadir" },
         { value: "izin", label: "Izin" },
+        { value: "sakit", label: "Sakit" },
         { value: "alpa", label: "Alpa" }
     ];
 
@@ -206,7 +207,7 @@ GUNA FILE   : Tab Absensi pada halaman kelas pengajar (frontend/pengajar/kelas-d
             "<td>" + radios + statusText + "</td>" +
             "<td>" + PengajarCommon.escapeHtml(item.catatan_siswa || "-") + "</td>" +
             "<td><input type=\"text\" class=\"input-catatan-pengajar\" maxlength=\"255\" " +
-                "placeholder=\"Catatan (opsional)\" value=\"" + escapeAttr(item.catatan_pengajar || "") + "\"></td>" +
+                "placeholder=\"Alasan izin/sakit (opsional)\" value=\"" + escapeAttr(item.catatan_pengajar || "") + "\"></td>" +
             "<td>" + PengajarCommon.escapeHtml(item.waktu_absen || "-") + "</td>" +
             "</tr>"
         );
@@ -229,6 +230,7 @@ GUNA FILE   : Tab Absensi pada halaman kelas pengajar (frontend/pengajar/kelas-d
             "Siswa: " + (statistik.jumlah_siswa || 0) +
             " | Hadir: " + (statistik.hadir || 0) +
             " | Izin: " + (statistik.izin || 0) +
+            " | Sakit: " + (statistik.sakit || 0) +
             " | Alpa: " + (statistik.alpa || 0) +
             " | Belum diisi: " + (statistik.belum_absen || 0);
 

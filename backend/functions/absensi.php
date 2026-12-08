@@ -30,8 +30,8 @@ GUNA FILE   : Helper absensi.
 */
 
 const ABSENSI_MODE = ['siswa', 'manual'];
-const ABSENSI_STATUS_SISWA = ['hadir', 'izin'];
-const ABSENSI_STATUS_PENGAJAR = ['hadir', 'izin', 'alpa'];
+const ABSENSI_STATUS_SISWA = ['hadir', 'izin', 'sakit'];
+const ABSENSI_STATUS_PENGAJAR = ['hadir', 'izin', 'sakit', 'alpa'];
 const ABSENSI_CATATAN_MAKS = 255;
 
 function closeExpiredAbsensi(PDO $db, ?int $idKelas = null): void

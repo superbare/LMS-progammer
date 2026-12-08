@@ -71,7 +71,7 @@ try {
     $sql = 'SELECT a.id_absensi, a.id_kelas, k.nama_kelas, k.id_tahun_ajaran, ta.nama_tahun_ajaran, k.semester,
                    a.tanggal, a.waktu_buka, a.waktu_tutup, a.status, a.mode,
                    (a.waktu_buka > NOW()) AS belum_dimulai,
-                   kh.status AS status_kehadiran, kh.waktu_absen, kh.catatan_siswa
+                   kh.status AS status_kehadiran, kh.waktu_absen, kh.catatan_siswa, kh.catatan_pengajar
               FROM absensi a
              INNER JOIN kelas k ON k.id_kelas = a.id_kelas
               LEFT JOIN tahun_ajaran ta ON ta.id_tahun_ajaran = k.id_tahun_ajaran
@@ -116,6 +116,7 @@ try {
             'status_kehadiran'  => $row['status_kehadiran'],
             'waktu_absen'       => $row['waktu_absen'],
             'catatan_siswa'     => $row['catatan_siswa'],
+            'catatan_pengajar'  => $row['catatan_pengajar'],
         ];
     }
 

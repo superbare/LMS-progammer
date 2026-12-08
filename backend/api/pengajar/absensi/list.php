@@ -33,72 +33,94 @@ initApi('GET');
 $session = requireRole('pengajar');
 $idPengajar = (int) $session['id'];
 
-// Validasi id_kelas: wajib berupa bilangan bulat positif.
+// Validasi id_kelas: opsional (bila kosong -> tampilkan semua kelas yang diampu pengajar).
 $rawIdKelas = $_GET['id_kelas'] ?? '';
+$idKelas = null;
 
-if (!is_string($rawIdKelas) || !ctype_digit($rawIdKelas) || (int) $rawIdKelas < 1) {
-    sendError('ID kelas tidak valid.', 400);
+if ($rawIdKelas !== '' && $rawIdKelas !== null) {
+    if (!is_string($rawIdKelas) || !ctype_digit($rawIdKelas) || (int) $rawIdKelas < 1) {
+        sendError('ID kelas tidak valid.', 400);
+    }
+    $idKelas = (int) $rawIdKelas;
 }
-
-$idKelas = (int) $rawIdKelas;
 
 $database = new Database();
 $db = $database->getConnection();
 
 try {
-    // Pastikan pengajar memang mengajar di kelas ini.
-    $checkStatement = $db->prepare(
-        'SELECT id_kelas_pengajar FROM kelas_pengajar
-         WHERE id_kelas = :id_kelas AND id_pengajar = :id_pengajar
-         LIMIT 1'
-    );
-    $checkStatement->execute([
-        ':id_kelas' => $idKelas,
-        ':id_pengajar' => $idPengajar,
-    ]);
+    $studentCount = 0;
 
-    if (!$checkStatement->fetch()) {
-        sendError('Anda tidak mengajar di kelas ini.', 403);
+    if ($idKelas !== null) {
+        // Pastikan pengajar memang mengajar di kelas ini.
+        $checkStatement = $db->prepare(
+            'SELECT id_kelas_pengajar FROM kelas_pengajar
+             WHERE id_kelas = :id_kelas AND id_pengajar = :id_pengajar
+             LIMIT 1'
+        );
+        $checkStatement->execute([
+            ':id_kelas' => $idKelas,
+            ':id_pengajar' => $idPengajar,
+        ]);
+
+        if (!$checkStatement->fetch()) {
+            sendError('Anda tidak mengajar di kelas ini.', 403);
+        }
+
+        closeExpiredAbsensi($db, $idKelas);
+
+        $studentStatement = $db->prepare(
+            'SELECT COUNT(*) FROM kelas_siswa WHERE id_kelas = :id_kelas'
+        );
+        $studentStatement->execute([':id_kelas' => $idKelas]);
+        $studentCount = (int) $studentStatement->fetchColumn();
+    } else {
+        closeExpiredAbsensi($db);
     }
 
-    // Sesi yang sudah lewat waktu_tutup otomatis menjadi 'tertutup'.
-    closeExpiredAbsensi($db, $idKelas);
+    $sql = "SELECT a.id_absensi, a.id_kelas, k.nama_kelas, a.tanggal, a.waktu_buka, a.waktu_tutup, a.status, a.mode,
+                   (a.waktu_buka > NOW()) AS belum_dimulai,
+                   (SELECT COUNT(*) FROM kelas_siswa ks WHERE ks.id_kelas = a.id_kelas) AS jumlah_siswa_kelas,
+                   (SELECT COUNT(*)
+                      FROM kehadiran kh
+                     WHERE kh.id_absensi = a.id_absensi
+                       AND kh.status = 'hadir') AS jumlah_hadir,
+                   (SELECT COUNT(*)
+                      FROM kehadiran kh
+                     WHERE kh.id_absensi = a.id_absensi
+                       AND kh.status = 'izin') AS jumlah_izin,
+                   (SELECT COUNT(*)
+                      FROM kehadiran kh
+                     WHERE kh.id_absensi = a.id_absensi
+                       AND kh.status = 'sakit') AS jumlah_sakit,
+                   (SELECT COUNT(*)
+                      FROM kehadiran kh
+                     WHERE kh.id_absensi = a.id_absensi
+                       AND kh.status = 'alpa') AS jumlah_alpa
+              FROM absensi a
+              INNER JOIN kelas k ON k.id_kelas = a.id_kelas
+              INNER JOIN kelas_pengajar kp ON kp.id_kelas = a.id_kelas AND kp.id_pengajar = :id_pengajar_kp
+             WHERE a.id_pengajar = :id_pengajar";
 
-    $studentStatement = $db->prepare(
-        'SELECT COUNT(*) FROM kelas_siswa WHERE id_kelas = :id_kelas'
-    );
-    $studentStatement->execute([':id_kelas' => $idKelas]);
-    $studentCount = (int) $studentStatement->fetchColumn();
-
-    $sessionStatement = $db->prepare(
-        "SELECT a.id_absensi, a.tanggal, a.waktu_buka, a.waktu_tutup, a.status, a.mode,
-                (a.waktu_buka > NOW()) AS belum_dimulai,
-                (SELECT COUNT(*)
-                   FROM kehadiran kh
-                  WHERE kh.id_absensi = a.id_absensi
-                    AND kh.status = 'hadir') AS jumlah_hadir,
-                (SELECT COUNT(*)
-                   FROM kehadiran kh
-                  WHERE kh.id_absensi = a.id_absensi
-                    AND kh.status = 'izin') AS jumlah_izin,
-                (SELECT COUNT(*)
-                   FROM kehadiran kh
-                  WHERE kh.id_absensi = a.id_absensi
-                    AND kh.status = 'alpa') AS jumlah_alpa
-           FROM absensi a
-          WHERE a.id_kelas = :id_kelas
-            AND a.id_pengajar = :id_pengajar
-          ORDER BY a.tanggal DESC, a.id_absensi DESC"
-    );
-    $sessionStatement->execute([
-        ':id_kelas' => $idKelas,
+    $params = [
+        ':id_pengajar_kp' => $idPengajar,
         ':id_pengajar' => $idPengajar,
-    ]);
+    ];
+    if ($idKelas !== null) {
+        $sql .= ' AND a.id_kelas = :id_kelas';
+        $params[':id_kelas'] = $idKelas;
+    }
+    $sql .= ' ORDER BY a.tanggal DESC, a.id_absensi DESC';
+
+    $sessionStatement = $db->prepare($sql);
+    $sessionStatement->execute($params);
 
     $sessions = [];
     foreach ($sessionStatement->fetchAll(PDO::FETCH_ASSOC) as $row) {
         $sessions[] = [
             'id_absensi' => (int) $row['id_absensi'],
+            'id_kelas' => (int) $row['id_kelas'],
+            'nama_kelas' => $row['nama_kelas'],
+            'jumlah_siswa_kelas' => (int) $row['jumlah_siswa_kelas'],
             'tanggal' => $row['tanggal'],
             'waktu_buka' => $row['waktu_buka'],
             'waktu_tutup' => $row['waktu_tutup'],
@@ -106,6 +128,7 @@ try {
             'mode' => $row['mode'],
             'jumlah_hadir' => (int) $row['jumlah_hadir'],
             'jumlah_izin' => (int) $row['jumlah_izin'],
+            'jumlah_sakit' => (int) $row['jumlah_sakit'],
             'jumlah_alpa' => (int) $row['jumlah_alpa'],
             'belum_dimulai' => (int) $row['belum_dimulai'] === 1,
         ];

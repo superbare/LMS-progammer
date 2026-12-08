@@ -1,5 +1,6 @@
 
 <?php
+date_default_timezone_set('Asia/Jakarta');
 // jangan ubah username dan password database !!!!!!!!!
 // Class Database berfungsi untuk mengatur dan menangani
 // koneksi antara aplikasi LMS dengan database MySQL.

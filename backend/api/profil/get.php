@@ -46,6 +46,7 @@ try {
     }
 
     sendSuccess('Data profil berhasil diambil.', [
+        'id' => $idPengguna,
         'nama' => $user['nama'],
         'kode' => $user['kode'],
         'role' => $role,

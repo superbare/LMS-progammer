@@ -32,12 +32,18 @@ const SiswaCommon = (function () {
     async function hydrateUserAndNotifications(cachedUser) {
         if (typeof apiRequest !== "function") return;
 
-        // 1. Sinkronkan profil asli dari database (nama, email, kode)
+        // 1. Sinkronkan profil asli dari session PHP database (id, nama, email, kode, role)
         try {
             const res = await apiRequest("../../backend/api/profil/get.php", { method: "GET" });
             if (res && res.data) {
+                if (res.data.role && res.data.role !== "siswa") {
+                    logout();
+                    return;
+                }
                 const updated = {
                     ...cachedUser,
+                    id: res.data.id || cachedUser.id,
+                    role: "siswa",
                     nama: res.data.nama || cachedUser.nama,
                     email: res.data.email || null,
                     kode: res.data.kode || cachedUser.kode || null
@@ -50,7 +56,7 @@ const SiswaCommon = (function () {
                 applyUserProfileToChrome(updated);
             }
         } catch (err) {
-            // abaikan jika sedang di halaman non-sesi
+            // ditangani apiRequest jika 401
         }
 
         // 2. Tahun Ajaran Aktif di Topbar
@@ -147,12 +153,15 @@ const SiswaCommon = (function () {
         const el = document.getElementById(elementId);
         if (!el) return;
         el.hidden = false;
+        el.classList.remove("d-none", "alert-success", "alert-danger");
         el.textContent = text;
         if (type === "success") {
+            el.classList.add("alert-success");
             el.style.background = "#e8f8e8";
             el.style.borderColor = "#2e7d32";
             el.style.color = "#1b5e20";
         } else {
+            el.classList.add("alert-danger");
             el.style.background = "#fdecea";
             el.style.borderColor = "#c62828";
             el.style.color = "#b71c1c";
@@ -163,6 +172,9 @@ const SiswaCommon = (function () {
         const el = document.getElementById(elementId);
         if (!el) return;
         el.hidden = true;
+        if (el.classList.contains("alert")) {
+            el.classList.add("d-none");
+        }
         el.textContent = "";
     }
 

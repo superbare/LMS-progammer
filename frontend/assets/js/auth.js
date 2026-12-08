@@ -24,6 +24,7 @@ GUNA FILE   :
 
     function showMessage(text, type) {
         messageEl.hidden = false;
+        messageEl.classList.remove("d-none");
         messageEl.textContent = text;
 
         if (type === "success") {
@@ -126,16 +127,15 @@ GUNA FILE   :
             const role = result.session ? result.session.role : null;
 
             if (result.success && role) {
-                sessionStorage.setItem(
-                    "lms_user",
-                    JSON.stringify({
-                        id: result.session.id,
-                        role: role,
-                        nama: result.session.nama,
-                        email: result.session.email || null,
-                        kode: result.session.kode || null
-                    })
-                );
+                const userObj = JSON.stringify({
+                    id: result.session.id,
+                    role: role,
+                    nama: result.session.nama,
+                    email: result.session.email || null,
+                    kode: result.session.kode || null
+                });
+                sessionStorage.setItem("lms_user", userObj);
+                try { localStorage.setItem("lms_user", userObj); } catch (e) {}
 
                 showMessage(
                     result.message || "Login berhasil. Mengalihkan...",
@@ -175,7 +175,10 @@ GUNA FILE   :
 
 function getCurrentUser() {
     try {
-        const raw = sessionStorage.getItem("lms_user");
+        const raw = sessionStorage.getItem("lms_user") || localStorage.getItem("lms_user");
+        if (raw && !sessionStorage.getItem("lms_user")) {
+            sessionStorage.setItem("lms_user", raw);
+        }
         return raw ? JSON.parse(raw) : null;
     } catch (e) {
         return null;
@@ -200,5 +203,22 @@ function requireAuth(expectedRole) {
 
 function logout() {
     sessionStorage.removeItem("lms_user");
-    window.location.href = "../login.html";
+    try { localStorage.removeItem("lms_user"); } catch (e) {}
+    const logoutUrl = (typeof API_BASE_URL === "string" && API_BASE_URL !== "")
+        ? (API_BASE_URL + "/backend/api/auth/logout.php")
+        : "../../backend/api/auth/logout.php";
+    const targetLogin = (window.location.pathname.indexOf("/admin/") !== -1 ||
+        window.location.pathname.indexOf("/pengajar/") !== -1 ||
+        window.location.pathname.indexOf("/siswa/") !== -1)
+        ? "../login.html"
+        : "login.html";
+
+    fetch(logoutUrl, {
+        method: "POST",
+        credentials: "include"
+    }).catch(function () {
+        // tetap arahkan ke halaman login meski jaringan terputus
+    }).finally(function () {
+        window.location.href = targetLogin;
+    });
 }

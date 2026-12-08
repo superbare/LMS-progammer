@@ -78,6 +78,8 @@ try {
             k.nama_kelas,
             m.id_pengajar,
             m.judul,
+            m.deskripsi,
+            m.pertemuan,
             m.tipe,
             m.file,
             m.link,

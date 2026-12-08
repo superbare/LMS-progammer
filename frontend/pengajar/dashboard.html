@@ -20,9 +20,9 @@ GUNA FILE   : Halaman utama setelah pengajar login.
     <link rel="stylesheet" href="../assets/bootstrap/css/bootstrap.min.css">
 
     <!-- Master CSS Desktop Web (Figma LMS) -->
-    <link rel="stylesheet" href="../assets/css/kelas-detail.css?v=5">
+    <link rel="stylesheet" href="../assets/css/kelas-detail.css?v=6">
 </head>
-<body>
+<body data-role="pengajar">
 
     <div class="lms-app-wrapper">
 
@@ -122,6 +122,14 @@ GUNA FILE   : Halaman utama setelah pengajar login.
                                 <span>Absensi</span>
                             </a>
                         </li>
+                        <li>
+                            <a href="report.html" class="lms-sidebar-link">
+                                <span class="lms-sidebar-icon">
+                                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" x2="18" y1="20" y2="10"/><line x1="12" x2="12" y1="20" y2="4"/><line x1="6" x2="6" y1="20" y2="14"/></svg>
+                                </span>
+                                <span>Rekap Capaian</span>
+                            </a>
+                        </li>
                     </ul>
                 </nav>
 
@@ -212,27 +220,58 @@ GUNA FILE   : Halaman utama setelah pengajar login.
                     </div>
                 </div>
 
-                <!-- 4 Stat Cards Ringkasan Pengajar (Figma Soft Style) -->
-                <div class="lms-stats-grid">
-                    <div class="lms-stat-card-soft">
-                        <div class="lms-stat-title">Kelas Diampu</div>
-                        <div class="lms-stat-number">&bull;&bull;</div>
-                        <p class="lms-stat-desc">Daftar kelas aktif di bawah</p>
+                <!-- 4 Stat Cards Ringkasan Pengajar (Selaras dengan Dashboard Admin & Siswa) -->
+                <div class="lms-stats-grid mb-4">
+                    <div class="lms-stat-card-vibrant lms-stat-card-blue">
+                        <div class="lms-stat-vibrant-icon">
+                            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1-2.5-2.5Z"/>
+                                <path d="M6 6h10"/>
+                            </svg>
+                        </div>
+                        <div class="lms-stat-vibrant-info">
+                            <span class="lms-stat-number-large text-white" id="statPengajarKelas">—</span>
+                            <p class="label mb-0">Kelas Diampu</p>
+                        </div>
                     </div>
-                    <div class="lms-stat-card-soft">
-                        <div class="lms-stat-title">Perlu Dinilai</div>
-                        <div class="lms-stat-number">21</div>
-                        <p class="lms-stat-desc">Pengumpulan tugas siswa</p>
+
+                    <div class="lms-stat-card-vibrant lms-stat-card-green">
+                        <div class="lms-stat-vibrant-icon">
+                            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M14.5 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7.5L14.5 2z"/>
+                                <polyline points="14 2 14 8 20 8"/>
+                            </svg>
+                        </div>
+                        <div class="lms-stat-vibrant-info">
+                            <span class="lms-stat-number-large text-white" id="statPengajarMateri">—</span>
+                            <p class="label mb-0">Materi Diunggah</p>
+                        </div>
                     </div>
-                    <div class="lms-stat-card-soft">
-                        <div class="lms-stat-title">Kuis Berlangsung</div>
-                        <div class="lms-stat-number">2</div>
-                        <p class="lms-stat-desc">Status kuis aktif</p>
+
+                    <div class="lms-stat-card-vibrant lms-stat-card-purple">
+                        <div class="lms-stat-vibrant-icon">
+                            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <rect width="18" height="18" x="3" y="3" rx="2"/>
+                                <path d="m9 12 2 2 4-4"/>
+                            </svg>
+                        </div>
+                        <div class="lms-stat-vibrant-info">
+                            <span class="lms-stat-number-large text-white" id="statPengajarKuis">—</span>
+                            <p class="label mb-0">Kuis Terbit</p>
+                        </div>
                     </div>
-                    <div class="lms-stat-card-soft">
-                        <div class="lms-stat-title">Sesi Absensi Aktif</div>
-                        <div class="lms-stat-number">1</div>
-                        <p class="lms-stat-desc">Presensi kehadiran hari ini</p>
+
+                    <div class="lms-stat-card-vibrant lms-stat-card-gold">
+                        <div class="lms-stat-vibrant-icon">
+                            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <path d="m9 12 2 2 4-4"/>
+                                <rect width="18" height="18" x="3" y="4" rx="2"/>
+                            </svg>
+                        </div>
+                        <div class="lms-stat-vibrant-info">
+                            <span class="lms-stat-number-large text-white" id="statPengajarAbsensi">—</span>
+                            <p class="label mb-0">Sesi Absensi Aktif</p>
+                        </div>
                     </div>
                 </div>
 

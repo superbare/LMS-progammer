@@ -21,7 +21,11 @@ $classId = filter_var(
     ['options' => ['min_range' => 1]]
 );
 $title = is_string($_POST['judul'] ?? null) ? trim($_POST['judul']) : '';
-$type = is_string($_POST['tipe'] ?? null) ? trim($_POST['tipe']) : '';
+$type = is_string($_POST['tipe'] ?? null) ? strtolower(trim($_POST['tipe'])) : '';
+$deskripsiInput = $_POST['deskripsi'] ?? null;
+$deskripsi = ($deskripsiInput === null || !is_string($deskripsiInput))
+    ? null
+    : (trim($deskripsiInput) === '' ? null : trim($deskripsiInput));
 $linkInput = $_POST['link'] ?? null;
 $link = $linkInput === null || $linkInput === ''
     ? null
@@ -51,28 +55,39 @@ if ($classId !== false && $title !== '' && $type !== '' && $link !== false) {
             ['pdf', 'doc', 'docx', 'ppt', 'pptx', 'xls', 'xlsx', 'zip', 'jpg', 'jpeg', 'png', 'gif', 'mp4']
         );
 
-        if (empty($namaFile) && empty($link)) {
+        if ($type === 'teks') {
+            if ($deskripsi === null || $deskripsi === '') {
+                http_response_code(400);
+                echo json_encode(["success" => false, "message" => "Isi teks atau catatan ringkas materi wajib diisi."]);
+                exit;
+            }
+        } elseif (empty($namaFile) && empty($link)) {
             http_response_code(400);
-            echo json_encode(["success" => false, "message" => "Materi harus memiliki file atau link."]);
+            echo json_encode(["success" => false, "message" => "Materi bertipe file/tautan harus memiliki file unggahan atau link URL."]);
             exit;
         }
 
-        $query = "INSERT INTO materi (id_kelas, id_pengajar, judul, tipe, file, link, waktu_upload) 
-                  VALUES (:id_kelas, :id_pengajar, :judul, :tipe, :file, :link, NOW())";
+        $query = "INSERT INTO materi (id_kelas, id_pengajar, judul, deskripsi, tipe, file, link, waktu_upload) 
+                  VALUES (:id_kelas, :id_pengajar, :judul, :deskripsi, :tipe, :file, :link, NOW())";
         
-            $stmt = $db->prepare($query);
-    $executed = $stmt->execute([
-        ":id_kelas" => $classId,
-        ":id_pengajar" => $session['id'],
-        ":judul" => $title,
-        ":tipe" => $type,
-        ":file" => $namaFile,
-        ":link" => $link === '' ? null : $link
-    ]);
+        $stmt = $db->prepare($query);
+        $executed = $stmt->execute([
+            ":id_kelas" => $classId,
+            ":id_pengajar" => $session['id'],
+            ":judul" => $title,
+            ":deskripsi" => $deskripsi,
+            ":tipe" => $type,
+            ":file" => $namaFile,
+            ":link" => $link === '' ? null : $link
+        ]);
 
         if ($executed) {
             http_response_code(201);
-            echo json_encode(["success" => true, "message" => "Materi berhasil ditambahkan."]);
+            echo json_encode([
+                "success" => true,
+                "message" => "Materi berhasil ditambahkan.",
+                "data" => ["id_materi" => (int) $db->lastInsertId()]
+            ]);
         } else {
             http_response_code(503);
             echo json_encode(["success" => false, "message" => "Gagal menambahkan materi."]);

@@ -1,11 +1,10 @@
 <!--
 ================================================================================
 LOKASI FILE : frontend/admin/anggota-kelas.html
-GUNA FILE   : Halaman admin kelola penugasan (Pengajar & Siswa ke Kelas).
-              Desain Master Layout Desktop Web sesuai Figma (Data Penugasan & Tambah Penugasan).
-              - Layer 5: Tabel Data Penugasan (Search Bar, Filter Pengajar & Kelas, Tombol + Tambah)
-              - Layer 6: Form Tambah Penugasan (Banner info, Pilih Kelas, Pengajar, Siswa)
-              - Layer 7: Modal Konfirmasi Logout Admin
+GUNA FILE   : Halaman Admin Data Penugasan Pengajar ke Kelas & Mata Pelajaran.
+              - Layer 5: Tabel Data Penugasan Aktif (Hybrid Search + Filter Pengajar & Kelas)
+              - Layer 6: Form Tambah Penugasan Guru (Pilih Pengajar, Pilih Kelas/Rombel
+                         dan Pilih Mata Pelajaran DIPISAH) + Daftar Penugasan Guru Baru
 ================================================================================
 -->
 <!DOCTYPE html>
@@ -14,15 +13,15 @@ GUNA FILE   : Halaman admin kelola penugasan (Pengajar & Siswa ke Kelas).
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="robots" content="noindex, nofollow">
-    <title>Data Penugasan - Admin LMS</title>
+    <title>Data Penugasan Guru - Admin LMS</title>
 
     <!-- Bootstrap 5 CSS Lokal -->
     <link rel="stylesheet" href="../assets/bootstrap/css/bootstrap.min.css">
 
     <!-- Master CSS Desktop Web (Figma LMS) -->
-    <link rel="stylesheet" href="../assets/css/kelas-detail.css?v=5">
+    <link rel="stylesheet" href="../assets/css/kelas-detail.css?v=6">
 </head>
-<body>
+<body data-role="admin">
 
     <div class="lms-app-wrapper">
 
@@ -31,7 +30,6 @@ GUNA FILE   : Halaman admin kelola penugasan (Pengajar & Siswa ke Kelas).
             <div class="lms-sidebar-stars"></div>
             <div class="lms-sidebar-inner">
 
-                <!-- Profil Admin di Sidebar -->
                 <a href="profil.html" class="lms-sidebar-user">
                     <div class="lms-sidebar-avatar">
                         <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
@@ -45,7 +43,6 @@ GUNA FILE   : Halaman admin kelola penugasan (Pengajar & Siswa ke Kelas).
                     </div>
                 </a>
 
-                <!-- Navigasi Menu Admin -->
                 <nav>
                     <ul class="lms-sidebar-nav">
                         <li>
@@ -114,7 +111,6 @@ GUNA FILE   : Halaman admin kelola penugasan (Pengajar & Siswa ke Kelas).
                     </ul>
                 </nav>
 
-                <!-- Tombol Logout di Bawah Sidebar (Memicu Modal Konfirmasi) -->
                 <div class="lms-sidebar-footer">
                     <button type="button" class="lms-logout-btn" id="openLogoutModal">
                         <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
@@ -124,7 +120,6 @@ GUNA FILE   : Halaman admin kelola penugasan (Pengajar & Siswa ke Kelas).
                         </svg>
                         <span>Keluar</span>
                     </button>
-                    <!-- Tombol logout asli yang diikat oleh admin.js -->
                     <button type="button" id="logoutButton" class="d-none">Keluar</button>
                 </div>
 
@@ -134,7 +129,6 @@ GUNA FILE   : Halaman admin kelola penugasan (Pengajar & Siswa ke Kelas).
         <!-- ================= 2. AREA KONTEN (Topbar + Main) ================= -->
         <div class="lms-main-content">
 
-            <!-- Topbar Navigasi -->
             <header class="lms-topbar">
                 <div class="lms-topbar-left">
                     <button class="lms-menu-toggle" id="menuToggle" aria-label="Toggle menu">
@@ -144,10 +138,10 @@ GUNA FILE   : Halaman admin kelola penugasan (Pengajar & Siswa ke Kelas).
                             <line x1="4" x2="20" y1="18" y2="18"/>
                         </svg>
                     </button>
-                    <span class="lms-topbar-meta">Data Penugasan Kelas &bull; Portal Administrator LMS</span>
+                    <span class="lms-topbar-meta">Penugasan Guru &amp; Mata Pelajaran &bull; Portal Administrator LMS</span>
                 </div>
 
-                                <div class="lms-topbar-right">
+                <div class="lms-topbar-right">
                     <div class="dropdown lms-topbar-dropdown">
                         <button class="lms-topbar-btn position-relative" type="button" id="notifDropdown" data-bs-toggle="dropdown" aria-expanded="false" title="Notifikasi">
                             <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
@@ -180,29 +174,29 @@ GUNA FILE   : Halaman admin kelola penugasan (Pengajar & Siswa ke Kelas).
             <main class="lms-body-area">
 
                 <!-- Kotak Pesan Notifikasi -->
-                <div id="assignPengajarMessage" class="message" role="alert" aria-live="polite" hidden></div>
-                <div id="assignSiswaMessage" class="message" role="alert" aria-live="polite" hidden></div>
+                <div id="assignPengajarMessage" class="alert d-none mb-3" role="alert" aria-live="polite"></div>
 
-                <!-- ================= LAYER 5: DATA PENUGASAN (Tabel) ================= -->
+                <!-- ================= LAYER 5: DATA PENUGASAN GURU (Tabel Utama) ================= -->
                 <section id="viewDataPenugasan">
                     <div class="d-flex align-items-center justify-content-between flex-wrap gap-2 mb-3">
                         <div>
-                            <h1 class="lms-greeting-title">Data Penugasan</h1>
-                            <p class="lms-greeting-subtitle">Atur Pengajar, Mata Pelajaran, dan Kelas yang Diajar</p>
+                            <h1 class="lms-greeting-title">Data Penugasan Guru</h1>
+                            <p class="lms-greeting-subtitle">Kelola penempatan pengajar berdasarkan Kelas (Rombel) dan Mata Pelajaran yang diampu</p>
                         </div>
                         <button type="button" class="btn btn-primary fw-bold" id="btnBukaTambahPenugasan" style="background:#1668e3; border-radius:10px; padding:10px 20px;">
-                            + Tambah Penugasan
+                            + Tambah Penugasan Guru
                         </button>
                     </div>
 
-                    <!-- Filter Bar Sesuai Figma -->
+                    <!-- Filter Bar Hybrid Search -->
                     <div class="lms-filter-bar">
                         <div class="lms-search-input-group">
                             <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#64748b" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                                 <circle cx="11" cy="11" r="8"/>
                                 <line x1="21" y1="21" x2="16.65" y2="16.65"/>
                             </svg>
-                            <input type="text" id="cariPenugasanInput" placeholder="cari pengajar atau kelas...">
+                            <input type="text" id="cariPenugasanInput" list="suggestPenugasanList" placeholder="Cari nama pengajar, mata pelajaran, atau kelas...">
+                            <datalist id="suggestPenugasanList"></datalist>
                         </div>
                         <select class="lms-filter-select" id="filterPengajarPenugasan">
                             <option value="">Semua Pengajar</option>
@@ -219,67 +213,28 @@ GUNA FILE   : Halaman admin kelola penugasan (Pengajar & Siswa ke Kelas).
                         </button>
                     </div>
 
-                    <!-- Tabel Ringkasan Penugasan -->
+                    <!-- Tabel Daftar Penugasan Aktif -->
                     <div class="lms-card">
-                        <div class="lms-card-header">
-                            <h2 class="lms-card-title">Daftar Penugasan Aktif</h2>
+                        <div class="lms-card-header d-flex justify-content-between align-items-center flex-wrap gap-2">
+                            <h2 class="lms-card-title mb-0">Daftar Penugasan Guru Aktif</h2>
+                            <span class="badge bg-primary-subtle text-primary border border-primary-subtle" id="totalPenugasanBadge">0 Penugasan</span>
                         </div>
                         <div class="lms-card-body p-0">
                             <div class="lms-table-wrapper">
                                 <table class="lms-table">
                                     <thead>
                                         <tr>
-                                            <th style="width: 60px;">No</th>
+                                            <th style="width: 56px;">No</th>
                                             <th>Nama Pengajar</th>
                                             <th>Mata Pelajaran</th>
                                             <th>Kelas yang Diajar</th>
-                                            <th style="width: 120px;">Aksi</th>
+                                            <th>Periode Akademik</th>
+                                            <th style="width: 110px; text-align: center;">Aksi</th>
                                         </tr>
                                     </thead>
                                     <tbody id="penugasanTableBody">
                                         <tr>
-                                            <td>1</td>
-                                            <td><strong>Sutrisno, S.Pd.</strong></td>
-                                            <td>Matematika</td>
-                                            <td>X MIPA 1, X MIPA 2</td>
-                                            <td>
-                                                <div class="lms-actions-cell">
-                                                    <button type="button" class="lms-action-icon-btn lms-btn-edit" title="Edit">
-                                                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                                                            <path d="M12 20h9"/>
-                                                            <path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"/>
-                                                        </svg>
-                                                    </button>
-                                                    <button type="button" class="lms-action-icon-btn lms-btn-delete" title="Hapus">
-                                                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                                                            <polyline points="3 6 5 6 21 6"/>
-                                                            <path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/>
-                                                        </svg>
-                                                    </button>
-                                                </div>
-                                            </td>
-                                        </tr>
-                                        <tr>
-                                            <td>2</td>
-                                            <td><strong>Rina Susanti, S.Pd.</strong></td>
-                                            <td>Fisika</td>
-                                            <td>XI MIPA 3</td>
-                                            <td>
-                                                <div class="lms-actions-cell">
-                                                    <button type="button" class="lms-action-icon-btn lms-btn-edit" title="Edit">
-                                                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                                                            <path d="M12 20h9"/>
-                                                            <path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"/>
-                                                        </svg>
-                                                    </button>
-                                                    <button type="button" class="lms-action-icon-btn lms-btn-delete" title="Hapus">
-                                                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                                                            <polyline points="3 6 5 6 21 6"/>
-                                                            <path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/>
-                                                        </svg>
-                                                    </button>
-                                                </div>
-                                            </td>
+                                            <td colspan="6" class="text-center py-4 text-muted">Memuat daftar penugasan guru...</td>
                                         </tr>
                                     </tbody>
                                 </table>
@@ -288,78 +243,115 @@ GUNA FILE   : Halaman admin kelola penugasan (Pengajar & Siswa ke Kelas).
                     </div>
                 </section>
 
-                <!-- ================= LAYER 6: TAMBAH PENUGASAN (Form) ================= -->
+                <!-- ================= LAYER 6: TAMBAH PENUGASAN GURU + LIST PENUGASAN BARU ================= -->
                 <section id="viewTambahPenugasan" class="d-none">
-                    <div class="mb-3">
-                        <h1 class="lms-greeting-title">Tambah Penugasan</h1>
-                        <p class="lms-greeting-subtitle">Atur Pengajar, Mata Pelajaran, dan Kelas yang diajar</p>
+                    <div class="d-flex justify-content-between align-items-center flex-wrap gap-2 mb-3">
+                        <div>
+                            <h1 class="lms-greeting-title">Tambah Penugasan Guru</h1>
+                            <p class="lms-greeting-subtitle">Tugaskan guru baru maupun guru aktif pada Kelas dan Mata Pelajaran secara terpisah</p>
+                        </div>
+                        <button type="button" class="btn btn-outline-secondary fw-semibold px-3 py-2" id="btnBatalPenugasan" style="border-radius: 8px;">
+                            &larr; Kembali ke Daftar Penugasan
+                        </button>
                     </div>
 
-                    <div class="lms-form-container">
-                        <!-- Banner Info Sesuai Figma -->
-                        <div class="lms-info-banner">
-                            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                                <circle cx="12" cy="12" r="10"/>
-                                <line x1="12" y1="16" x2="12" y2="12"/>
-                                <line x1="12" y1="8" x2="12.01" y2="8"/>
-                            </svg>
-                            <span>Penugasan mengajar akan memberikan hak akses guru untuk mengelola materi, absensi, dan penilaian pada kelas yang dipilih.</span>
+                    <!-- Card 1: Form Penugasan Pengajar (Pilih Kelas & Mata Pelajaran Terpisah) -->
+                    <section class="lms-data-card mb-4">
+                        <div class="lms-card-header">
+                            <h2 class="lms-card-title mb-1">Form Penugasan Pengajar ke Kelas &amp; Mata Pelajaran</h2>
+                            <p class="lms-card-subtitle text-muted mb-0">Penugasan akan langsung memberikan hak akses kepada pengajar untuk mengelola materi, tugas, kuis, dan absensi kelas tersebut</p>
                         </div>
 
-                        <!-- 1. Form Penugasan Pengajar ke Kelas -->
-                        <div class="card p-3 mb-4 bg-light border-0">
-                            <h4 class="fs-6 fw-bold text-dark mb-3">1. Penugasan Pengajar ke Kelas</h4>
+                        <div class="p-3 p-md-4">
                             <form id="assignPengajarForm" novalidate>
-                                <div class="row g-3">
-                                    <div class="col-md-6 form-field">
-                                        <label for="idKelas">Pilih Kelas</label>
-                                        <select id="idKelas" required>
-                                            <option value="">-- Memuat daftar kelas --</option>
-                                        </select>
+                                <div class="row g-3 mb-3">
+                                    <div class="col-md-4">
+                                        <div class="form-field mb-0">
+                                            <label for="idPengajar" class="form-label fw-bold">Pilih Pengajar <span class="text-danger">*</span></label>
+                                            <select id="idPengajar" required class="form-select">
+                                                <option value="">-- Memuat daftar pengajar --</option>
+                                            </select>
+                                        </div>
                                     </div>
 
-                                    <div class="col-md-6 form-field">
-                                        <label for="idPengajar">Pilih Pengajar</label>
-                                        <select id="idPengajar" required>
-                                            <option value="">-- Memuat daftar pengajar --</option>
-                                        </select>
+                                    <div class="col-md-4">
+                                        <div class="form-field mb-0">
+                                            <label for="selectRombelPenugasan" class="form-label fw-bold">Pilih Kelas (Rombel) <span class="text-danger">*</span></label>
+                                            <select id="selectRombelPenugasan" required class="form-select">
+                                                <option value="">-- Pilih Kelas --</option>
+                                            </select>
+                                        </div>
+                                    </div>
+
+                                    <div class="col-md-4">
+                                        <div class="form-field mb-0">
+                                            <label for="selectMapelPenugasan" class="form-label fw-bold">Pilih Mata Pelajaran <span class="text-danger">*</span></label>
+                                            <select id="selectMapelPenugasan" required class="form-select">
+                                                <option value="">-- Pilih Mata Pelajaran --</option>
+                                            </select>
+                                        </div>
                                     </div>
                                 </div>
 
-                                <div class="d-flex justify-content-end mt-2">
+                                <div class="row g-3 mb-3">
+                                    <div class="col-md-6">
+                                        <div class="form-field mb-0">
+                                            <label for="selectTahunPenugasan" class="form-label fw-bold">Tahun Ajaran</label>
+                                            <select id="selectTahunPenugasan" class="form-select">
+                                                <option value="">Tahun Ajaran Aktif</option>
+                                            </select>
+                                        </div>
+                                    </div>
+                                    <div class="col-md-6">
+                                        <div class="form-field mb-0">
+                                            <label for="selectSemesterPenugasan" class="form-label fw-bold">Semester</label>
+                                            <select id="selectSemesterPenugasan" class="form-select">
+                                                <option value="ganjil" selected>Ganjil</option>
+                                                <option value="genap">Genap</option>
+                                            </select>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div class="d-flex justify-content-end pt-2 border-top">
                                     <button type="submit" id="assignPengajarButton" class="btn-lms-simpan">
-                                        Simpan Penugasan Pengajar
+                                        + Simpan Penugasan Guru
                                     </button>
                                 </div>
                             </form>
                         </div>
+                    </section>
 
-                        <!-- 2. Form Penugasan Siswa ke Kelas -->
-                        <div class="card p-3 mb-4 bg-light border-0">
-                            <h4 class="fs-6 fw-bold text-dark mb-3">2. Masukkan Siswa ke Kelas</h4>
-                            <form id="assignSiswaForm" novalidate>
-                                <div class="row g-3">
-                                    <div class="col-md-12 form-field">
-                                        <label for="idSiswa">Pilih Siswa</label>
-                                        <select id="idSiswa" required>
-                                            <option value="">-- Memuat daftar siswa --</option>
-                                        </select>
-                                    </div>
-                                </div>
-
-                                <div class="d-flex justify-content-end mt-2">
-                                    <button type="submit" id="assignSiswaButton" class="btn-lms-simpan">
-                                        Masukkan Siswa ke Kelas
-                                    </button>
-                                </div>
-                            </form>
+                    <!-- Card 2: Daftar Penugasan Guru yang Baru Ditambahkan -->
+                    <section class="lms-data-card">
+                        <div class="lms-card-header d-flex justify-content-between align-items-center flex-wrap gap-2">
+                            <div>
+                                <h2 class="lms-card-title mb-1">Daftar Penugasan Guru yang Baru Ditambahkan</h2>
+                                <p class="lms-card-subtitle text-muted mb-0">Menampilkan riwayat penugasan guru terbaru dari urutan paling atas</p>
+                            </div>
                         </div>
 
-                        <!-- Tombol Batal Kembali ke Tabel -->
-                        <div class="d-flex justify-content-start">
-                            <button type="button" class="btn-lms-batal" id="btnBatalPenugasan">&larr; Kembali ke Daftar Penugasan</button>
+                        <div class="table-responsive p-3">
+                            <table class="lms-custom-table">
+                                <thead>
+                                    <tr>
+                                        <th style="width: 50px;">No</th>
+                                        <th>Kode</th>
+                                        <th>Nama Pengajar</th>
+                                        <th>Kelas</th>
+                                        <th>Mata Pelajaran</th>
+                                        <th>Periode</th>
+                                        <th style="width: 110px; text-align: center;">Aksi</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="recentPenugasanTableBody">
+                                    <tr>
+                                        <td colspan="7" class="text-center py-4 text-muted">Memuat daftar penugasan terbaru...</td>
+                                    </tr>
+                                </tbody>
+                            </table>
                         </div>
-                    </div>
+                    </section>
                 </section>
 
             </main>
@@ -367,7 +359,7 @@ GUNA FILE   : Halaman admin kelola penugasan (Pengajar & Siswa ke Kelas).
 
     </div>
 
-    <!-- ================= LAYER 7: MODAL KONFIRMASI LOGOUT ADMIN ================= -->
+    <!-- ================= MODAL KONFIRMASI LOGOUT ADMIN ================= -->
     <div class="lms-modal-backdrop" id="logoutModalBackdrop">
         <div class="lms-modal-card">
             <div class="lms-modal-icon">
@@ -386,11 +378,10 @@ GUNA FILE   : Halaman admin kelola penugasan (Pengajar & Siswa ke Kelas).
         </div>
     </div>
 
-    <!-- Scripts Fungsionalitas Admin -->
-        <script src="../assets/bootstrap/js/bootstrap.bundle.min.js"></script>
-
-<script src="../assets/js/api.js"></script>
+    <script src="../assets/bootstrap/js/bootstrap.bundle.min.js"></script>
+    <script src="../assets/js/api.js"></script>
     <script src="../assets/js/auth.js"></script>
+    <script src="../assets/js/hybrid-search.js"></script>
     <script src="../assets/js/admin.js"></script>
     <script src="../assets/js/ui-common.js"></script>
 

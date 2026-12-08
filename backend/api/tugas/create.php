@@ -50,6 +50,12 @@ if (
         exit;
     }
 
+    if ($deadlineTimestamp <= time()) {
+        http_response_code(400);
+        echo json_encode(["success" => false, "message" => "Tenggat waktu (deadline) tugas harus lebih akhir dari waktu sekarang."]);
+        exit;
+    }
+
     try {
         // Memastikan pengajar yang login benar-benar mengajar di kelas ini
         $queryCekPengajar = "SELECT id_kelas_pengajar FROM kelas_pengajar 

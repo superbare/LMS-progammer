@@ -20,7 +20,7 @@ GUNA FILE   : Halaman admin kelola pengguna (Pengajar & Siswa).
     <link rel="stylesheet" href="../assets/bootstrap/css/bootstrap.min.css">
 
     <!-- Master CSS Desktop Web (Figma LMS) -->
-    <link rel="stylesheet" href="../assets/css/kelas-detail.css?v=5">
+    <link rel="stylesheet" href="../assets/css/kelas-detail.css?v=6">
 </head>
 <body>
 
@@ -202,7 +202,8 @@ GUNA FILE   : Halaman admin kelola pengguna (Pengajar & Siswa).
                                 <circle cx="11" cy="11" r="8"/>
                                 <line x1="21" y1="21" x2="16.65" y2="16.65"/>
                             </svg>
-                            <input type="text" id="cariPenggunaInput" placeholder="cari kode atau nama...">
+                            <input type="text" id="cariPenggunaInput" list="suggestPenggunaList" placeholder="cari kode atau nama..." autocomplete="off">
+                            <datalist id="suggestPenggunaList"></datalist>
                         </div>
                         <select class="lms-filter-select" id="filterRolePengguna">
                             <option value="semua">Semua Role</option>
@@ -218,11 +219,14 @@ GUNA FILE   : Halaman admin kelola pengguna (Pengajar & Siswa).
                         </button>
                     </div>
 
-                    <!-- Tab Filter Cepat Pengguna (Semua | Siswa | Pengajar) -->
+                    <div id="adminUsersMessage" class="alert d-none mb-3" role="alert" aria-live="polite"></div>
+
+                    <!-- Tab Filter Cepat Pengguna (Semua | Siswa | Pengajar | Recovery & Audit) -->
                     <div class="d-flex flex-wrap gap-2 mb-3" role="tablist">
                         <button type="button" class="btn btn-sm btn-primary fw-semibold px-3 py-2" id="tabPenggunaSemua" style="border-radius: 8px;">Semua Pengguna</button>
                         <button type="button" class="btn btn-sm btn-outline-secondary fw-semibold px-3 py-2" id="tabPenggunaSiswa" style="border-radius: 8px;">Daftar Siswa</button>
                         <button type="button" class="btn btn-sm btn-outline-secondary fw-semibold px-3 py-2" id="tabPenggunaPengajar" style="border-radius: 8px;">Daftar Pengajar</button>
+                        <button type="button" class="btn btn-sm btn-outline-warning fw-semibold px-3 py-2" id="tabPenggunaRecovery" style="border-radius: 8px;">Akun Nonaktif &amp; Audit Trail</button>
                     </div>
 
                     <!-- Tabel Daftar Siswa & Pengajar -->
@@ -241,11 +245,12 @@ GUNA FILE   : Halaman admin kelola pengguna (Pengajar & Siswa).
                                             <th>Nama Lengkap</th>
                                             <th>Email</th>
                                             <th>Role</th>
+                                            <th style="width: 110px;">Aksi</th>
                                         </tr>
                                     </thead>
                                     <tbody id="siswaTableBody">
                                         <tr>
-                                            <td colspan="5" class="text-center py-4 text-muted">Memuat data siswa...</td>
+                                            <td colspan="6" class="text-center py-4 text-muted">Memuat data siswa...</td>
                                         </tr>
                                     </tbody>
                                 </table>
@@ -253,7 +258,7 @@ GUNA FILE   : Halaman admin kelola pengguna (Pengajar & Siswa).
                         </div>
                     </div>
 
-                    <div class="lms-card" id="sectionTabelPengajar">
+                    <div class="lms-card mb-4" id="sectionTabelPengajar">
                         <div class="lms-card-header">
                             <h2 class="lms-card-title">Daftar Pengajar</h2>
                             <span class="badge-role-pengajar">Pengajar</span>
@@ -268,14 +273,68 @@ GUNA FILE   : Halaman admin kelola pengguna (Pengajar & Siswa).
                                             <th>Nama Lengkap</th>
                                             <th>Email</th>
                                             <th>Role</th>
+                                            <th style="width: 110px;">Aksi</th>
                                         </tr>
                                     </thead>
                                     <tbody id="pengajarTableBody">
                                         <tr>
-                                            <td colspan="5" class="text-center py-4 text-muted">Memuat data pengajar...</td>
+                                            <td colspan="6" class="text-center py-4 text-muted">Memuat data pengajar...</td>
                                         </tr>
                                     </tbody>
                                 </table>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Panel Recovery Akun Nonaktif & Audit Trail -->
+                    <div id="sectionRecoveryAudit" class="d-none">
+                        <div class="lms-card mb-4">
+                            <div class="lms-card-header">
+                                <h2 class="lms-card-title">Akun Nonaktif (Soft Deleted)</h2>
+                                <span class="badge bg-warning-subtle text-warning-emphasis">Recovery</span>
+                            </div>
+                            <div class="lms-card-body p-0">
+                                <div class="lms-table-wrapper">
+                                    <table class="lms-table">
+                                        <thead>
+                                            <tr>
+                                                <th style="width: 60px;">No</th>
+                                                <th>Role</th>
+                                                <th>Kode</th>
+                                                <th>Nama</th>
+                                                <th>Dinonaktifkan Pada</th>
+                                                <th style="width: 120px;">Aksi</th>
+                                            </tr>
+                                        </thead>
+                                        <tbody id="deletedUsersTableBody">
+                                            <tr><td colspan="6" class="text-center py-3 text-muted">Memuat data...</td></tr>
+                                        </tbody>
+                                    </table>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="lms-card">
+                            <div class="lms-card-header">
+                                <h2 class="lms-card-title">Audit Trail Aktivitas Admin</h2>
+                                <span class="badge bg-secondary-subtle text-secondary">Log Terbaru</span>
+                            </div>
+                            <div class="lms-card-body p-0">
+                                <div class="lms-table-wrapper">
+                                    <table class="lms-table">
+                                        <thead>
+                                            <tr>
+                                                <th>Waktu</th>
+                                                <th>Admin</th>
+                                                <th>Aksi</th>
+                                                <th>Detail</th>
+                                            </tr>
+                                        </thead>
+                                        <tbody id="auditLogsTableBody">
+                                            <tr><td colspan="4" class="text-center py-3 text-muted">Memuat audit log...</td></tr>
+                                        </tbody>
+                                    </table>
+                                </div>
                             </div>
                         </div>
                     </div>
@@ -395,6 +454,7 @@ GUNA FILE   : Halaman admin kelola pengguna (Pengajar & Siswa).
 
 <script src="../assets/js/api.js"></script>
     <script src="../assets/js/auth.js"></script>
+    <script src="../assets/js/hybrid-search.js"></script>
     <script src="../assets/js/admin.js"></script>
     <script src="../assets/js/ui-common.js"></script>
 

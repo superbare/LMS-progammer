@@ -23,7 +23,7 @@ GUNA FILE   : Halaman report & rekap absensi kelas untuk pengajar.
     <link rel="stylesheet" href="../assets/bootstrap/css/bootstrap.min.css">
 
     <!-- Master CSS Desktop Web (Figma LMS) -->
-    <link rel="stylesheet" href="../assets/css/kelas-detail.css?v=5">
+    <link rel="stylesheet" href="../assets/css/kelas-detail.css?v=6">
 </head>
 <body>
 
@@ -199,7 +199,13 @@ GUNA FILE   : Halaman report & rekap absensi kelas untuk pengajar.
                         <h1 class="lms-page-title mb-1" id="reportTitle">Rekap Absensi Siswa</h1>
                         <p class="lms-page-subtitle">Pantau rekapitulasi kehadiran siswa secara menyeluruh dan hitung persentase kehadiran tiap siswa.</p>
                     </div>
-                    <div class="d-flex gap-2">
+                    <div class="d-flex flex-wrap gap-2">
+                        <a href="#" id="btnExportAbsensiCsv" class="btn btn-success fw-semibold" style="border-radius: 8px;">
+                            Export Excel (CSV)
+                        </a>
+                        <button type="button" id="btnPrintAbsensi" class="btn btn-primary fw-semibold" style="border-radius: 8px;">
+                            Cetak / PDF
+                        </button>
                         <a href="absensi.html" class="btn btn-outline-secondary fw-semibold" style="border-radius: 8px;">
                             &larr; Kelola Sesi
                         </a>

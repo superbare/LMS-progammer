@@ -94,7 +94,10 @@ GUNA FILE   : Detail satu materi (frontend/siswa/materi-detail.html).
         if (dTipe) dTipe.textContent = materi.tipe ? (materi.tipe.charAt(0).toUpperCase() + materi.tipe.slice(1)) : "-";
         if (dPertemuan) dPertemuan.textContent = materi.pertemuan ? ("Pertemuan " + materi.pertemuan) : "Materi Kelas";
         if (dWaktu) dWaktu.textContent = SiswaCommon.formatWaktuPendek(materi.waktu_upload);
-        if (dDeskripsi) dDeskripsi.textContent = materi.deskripsi || "Pelajari materi di atas sesuai arahan pengajar.";
+        if (dDeskripsi) {
+            dDeskripsi.style.whiteSpace = "pre-line";
+            dDeskripsi.textContent = materi.deskripsi || "Pelajari materi di atas sesuai arahan pengajar.";
+        }
         document.title = materi.judul + " - Siswa LMS";
 
         // YouTube Embed Video Player

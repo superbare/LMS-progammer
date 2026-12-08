@@ -34,12 +34,21 @@ $database = new Database();
 $db = $database->getConnection();
 
 try {
-    // Tiga hitungan dalam satu query, tanpa mengirim seluruh daftar ke browser.
+    // Matrix statistik 3-role dalam satu query agregat.
     $countStatement = $db->query(
-        'SELECT
-            (SELECT COUNT(*) FROM kelas)    AS total_kelas,
-            (SELECT COUNT(*) FROM pengajar) AS total_pengajar,
-            (SELECT COUNT(*) FROM siswa)    AS total_siswa'
+        "SELECT
+            (SELECT COUNT(*) FROM kelas) AS total_kelas,
+            (SELECT COUNT(*) FROM pengajar WHERE is_active = 1) AS total_pengajar,
+            (SELECT COUNT(*) FROM siswa WHERE is_active = 1) AS total_siswa,
+            (SELECT COUNT(*) FROM materi) AS total_materi,
+            (SELECT COUNT(*) FROM tugas) AS total_tugas,
+            (SELECT COUNT(*) FROM kuis) AS total_kuis,
+            (SELECT COUNT(*) FROM absensi WHERE status = 'terbuka') AS absensi_terbuka,
+            (
+                (SELECT COUNT(*) FROM siswa WHERE is_active = 0) +
+                (SELECT COUNT(*) FROM pengajar WHERE is_active = 0) +
+                (SELECT COUNT(*) FROM admin WHERE is_active = 0)
+            ) AS akun_nonaktif"
     );
     $counts = $countStatement->fetch(PDO::FETCH_ASSOC);
 
@@ -63,10 +72,15 @@ try {
     }
 
     sendSuccess('Ringkasan dashboard berhasil diambil.', [
-        'total_kelas'    => (int) $counts['total_kelas'],
-        'total_pengajar' => (int) $counts['total_pengajar'],
-        'total_siswa'    => (int) $counts['total_siswa'],
-        'kelas_terbaru'  => $latest,
+        'total_kelas'     => (int) $counts['total_kelas'],
+        'total_pengajar'  => (int) $counts['total_pengajar'],
+        'total_siswa'     => (int) $counts['total_siswa'],
+        'total_materi'    => (int) $counts['total_materi'],
+        'total_tugas'     => (int) $counts['total_tugas'],
+        'total_kuis'      => (int) $counts['total_kuis'],
+        'absensi_terbuka' => (int) $counts['absensi_terbuka'],
+        'akun_nonaktif'   => (int) $counts['akun_nonaktif'],
+        'kelas_terbaru'   => $latest,
     ]);
 } catch (Throwable $error) {
     sendServerError($error, 'admin/dashboard/stats');
