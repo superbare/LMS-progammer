@@ -1,45 +1,60 @@
-# PPT Bagian Programmer — LMS PELITA / EduSiswa
+# PPT Bagian Programmer — LMS PELITA / EduSiswa (8 Slide Final)
+
+- **URL Live Hosting:** [http://lmspelita.rf.gd](http://lmspelita.rf.gd)
+- **Berkas Presentasi Bergambar:** [PPT_Bagian_Programmer.pptx](file:///Applications/XAMPP/xamppfiles/htdocs/LMS/docs/PPT_Bagian_Programmer.pptx)
 
 ---
 
-## Slide 1: Arsitektur & Stack Teknologi LMS
-**Pembicara:** Akbar (Programmer — Arsitektur & Keamanan)
-- Arsitektur **Modular Monolith 3-Lapis**: Presentation (`frontend/`), API REST-JSON (`backend/api/`), Data Access (`PDO MySQL`).
-- Stack: HTML5, CSS3, Bootstrap 5, Vanilla JS (ES6+), PHP 8 Native, MariaDB/MySQL (`lmsdb`).
-- Keamanan & Integrasi: Cloudflare Turnstile & PHPMailer.
-- `[TEMPEL CAPTURE GAMBAR: Diagram Arsitektur 3-Lapis & Struktur Folder]`
-
-## Slide 2: ERD & Struktur Relasi Tabel Utama
-**Pembicara:** Akbar (Programmer — Basis Data)
-- **25 Tabel Terintegrasi** (Migrasi `001` s.d. `020`): `admin`, `pengajar`, `siswa`, `tahun_ajaran`, `kelas`, `kelas_pengajar`, `kelas_siswa`.
-- Modul Pembelajaran: `materi`, `materi_selesai`, `tugas`, `pengumpulan_tugas`, `kuis`, `soal_kuis`, `percobaan_kuis`, `jawaban_kuis`.
-- Modul Baru: `notifikasi` (lintas peran) dan `rekapan_nilai` (*single source of truth*).
-- `[TEMPEL CAPTURE GAMBAR: ERD Logikal / Struktur Tabel lmsdb]`
-
-## Slide 3: Praktik Manajemen Git & Kolaborasi Tim
-**Pembicara:** Devan & Afif (Programmer — Kolaborasi Git)
-- Branch `main` + branch fitur per peran (`feat/modul-siswa`, `feat/modul-pengajar`).
-- Alur kerja: `git checkout -b` -> `commit` terstruktur -> *Pull Request* & *code review* bersama.
-- Kepemilikan kode: Akbar (Auth/Admin/Notifikasi), Devan (Siswa), Afif (Pengajar).
-- `[TEMPEL CAPTURE GAMBAR: Riwayat Commit & Branch GitHub]`
-
-## Slide 4: Alur Demo End-to-End (Admin -> Pengajar -> Siswa)
-**Pembicara:** Afif & Devan (Programmer — Demo Sistem)
-- **Live Hosting:** `http://lmspelita.rf.gd`
-- **Admin (`7700`):** Kelola Tahun Ajaran, `Data Kelas -> Atur Anggota` (`kelas-anggota.html`), & Edit/Hapus Foto Profil.
-- **Pengajar (`4400`):** Unggah Materi/Tugas (picu Notifikasi), Buka Absensi Mandiri, Input Rekapan Nilai, Edit/Hapus Foto Profil.
-- **Siswa (`3300`):** Dashboard 4 Box Interaktif, Kuis (Timer & Proteksi Keluar), Absensi Mandiri, Rekapan, & Edit/Hapus Foto Profil.
-- `[TEMPEL CAPTURE GAMBAR: Dashboard 3 Peran & Notifikasi Topbar]`
-
-## Slide 5: Cuplikan Kode Penting & Keamanan Sistem
-**Pembicara:** Akbar (Programmer — Keamanan)
-- `password_hash($password, PASSWORD_BCRYPT)` & `password_verify()`.
-- PDO Prepared Statements (`ATTR_EMULATE_PREPARES => false`).
-- Session Timeout 30 menit (`session.gc_maxlifetime = 1800`, `$_SESSION['last_activity']`, `session_regenerate_id(true)`).
-- `[TEMPEL CAPTURE GAMBAR: Cuplikan Kode backend/functions/auth.php & login.php]`
-
-## Slide 6: Pernyataan Penggunaan AI Secara Transparan
+## Slide 1: Cover — LMS PELITA / EduSiswa
 **Pembicara:** Tim Programmer (Akbar, Devan, Afif)
-- AI Coding Assistant digunakan sebagai alat bantu percepatan penulisan kode, *refactoring*, dan pengujian.
-- Seluruh logika bisnis, kueri SQL, keamanan sesi, dan uji E2E (`12/12 PASS`) diverifikasi langsung oleh tim.
-- `[TEMPEL CAPTURE GAMBAR: Output Suite Uji tests/run_tests.php (PASSED=12, FAILED=0)]`
+- Learning Management System jenjang SMA dengan 3 peran terintegrasi (`Admin`, `Pengajar`, `Siswa`), Notifikasi Lintas Peran, dan Keamanan Sesi 30 Menit.
+- **Visual Terpasang:** Tangkapan layar nyata halaman Login (`bab01_login.png`) tanpa kotak akun demo.
+
+## Slide 2: Arsitektur & Stack Teknologi Sistem
+**Pembicara:** Akbar — Programmer (Arsitektur)
+- Modular Monolith 3-Lapis (*Presentation -> REST-JSON API -> Data Access PDO*).
+- Backend PHP 8 Native PDO + Frontend HTML5, CSS3 (`?v=6`), Bootstrap 5, Vanilla JS (`api.js` *same-origin*).
+- Integrasi Cloudflare Turnstile & PHPMailer SMTP.
+- Live Hosting: `http://lmspelita.rf.gd` (entry `index.php` langsung ke `frontend/login.html`).
+- **Visual Terpasang:** Diagram Arsitektur 3-Lapis (`ppt_arch.png`).
+
+## Slide 3: ERD & Struktur 25 Tabel Basis Data
+**Pembicara:** Akbar — Programmer (Basis Data)
+- Berkembang menjadi **25 Tabel** melalui 20 file migrasi SQL (`001` s.d. `020`).
+- Kolom `foto_profil`, `is_active`, & `deleted_at` (*Soft Delete*) pada `admin`, `pengajar`, `siswa`.
+- Tabel `notifikasi` lintas 3 peran (*unread badge* & *mark-as-read*) dan `rekapan_nilai` (*Single Source of Truth* Pengajar -> Rapor Siswa).
+- Zona waktu diseragamkan `Asia/Jakarta`.
+- **Visual Terpasang:** Pemetaan 25 Tabel Basis Data `lmsdb` (`ppt_erd.png`).
+
+## Slide 4: Manajemen Git & Matriks Kontribusi
+**Pembicara:** Devan & Afif — Programmer (Git)
+- Branch terpisah per fitur/peran sebelum Pull Request & code review ke `main`.
+- Pembagian tanggung jawab Akbar (`Auth/Admin/Notifikasi`), Devan (`Modul Siswa`), dan Afif (`Modul Pengajar`).
+- Sinkronisasi repo pribadi (`superbare`) dan penyerahan via branch fitur ke repo PM (`origin`, tidak di `main`).
+- **Visual Terpasang:** Diagram Alur Branch, Kontribusi, & Repositori GitHub (`ppt_git.png`).
+
+## Slide 5: Demo End-to-End (1/2): Auth Bersih & Portal Admin
+**Pembicara:** Akbar — Programmer (Auth & Admin)
+- Login bersih tanpa daftar akun contoh + deteksi peran otomatis (`77xx` / `44xx` / `33xx`).
+- Alur `Data Kelas -> Atur Anggota` membuka halaman khusus `kelas-anggota.html` menampilkan Pengajar Pengampu, Siswa Peserta, & *empty state*.
+- Notifikasi Topbar lintas peran & manajemen Foto Profil (unggah, edit, hapus).
+- **Visual Terpasang:** Tangkapan layar nyata `admin/kelas-anggota.html` (`ppt_kelas_anggota.png`).
+
+## Slide 6: Demo End-to-End (2/2): Portal Pengajar & Siswa
+**Pembicara:** Afif & Devan — Programmer (Demo)
+- Pengajar: Materi/Tugas memicu notifikasi otomatis ke siswa; input **Rekapan Nilai & Keaktifan** (`rekapan_save.php`).
+- Siswa: 4 Kartu Dashboard interaktif (*clickable*), Kuis CBT (`clearInterval`, `"Selesai Dikerjakan"`, & proteksi keluar `beforeunload`), Absensi WIB terurut (aktif → mapel → kronologis) + poin per mapel.
+- **Visual Terpasang:** Tangkapan layar nyata `pengajar/report.html` (`bab12_pengajar_report.png`) & `siswa/absensi.html` (`bab15_siswa_absensi.png`).
+
+## Slide 7: Keamanan Sistem & Cuplikan Kode Penting
+**Pembicara:** Akbar — Programmer (Keamanan)
+- Session Timeout 30 menit (`SESSION_TIMEOUT_SECONDS = 1800`, `session.gc_maxlifetime`, `$_SESSION['last_activity']`) + `session_regenerate_id(true)`.
+- Password `PASSWORD_BCRYPT` + PDO Prepared Statements (`ATTR_EMULATE_PREPARES => false`).
+- Validasi MIME `finfo` + Rate Limiter `login_attempts` (HTTP 429).
+- **Visual Terpasang:** Panel kode keamanan `auth.php`, `login.php`, & PDO (`ppt_security.png`).
+
+## Slide 8: Hasil Verifikasi E2E & Pernyataan AI
+**Pembicara:** Tim Programmer (Akbar, Devan, Afif)
+- Suite Uji Otomatis PHP (`tests/run_tests.php`): **12/12 PASS** (`PASSED=12, FAILED=0`), PHP/JS lint 0 error.
+- Penggunaan AI dinyatakan transparan sebagai asisten penulisan & review kode; seluruh alur diverifikasi penuh oleh tim.
+- **Visual Terpasang:** Output Suite Uji E2E & Pernyataan Penggunaan AI (`ppt_tests.png`).
