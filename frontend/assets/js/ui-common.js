@@ -333,11 +333,117 @@ GUNA FILE   : Handler UI murni (tanpa mengubah logika API PM) untuk komponen
         }
     }
 
-    // 7. Siswa: Cetak Rapor (report.html)
+    // 7. Siswa: Cetak Rapor (report.html) & 4 Box Dashboard Interaktif
     var btnCetakRapor = document.getElementById("btnCetakRapor");
     if (btnCetakRapor) {
         btnCetakRapor.addEventListener("click", function () {
             window.print();
         });
+    }
+    var siswaDashBoxes = [
+        { id: "statKuis", href: "kuis.html" },
+        { id: "statMateri", href: "mapel.html" },
+        { id: "statTugas", href: "tugas.html" },
+        { id: "statPresensi", href: "absensi.html" }
+    ];
+    siswaDashBoxes.forEach(function (item) {
+        var el = document.getElementById(item.id);
+        var card = el && el.closest(".lms-stat-card-vibrant");
+        if (card) {
+            card.style.cursor = "pointer";
+            card.setAttribute("title", "Klik untuk membuka halaman detail");
+            card.addEventListener("click", function () {
+                window.location.href = item.href;
+            });
+        }
+    });
+
+    // 8. Sistem Notifikasi Global Lintas Peran (Admin, Pengajar, Siswa)
+    if (typeof apiRequest === "function" && typeof getLoggedInUser === "function") {
+        var notifUser = getLoggedInUser();
+        if (notifUser && notifUser.role) {
+            var bellBtn = document.querySelector("#notifDropdown, .lms-topbar .lms-icon-btn[title*='Notifikasi'], .lms-topbar button[data-bs-toggle='dropdown'] .bi-bell, .lms-topbar .bi-bell");
+            if (bellBtn && bellBtn.tagName !== "BUTTON") {
+                bellBtn = bellBtn.closest("button");
+            }
+            var notifContainer = document.getElementById("notifListContainer");
+            var notifBadge = document.getElementById("notifBadgeCount");
+
+            if (bellBtn && !notifContainer) {
+                bellBtn.setAttribute("data-bs-toggle", "dropdown");
+                bellBtn.setAttribute("aria-expanded", "false");
+                bellBtn.style.position = "relative";
+                var wrap = bellBtn.parentElement;
+                if (wrap && !wrap.classList.contains("dropdown")) {
+                    wrap.classList.add("dropdown");
+                }
+                notifBadge = document.createElement("span");
+                notifBadge.id = "notifBadgeCount";
+                notifBadge.className = "position-absolute top-0 start-100 translate-middle badge rounded-pill bg-danger";
+                notifBadge.style.fontSize = "10px";
+                notifBadge.style.display = "none";
+                bellBtn.appendChild(notifBadge);
+
+                var menu = document.createElement("div");
+                menu.className = "dropdown-menu dropdown-menu-end shadow-sm p-0";
+                menu.style.minWidth = "300px";
+                menu.style.maxHeight = "360px";
+                menu.style.overflowY = "auto";
+                menu.innerHTML = '<div class="d-flex justify-content-between align-items-center px-3 py-2 border-bottom bg-light"><strong class="small">Notifikasi</strong><button type="button" class="btn btn-link btn-sm p-0 text-decoration-none" id="btnMarkAllNotifRead">Tandai semua dibaca</button></div><div id="notifListContainer"></div>';
+                if (bellBtn.nextElementSibling && bellBtn.nextElementSibling.classList.contains("dropdown-menu")) {
+                    bellBtn.nextElementSibling.remove();
+                }
+                bellBtn.after(menu);
+                notifContainer = document.getElementById("notifListContainer");
+            }
+
+            if (notifContainer) {
+                var loadGlobalNotifs = function () {
+                    apiRequest("../../backend/api/notifikasi/list.php", { method: "GET" }).then(function (res) {
+                        var data = (res && res.data) || {};
+                        var items = Array.isArray(data.notifications) ? data.notifications : [];
+                        var unread = Number(data.unread_count || 0);
+                        if (notifBadge) {
+                            if (notifBadge.classList.contains("rounded-pill")) {
+                                notifBadge.textContent = unread > 99 ? "99+" : String(unread);
+                                notifBadge.style.display = unread > 0 ? "inline-block" : "none";
+                            } else {
+                                notifBadge.textContent = unread + " Baru";
+                            }
+                        }
+                        if (!items.length) {
+                            notifContainer.innerHTML = '<span class="dropdown-item-text py-2 px-3 small text-muted d-block">Belum ada notifikasi.</span>';
+                            return;
+                        }
+                        notifContainer.innerHTML = items.slice(0, 8).map(function (it) {
+                            var bg = Number(it.is_read) === 0 ? "bg-light fw-semibold" : "";
+                            var href = it.tautan || "#";
+                            return '<a href="' + href + '" class="dropdown-item py-2 px-3 border-bottom text-wrap small global-notif-item ' + bg + '" data-notif-id="' + it.id_notifikasi + '">' +
+                                '<div class="d-flex justify-content-between"><span>' + String(it.judul || "").replace(/</g, "&lt;") + '</span>' +
+                                (Number(it.is_read) === 0 ? '<span class="badge bg-primary ms-1">Baru</span>' : '') + '</div>' +
+                                '<div class="text-muted" style="font-size:11px;">' + String(it.pesan || "").replace(/</g, "&lt;") + '</div></a>';
+                        }).join("");
+                    }).catch(function () {});
+                };
+
+                loadGlobalNotifs();
+
+                document.addEventListener("click", function (ev) {
+                    var markBtn = ev.target && ev.target.closest("#btnMarkAllNotifRead");
+                    if (markBtn) {
+                        ev.preventDefault();
+                        apiRequest("../../backend/api/notifikasi/mark_read.php", { method: "POST", body: { all: true } }).then(loadGlobalNotifs).catch(function () {});
+                        return;
+                    }
+                    var itemEl = ev.target && ev.target.closest(".global-notif-item");
+                    if (itemEl) {
+                        var nid = Number(itemEl.getAttribute("data-notif-id") || 0);
+                        if (nid > 0) {
+                            apiRequest("../../backend/api/notifikasi/mark_read.php", { method: "POST", body: { id_notifikasi: nid } }).catch(function () {});
+                        }
+                    }
+                });
+            }
+        }
     }
 })();

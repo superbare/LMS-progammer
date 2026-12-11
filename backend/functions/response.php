@@ -21,7 +21,8 @@ function initApi(string $allowedMethod): void
         exit;
     }
 
-    if ($_SERVER['REQUEST_METHOD'] !== $allowedMethod) {
+    $allowedList = array_map('trim', explode(',', $allowedMethod));
+    if (!in_array($_SERVER['REQUEST_METHOD'], $allowedList, true)) {
         header("Allow: " . $allowedMethod);
         sendError("Metode request tidak diizinkan.", 405);
     }

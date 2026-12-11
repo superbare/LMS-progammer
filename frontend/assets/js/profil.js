@@ -260,9 +260,282 @@ GUNA FILE   : Logika halaman profil terpadu untuk ketiga peran:
         });
     }
 
+    const DEFAULT_USER_SVG_LG = '<svg width="50" height="50" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>';
+    const DEFAULT_USER_SVG_SM = '<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>';
+
+    function toggleDeleteFotoButton(hasPhoto) {
+        const btnDel = document.getElementById("btnHapusFotoProfil");
+        if (btnDel) {
+            btnDel.classList.toggle("d-none", !hasPhoto);
+        }
+    }
+
+    function resetFotoProfilUI() {
+        document.querySelectorAll(".lms-profile-avatar-large").forEach(function (box) {
+            const badge = box.querySelector(".lms-profile-camera-badge");
+            Array.from(box.children).forEach(function (ch) {
+                if (ch !== badge) ch.remove();
+            });
+            box.insertAdjacentHTML("afterbegin", DEFAULT_USER_SVG_LG);
+        });
+
+        document.querySelectorAll(".lms-sidebar-avatar, .lms-topbar-avatar").forEach(function (box) {
+            box.innerHTML = DEFAULT_USER_SVG_SM;
+        });
+
+        document.querySelectorAll(".col-lg-4 .lms-data-card .rounded-circle").forEach(function (box) {
+            box.innerHTML = '<svg width="42" height="42" viewBox="0 0 24 24" fill="none" stroke="#64748b" stroke-width="2"><path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>';
+        });
+
+        const previewImg = document.getElementById("avatarPreviewImg");
+        const previewDefault = document.getElementById("avatarPreviewDefault");
+        if (previewImg) {
+            previewImg.src = "";
+            previewImg.style.display = "none";
+        }
+        if (previewDefault) previewDefault.style.display = "block";
+        toggleDeleteFotoButton(false);
+    }
+
+    function applyFotoProfilUI(fotoUrl) {
+        if (!fotoUrl) {
+            resetFotoProfilUI();
+            return;
+        }
+        const resolvedUrl = fotoUrl + (fotoUrl.indexOf("?") === -1 ? "?t=" : "&t=") + Date.now();
+
+        // Hero avatar: pertahankan camera badge bila ada
+        document.querySelectorAll(".lms-profile-avatar-large").forEach(function (box) {
+            const badge = box.querySelector(".lms-profile-camera-badge");
+            box.style.position = "relative";
+            box.style.overflow = "hidden";
+            Array.from(box.children).forEach(function (ch) {
+                if (ch !== badge) ch.remove();
+            });
+            const img = document.createElement("img");
+            img.src = resolvedUrl;
+            img.alt = "Foto Profil";
+            img.style.cssText = "width:100%;height:100%;object-fit:cover;border-radius:50%;display:block;";
+            box.prepend(img);
+        });
+
+        // Preview card kanan (Foto Profil) + sidebar avatar + topbar avatar
+        const smallTargets = document.querySelectorAll(".lms-sidebar-avatar, .lms-topbar-avatar, .col-lg-4 .lms-data-card .rounded-circle");
+        smallTargets.forEach(function (box) {
+            box.style.overflow = "hidden";
+            box.innerHTML = '<img src="' + resolvedUrl + '" alt="Foto Profil" style="width:100%;height:100%;object-fit:cover;border-radius:50%;display:block;">';
+        });
+        toggleDeleteFotoButton(true);
+    }
+
+    async function deleteFotoProfil() {
+        if (!window.confirm("Hapus foto profil saat ini?")) return;
+        const btnDel = document.getElementById("btnHapusFotoProfil");
+        if (btnDel) btnDel.disabled = true;
+        try {
+            const res = await apiRequest("../../backend/api/profil/delete_foto.php", {
+                method: "POST",
+                body: {}
+            });
+            resetFotoProfilUI();
+            showMessage((res && res.message) || "Foto profil berhasil dihapus.", "success");
+        } catch (err) {
+            showMessage(err.message || "Gagal menghapus foto profil.", "error");
+        } finally {
+            if (btnDel) btnDel.disabled = false;
+        }
+    }
+
+    async function uploadFotoFile(file) {
+        if (!file) return null;
+        const validTypes = ["image/jpeg", "image/png", "image/webp"];
+        if (validTypes.indexOf(file.type) === -1) {
+            showMessage("Format foto harus JPG, PNG, atau WEBP.", "error");
+            return null;
+        }
+        if (file.size > 2 * 1024 * 1024) {
+            showMessage("Ukuran foto maksimal 2 MB.", "error");
+            return null;
+        }
+        const fd = new FormData();
+        fd.append("foto", file);
+        const uploadUrl = (typeof API_BASE_URL !== "undefined" && API_BASE_URL)
+            ? (API_BASE_URL + "/backend/api/profil/upload_foto.php")
+            : "../../backend/api/profil/upload_foto.php";
+        const resp = await fetch(uploadUrl, {
+            method: "POST",
+            credentials: "include",
+            body: fd,
+        });
+        let data;
+        try {
+            data = await resp.json();
+        } catch (e) {
+            throw new Error("Respons server tidak valid saat mengunggah foto.");
+        }
+        if (!resp.ok || !data.success) {
+            throw new Error((data && data.message) || "Gagal mengunggah foto profil.");
+        }
+        if (data.data && data.data.foto_profil) {
+            applyFotoProfilUI(data.data.foto_profil);
+        }
+        showMessage((data && data.message) || "Foto profil berhasil diperbarui.", "success");
+        return data;
+    }
+
+    function initUnifiedFotoProfil() {
+        const avatarBox = document.querySelector(".lms-profile-avatar-large");
+        if (!avatarBox) return;
+
+        let fileInput = document.getElementById("inputFotoProfilUnified");
+        if (!fileInput) {
+            fileInput = document.createElement("input");
+            fileInput.type = "file";
+            fileInput.id = "inputFotoProfilUnified";
+            fileInput.accept = "image/jpeg,image/png,image/webp";
+            fileInput.className = "d-none";
+            document.body.appendChild(fileInput);
+        }
+
+        fileInput.addEventListener("change", async function () {
+            const f = fileInput.files && fileInput.files[0];
+            if (!f) return;
+            try {
+                await uploadFotoFile(f);
+            } catch (err) {
+                showMessage(err.message || "Gagal mengunggah foto.", "error");
+            } finally {
+                fileInput.value = "";
+            }
+        });
+
+        function ensureDeleteBtn(anchorEl, extraClass) {
+            if (!anchorEl || document.getElementById("btnHapusFotoProfil")) return;
+            const btnDel = document.createElement("button");
+            btnDel.type = "button";
+            btnDel.id = "btnHapusFotoProfil";
+            btnDel.className = "btn btn-sm d-none " + (extraClass || "btn-outline-danger");
+            btnDel.textContent = "Hapus Foto";
+            btnDel.addEventListener("click", deleteFotoProfil);
+            anchorEl.insertAdjacentElement("afterend", btnDel);
+        }
+
+        // 1. Jika halaman memiliki modal Siswa (#modalUbahFoto + #inputFotoProfil + #btnSimpanFoto)
+        const modalSiswaEl = document.getElementById("modalUbahFoto");
+        const inputSiswaFoto = document.getElementById("inputFotoProfil");
+        const btnSimpanSiswaFoto = document.getElementById("btnSimpanFoto");
+        const previewImg = document.getElementById("avatarPreviewImg");
+        const previewDefault = document.getElementById("avatarPreviewDefault");
+        const rightCardBtnSiswa = document.querySelector(".col-lg-4 .lms-data-card button");
+
+        if (modalSiswaEl && inputSiswaFoto && btnSimpanSiswaFoto) {
+            ensureDeleteBtn(rightCardBtnSiswa, "btn-outline-danger fw-semibold px-3 py-1 mb-2");
+            inputSiswaFoto.setAttribute("accept", "image/png, image/jpeg, image/jpg, image/webp");
+            inputSiswaFoto.addEventListener("change", function () {
+                const f = inputSiswaFoto.files && inputSiswaFoto.files[0];
+                if (f && previewImg) {
+                    const reader = new FileReader();
+                    reader.onload = function (ev) {
+                        previewImg.src = ev.target.result;
+                        previewImg.style.display = "block";
+                        if (previewDefault) previewDefault.style.display = "none";
+                    };
+                    reader.readAsDataURL(f);
+                }
+            });
+
+            btnSimpanSiswaFoto.addEventListener("click", async function () {
+                const f = inputSiswaFoto.files && inputSiswaFoto.files[0];
+                if (!f) {
+                    showMessage("Silakan pilih berkas gambar terlebih dahulu.", "error");
+                    return;
+                }
+                const origTxt = btnSimpanSiswaFoto.textContent;
+                btnSimpanSiswaFoto.disabled = true;
+                btnSimpanSiswaFoto.textContent = "Menyimpan...";
+                try {
+                    await uploadFotoFile(f);
+                    inputSiswaFoto.value = "";
+                    if (typeof bootstrap !== "undefined" && bootstrap.Modal) {
+                        bootstrap.Modal.getOrCreateInstance(modalSiswaEl).hide();
+                    }
+                } catch (err) {
+                    showMessage(err.message || "Gagal menyimpan foto profil.", "error");
+                } finally {
+                    btnSimpanSiswaFoto.disabled = false;
+                    btnSimpanSiswaFoto.textContent = origTxt;
+                }
+            });
+
+            avatarBox.style.cursor = "pointer";
+            avatarBox.title = "Klik untuk ubah atau hapus foto profil";
+            avatarBox.addEventListener("click", function () {
+                if (typeof bootstrap !== "undefined" && bootstrap.Modal) {
+                    bootstrap.Modal.getOrCreateInstance(modalSiswaEl).show();
+                } else {
+                    fileInput.click();
+                }
+            });
+            return;
+        }
+
+        // 2. Pengajar: sudah punya tombol "Ubah Foto" di kartu kanan & camera badge -> ikat tanpa menambah tombol ganda!
+        const cameraBadge = document.querySelector(".lms-profile-camera-badge");
+        const rightCardBtn = document.querySelector(".col-lg-4 .lms-data-card button");
+        if (cameraBadge) {
+            cameraBadge.style.cursor = "pointer";
+            cameraBadge.addEventListener("click", function (e) {
+                e.preventDefault();
+                e.stopPropagation();
+                fileInput.click();
+            });
+        }
+        if (rightCardBtn) {
+            ensureDeleteBtn(rightCardBtn, "btn-outline-danger fw-semibold px-3 py-1 mb-2");
+            rightCardBtn.addEventListener("click", function (e) {
+                e.preventDefault();
+                fileInput.click();
+            });
+            avatarBox.style.cursor = "pointer";
+            avatarBox.addEventListener("click", function () {
+                fileInput.click();
+            });
+            return;
+        }
+
+        // 3. Admin (tidak punya kartu Foto Profil di kanan): tampilkan tombol Ganti/Edit & Hapus Foto bersih di info block
+        const infoBlock = document.querySelector(".lms-profile-info-block");
+        let btnGantiFoto = document.getElementById("btnGantiFotoProfil");
+        if (!btnGantiFoto && infoBlock) {
+            btnGantiFoto = document.createElement("button");
+            btnGantiFoto.type = "button";
+            btnGantiFoto.id = "btnGantiFotoProfil";
+            btnGantiFoto.className = "btn btn-sm btn-outline-light mt-3 px-3 fw-semibold";
+            btnGantiFoto.textContent = "Ubah / Unggah Foto Profil";
+            infoBlock.appendChild(btnGantiFoto);
+            ensureDeleteBtn(btnGantiFoto, "btn-outline-danger mt-3 ms-2 px-3 fw-semibold");
+        }
+        if (btnGantiFoto) {
+            btnGantiFoto.addEventListener("click", function () {
+                fileInput.click();
+            });
+        }
+        avatarBox.style.cursor = "pointer";
+        avatarBox.addEventListener("click", function () {
+            fileInput.click();
+        });
+    }
+
     if (form) {
         form.addEventListener("submit", submitEmail);
     }
 
-    loadProfil();
+    initUnifiedFotoProfil();
+    loadProfil().then(function () {
+        apiRequest(API.get, { method: "GET" }).then(function (res) {
+            if (res && res.data && res.data.foto_profil) {
+                applyFotoProfilUI(res.data.foto_profil);
+            }
+        }).catch(function () {});
+    });
 })();

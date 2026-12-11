@@ -84,7 +84,7 @@ GUNA FILE   : Logika halaman dashboard admin (frontend/admin/dashboard.html):
                 "<td><strong>" + escapeHtml(item.nama_kelas) + "</strong></td>" +
                 "<td>" + escapeHtml(item.nama_tahun_ajaran || "-") + "</td>" +
                 "<td>" + escapeHtml(formatSemester(item.semester)) + "</td>" +
-                "<td><a class=\"lms-table-link\" href=\"anggota-kelas.html?id_kelas=" +
+                "<td><a class=\"lms-table-link\" href=\"kelas-anggota.html?id_kelas=" +
                     encodeURIComponent(item.id_kelas) + "\">Atur Anggota</a></td>" +
                 "</tr>"
             );

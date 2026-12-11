@@ -64,7 +64,7 @@ GUNA FILE   : Logika halaman Rekap Capaian Nilai & Kehadiran Siswa Pengajar.
                     '<td class="text-center">' + s.kuis_selesai + " / " + s.kuis_total + "</td>" +
                     '<td class="text-center">' + s.kehadiran_persen + "%</td>" +
                     '<td class="text-center fw-bold">' + PengajarCommon.escapeHtml(nilaiTxt) + "</td>" +
-                    '<td class="text-center">' + badge + "</td>" +
+                    '<td class="text-center">' + badge + ' <button type="button" class="btn btn-outline-primary btn-sm ms-1 btn-input-rekap" data-siswa="' + s.id_siswa + '" data-nama="' + PengajarCommon.escapeHtml(s.nama) + '" data-nilai="' + (s.rata_nilai !== null ? s.rata_nilai : 0) + '">Input Rekap</button></td>' +
                     "</tr>"
                 );
             }).join("");
@@ -90,6 +90,41 @@ GUNA FILE   : Logika halaman Rekap Capaian Nilai & Kehadiran Siswa Pengajar.
             }
         }
         await loadReport(filterEl && filterEl.value ? filterEl.value : "");
+
+        tbody.addEventListener("click", async function (ev) {
+            const btn = ev.target && ev.target.closest(".btn-input-rekap");
+            if (!btn) return;
+            const idSiswa = Number(btn.getAttribute("data-siswa") || 0);
+            const namaSiswa = btn.getAttribute("data-nama") || "Siswa";
+            const idKelas = Number(filterEl && filterEl.value ? filterEl.value : 0);
+            if (!idSiswa || !idKelas) return;
+
+            const nt = prompt("Input Nilai Tugas (0-100) untuk " + namaSiswa + ":", btn.getAttribute("data-nilai") || "80");
+            if (nt === null) return;
+            const nk = prompt("Input Nilai Kuis (0-100) untuk " + namaSiswa + ":", btn.getAttribute("data-nilai") || "80");
+            if (nk === null) return;
+            const na = prompt("Input Nilai Keaktifan (0-100) untuk " + namaSiswa + ":", "85");
+            if (na === null) return;
+            const cat = prompt("Catatan Guru (opsional):", "") || "";
+
+            try {
+                await apiRequest("../../backend/api/pengajar/rekapan_save.php", {
+                    method: "POST",
+                    body: {
+                        id_kelas: idKelas,
+                        id_siswa: idSiswa,
+                        nilai_tugas: Number(nt),
+                        nilai_kuis: Number(nk),
+                        nilai_keaktifan: Number(na),
+                        catatan: cat
+                    }
+                });
+                PengajarCommon.showMessage("reportMessage", "Rekap nilai " + namaSiswa + " berhasil disimpan.", "success");
+                await loadReport(String(idKelas));
+            } catch (err) {
+                PengajarCommon.showMessage("reportMessage", err.message || "Gagal menyimpan rekap nilai.", "error");
+            }
+        });
     }
 
     init();

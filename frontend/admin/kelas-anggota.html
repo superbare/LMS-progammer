@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="robots" content="noindex, nofollow">
+    <title>Atur Anggota Kelas - Admin LMS</title>
+
+    <link rel="stylesheet" href="../assets/bootstrap/css/bootstrap.min.css">
+    <link rel="stylesheet" href="../assets/css/kelas-detail.css?v=6">
+</head>
+<body>
+
+    <div class="lms-app-wrapper">
+
+        <!-- SIDEBAR KIRI -->
+        <aside class="lms-sidebar" id="appSidebar">
+            <div class="lms-sidebar-stars"></div>
+            <div class="lms-sidebar-inner">
+
+                <a href="profil.html" class="lms-sidebar-user">
+                    <div class="lms-sidebar-avatar">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/>
+                            <circle cx="12" cy="7" r="4"/>
+                        </svg>
+                    </div>
+                    <div class="lms-sidebar-userinfo">
+                        <p class="lms-sidebar-username" id="welcomeText">Memuat...</p>
+                        <p class="lms-sidebar-role">Administrator LMS</p>
+                    </div>
+                </a>
+
+                <nav>
+                    <ul class="lms-sidebar-nav">
+                        <li><a href="dashboard.html" class="lms-sidebar-link"><span>Dashboard</span></a></li>
+                        <li><a href="kelas.html" class="lms-sidebar-link active"><span>Data Kelas</span></a></li>
+                        <li><a href="tahun-ajaran.html" class="lms-sidebar-link"><span>Tahun Ajaran</span></a></li>
+                        <li><a href="pengguna.html" class="lms-sidebar-link"><span>Data Pengguna</span></a></li>
+                        <li><a href="anggota-kelas.html" class="lms-sidebar-link"><span>Data Penugasan</span></a></li>
+                    </ul>
+                </nav>
+
+                <div class="lms-sidebar-footer">
+                    <button type="button" class="lms-logout-btn" id="openLogoutModal">
+                        <span>Keluar</span>
+                    </button>
+                    <button type="button" id="logoutButton" class="d-none">Keluar</button>
+                </div>
+
+            </div>
+        </aside>
+
+        <!-- AREA KONTEN -->
+        <div class="lms-main-content">
+
+            <header class="lms-topbar">
+                <div class="lms-topbar-left">
+                    <button class="lms-menu-toggle" id="menuToggle" aria-label="Toggle menu">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <line x1="4" x2="20" y1="12" y2="12"/>
+                            <line x1="4" x2="20" y1="6" y2="6"/>
+                            <line x1="4" x2="20" y1="18" y2="18"/>
+                        </svg>
+                    </button>
+                    <span class="lms-topbar-meta">Data Kelas &bull; Atur Anggota Kelas</span>
+                </div>
+
+                <div class="lms-topbar-right">
+                    <div class="dropdown lms-topbar-dropdown">
+                        <button class="lms-topbar-btn position-relative" type="button" id="notifDropdown" data-bs-toggle="dropdown" aria-expanded="false" title="Notifikasi">
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/>
+                                <path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/>
+                            </svg>
+                        </button>
+                    </div>
+                    <div class="dropdown lms-topbar-dropdown">
+                        <button class="lms-topbar-avatar border-0 p-0 bg-transparent" type="button" id="userDropdown" data-bs-toggle="dropdown" aria-expanded="false" title="Menu Akun">
+                            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/>
+                                <circle cx="12" cy="7" r="4"/>
+                            </svg>
+                        </button>
+                        <ul class="dropdown-menu dropdown-menu-end shadow border-0 py-2" aria-labelledby="userDropdown" style="min-width: 190px;">
+                            <li><a class="dropdown-item py-2 small" href="profil.html">Profil Saya</a></li>
+                            <li><a class="dropdown-item py-2 small" href="dashboard.html">Dashboard</a></li>
+                            <li class="border-top my-1"></li>
+                            <li><button type="button" class="dropdown-item text-danger py-2 small" id="topbarLogoutTrigger">Keluar</button></li>
+                        </ul>
+                    </div>
+                </div>
+            </header>
+
+            <main class="lms-body-area">
+                <div id="kelasMembersPanel">
+                    <div class="d-flex justify-content-between align-items-center flex-wrap gap-2 mb-3">
+                        <div>
+                            <h1 class="lms-greeting-title mb-1" id="kmTitle">Atur Anggota Kelas</h1>
+                            <p class="lms-greeting-subtitle mb-0" id="kmSubtitle">Memuat data kelas...</p>
+                        </div>
+                        <a href="kelas.html" class="btn btn-outline-secondary btn-sm fw-semibold">&larr; Kembali ke Data Kelas</a>
+                    </div>
+
+                    <div id="kmAlert" class="alert d-none" role="alert"></div>
+
+                    <div class="row g-4">
+                        <div class="col-md-6">
+                            <div class="card border-0 shadow-sm h-100">
+                                <div class="card-header bg-white fw-bold">Pengajar Pengampu</div>
+                                <div class="card-body">
+                                    <div class="input-group input-group-sm mb-3">
+                                        <select id="kmSelectPengajar" class="form-select"></select>
+                                        <button class="btn btn-primary fw-semibold" id="kmBtnAddPengajar" type="button">+ Tambah</button>
+                                    </div>
+                                    <div id="kmListPengajar" class="small text-muted">Memuat daftar pengajar...</div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="col-md-6">
+                            <div class="card border-0 shadow-sm h-100">
+                                <div class="card-header bg-white fw-bold">Siswa Peserta</div>
+                                <div class="card-body">
+                                    <div class="input-group input-group-sm mb-3">
+                                        <select id="kmSelectSiswa" class="form-select"></select>
+                                        <button class="btn btn-primary fw-semibold" id="kmBtnAddSiswa" type="button">+ Tambah</button>
+                                    </div>
+                                    <div id="kmListSiswa" class="small text-muted">Memuat daftar siswa...</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </main>
+        </div>
+    </div>
+
+    <div class="lms-modal-backdrop" id="logoutModalBackdrop">
+        <div class="lms-modal-card">
+            <h3 class="lms-modal-title">Konfirmasi Keluar</h3>
+            <p class="lms-modal-desc">Apakah Anda yakin ingin keluar dari akun Administrator LMS?</p>
+            <div class="lms-modal-buttons">
+                <button type="button" class="btn-modal-cancel" id="btnBatalLogout">Batal</button>
+                <button type="button" class="btn-modal-confirm" id="btnKonfirmasiLogout">Ya, Keluar</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="../assets/bootstrap/js/bootstrap.bundle.min.js"></script>
+    <script src="../assets/js/api.js"></script>
+    <script src="../assets/js/auth.js"></script>
+    <script src="../assets/js/admin.js"></script>
+    <script src="../assets/js/ui-common.js"></script>
+</body>
+</html>

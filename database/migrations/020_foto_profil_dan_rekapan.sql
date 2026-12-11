@@ -1,0 +1,18 @@
+ALTER TABLE admin ADD COLUMN IF NOT EXISTS foto_profil VARCHAR(255) DEFAULT NULL;
+ALTER TABLE pengajar ADD COLUMN IF NOT EXISTS foto_profil VARCHAR(255) DEFAULT NULL;
+ALTER TABLE siswa ADD COLUMN IF NOT EXISTS foto_profil VARCHAR(255) DEFAULT NULL;
+
+CREATE TABLE IF NOT EXISTS rekapan_nilai (
+    id_rekapan INT AUTO_INCREMENT PRIMARY KEY,
+    id_kelas INT NOT NULL,
+    id_siswa INT NOT NULL,
+    id_pengajar INT NOT NULL,
+    nilai_tugas DECIMAL(5,2) NOT NULL DEFAULT 0,
+    nilai_kuis DECIMAL(5,2) NOT NULL DEFAULT 0,
+    nilai_keaktifan DECIMAL(5,2) NOT NULL DEFAULT 0,
+    nilai_akhir DECIMAL(5,2) NOT NULL DEFAULT 0,
+    catatan VARCHAR(255) DEFAULT NULL,
+    updated_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
+    UNIQUE KEY uniq_rekap_kelas_siswa (id_kelas, id_siswa),
+    INDEX idx_rekap_siswa (id_siswa)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;

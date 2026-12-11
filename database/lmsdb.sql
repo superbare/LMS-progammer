@@ -36,7 +36,7 @@ CREATE TABLE `absensi` (
   KEY `fk_absensi_pengajar` (`id_pengajar`),
   CONSTRAINT `fk_absensi_kelas` FOREIGN KEY (`id_kelas`) REFERENCES `kelas` (`id_kelas`) ON DELETE CASCADE ON UPDATE CASCADE,
   CONSTRAINT `fk_absensi_pengajar` FOREIGN KEY (`id_pengajar`) REFERENCES `pengajar` (`id_pengajar`) ON DELETE CASCADE ON UPDATE CASCADE
-) ENGINE=InnoDB AUTO_INCREMENT=69 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+) ENGINE=InnoDB AUTO_INCREMENT=75 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 /*!40101 SET character_set_client = @saved_cs_client */;
 
 --
@@ -45,7 +45,7 @@ CREATE TABLE `absensi` (
 
 LOCK TABLES `absensi` WRITE;
 /*!40000 ALTER TABLE `absensi` DISABLE KEYS */;
-INSERT INTO `absensi` VALUES (1,1,1,'2026-10-16','2026-10-16 20:01:28',NULL,'terbuka','siswa'),(2,1,1,'2026-10-18','2026-10-18 19:30:21','2026-10-18 19:57:58','tertutup','siswa'),(3,1,1,'2026-11-18','2026-11-18 10:42:00','2026-11-18 23:42:00','tertutup','siswa'),(4,3,3,'2026-12-01','2026-12-01 00:09:24','2026-12-01 09:09:24','tertutup','siswa'),(5,3,3,'2026-11-17','2026-11-17 07:30:00','2026-11-17 09:00:00','tertutup','siswa'),(6,3,3,'2026-11-24','2026-11-24 07:30:00','2026-11-24 09:00:00','tertutup','siswa'),(7,4,3,'2026-12-01','2026-12-01 00:09:24','2026-12-01 09:09:24','tertutup','siswa'),(8,4,3,'2026-11-21','2026-11-21 07:30:00','2026-11-21 09:00:00','tertutup','siswa'),(9,4,3,'2026-11-28','2026-11-28 07:30:00','2026-11-28 09:00:00','tertutup','siswa'),(10,5,3,'2026-11-19','2026-11-19 07:30:00','2026-11-19 09:00:00','tertutup','siswa'),(11,5,3,'2026-11-26','2026-11-26 07:30:00','2026-11-26 09:00:00','tertutup','siswa'),(12,6,3,'2026-11-22','2026-11-22 07:30:00','2026-11-22 09:00:00','tertutup','siswa'),(13,6,3,'2026-11-29','2026-11-29 07:30:00','2026-11-29 09:00:00','tertutup','siswa'),(14,7,3,'2026-11-23','2026-11-23 07:30:00','2026-11-23 09:00:00','tertutup','siswa'),(15,7,3,'2026-11-27','2026-11-27 07:30:00','2026-11-27 09:00:00','tertutup','siswa'),(16,8,3,'2026-11-25','2026-11-25 07:30:00','2026-11-25 09:00:00','tertutup','siswa'),(17,9,3,'2026-11-20','2026-11-20 07:30:00','2026-11-20 09:00:00','tertutup','siswa'),(18,10,3,'2026-11-18','2026-11-18 07:30:00','2026-11-18 09:00:00','tertutup','siswa'),(19,11,3,'2026-12-01','2026-12-01 00:09:24','2026-12-01 09:09:24','tertutup','siswa'),(20,11,3,'2026-11-26','2026-11-26 07:30:00','2026-11-26 09:00:00','tertutup','siswa'),(21,12,3,'2026-11-30','2026-11-30 07:30:00','2026-11-30 09:00:00','tertutup','siswa'),(22,13,3,'2026-05-15','2026-05-15 07:30:00','2026-05-15 09:00:00','tertutup','siswa'),(23,14,3,'2026-08-03','2026-08-03 07:30:00','2026-08-03 09:00:00','tertutup','siswa'),(24,15,3,'2025-09-07','2025-09-07 07:30:00','2025-09-07 09:00:00','tertutup','siswa'),(25,16,3,'2024-09-22','2024-09-22 07:30:00','2024-09-22 09:00:00','tertutup','siswa'),(26,17,3,'2024-12-31','2024-12-31 07:30:00','2024-12-31 09:00:00','tertutup','siswa'),(27,3,5,'2026-12-07','2026-12-07 21:41:36','2026-12-08 06:41:36','terbuka','siswa'),(28,3,5,'2026-11-23','2026-11-23 07:30:00','2026-11-23 09:00:00','tertutup','siswa'),(29,3,5,'2026-11-30','2026-11-30 07:30:00','2026-11-30 09:00:00','tertutup','siswa'),(30,4,4,'2026-12-07','2026-12-07 21:41:36','2026-12-08 06:41:36','terbuka','siswa'),(31,4,4,'2026-11-27','2026-11-27 07:30:00','2026-11-27 09:00:00','tertutup','siswa'),(32,4,4,'2026-12-04','2026-12-04 07:30:00','2026-12-04 09:00:00','tertutup','siswa'),(33,5,4,'2026-11-25','2026-11-25 07:30:00','2026-11-25 09:00:00','tertutup','siswa'),(34,5,4,'2026-12-02','2026-12-02 07:30:00','2026-12-02 09:00:00','tertutup','siswa'),(35,6,4,'2026-11-28','2026-11-28 07:30:00','2026-11-28 09:00:00','tertutup','siswa'),(36,6,4,'2026-12-05','2026-12-05 07:30:00','2026-12-05 09:00:00','tertutup','siswa'),(37,7,3,'2026-12-07','2026-12-07 21:41:36','2026-12-08 06:41:36','terbuka','siswa'),(38,7,3,'2026-11-29','2026-11-29 07:30:00','2026-11-29 09:00:00','tertutup','siswa'),(39,7,3,'2026-12-03','2026-12-03 07:30:00','2026-12-03 09:00:00','tertutup','siswa'),(40,18,4,'2026-12-07','2026-12-07 21:41:36','2026-12-08 06:41:36','terbuka','siswa'),(41,18,4,'2026-11-30','2026-11-30 07:30:00','2026-11-30 09:00:00','tertutup','siswa'),(42,8,4,'2026-12-01','2026-12-01 07:30:00','2026-12-01 09:00:00','tertutup','siswa'),(43,9,4,'2026-11-26','2026-11-26 07:30:00','2026-11-26 09:00:00','tertutup','siswa'),(44,10,4,'2026-11-24','2026-11-24 07:30:00','2026-11-24 09:00:00','tertutup','siswa'),(45,11,5,'2026-12-07','2026-12-07 21:41:36','2026-12-08 06:41:36','terbuka','siswa'),(46,11,5,'2026-12-02','2026-12-02 07:30:00','2026-12-02 09:00:00','tertutup','siswa'),(47,12,5,'2026-12-06','2026-12-06 07:30:00','2026-12-06 09:00:00','tertutup','siswa'),(48,13,5,'2026-05-21','2026-05-21 07:30:00','2026-05-21 09:00:00','tertutup','siswa'),(49,14,3,'2026-08-09','2026-08-09 07:30:00','2026-08-09 09:00:00','tertutup','siswa'),(50,15,4,'2025-09-13','2025-09-13 07:30:00','2025-09-13 09:00:00','tertutup','siswa'),(51,16,5,'2024-09-28','2024-09-28 07:30:00','2024-09-28 09:00:00','tertutup','siswa'),(52,17,5,'2025-01-06','2025-01-06 07:30:00','2025-01-06 09:00:00','tertutup','siswa'),(53,17,5,'2028-05-27','2028-05-27 00:00:00','2026-12-07 23:01:43','tertutup','manual'),(54,17,5,'2028-02-04','2028-02-04 00:00:00','2026-12-07 23:02:15','tertutup','manual'),(55,17,5,'2029-03-15','2029-03-15 00:00:00','2026-12-07 23:02:30','tertutup','manual'),(56,7,3,'2026-12-23','2026-12-23 22:13:00','2026-12-23 23:54:00','terbuka','manual'),(57,14,3,'2026-12-07','2026-12-07 23:17:00','2026-12-07 23:59:00','tertutup','siswa'),(58,19,3,'2026-12-08','2026-12-08 05:21:37','2026-12-08 14:21:37','terbuka','siswa'),(59,20,3,'2026-12-08','2026-12-08 05:21:37','2026-12-08 14:21:37','terbuka','siswa'),(60,21,3,'2026-12-08','2026-12-08 05:21:37','2026-12-08 14:21:37','terbuka','siswa'),(61,22,4,'2026-12-08','2026-12-08 05:21:37','2026-12-08 14:21:37','terbuka','siswa'),(62,23,4,'2026-12-08','2026-12-08 05:21:37','2026-12-08 14:21:37','terbuka','siswa'),(63,24,4,'2026-12-08','2026-12-08 05:21:37','2026-12-08 14:21:37','terbuka','siswa'),(64,25,5,'2026-12-08','2026-12-08 05:21:37','2026-12-08 14:21:37','terbuka','siswa'),(65,13,5,'2026-12-08','2026-12-08 05:21:37','2026-12-08 14:21:37','terbuka','siswa'),(66,3,5,'2026-12-08','2026-12-08 05:21:37','2026-12-08 14:21:37','terbuka','siswa'),(67,25,5,'2028-02-22','2028-02-22 00:00:00','2026-12-08 06:26:28','tertutup','manual'),(68,25,5,'2028-10-31','2028-10-31 00:00:00','2026-12-08 06:26:49','tertutup','manual');
+INSERT INTO `absensi` VALUES (1,1,1,'2026-10-16','2026-10-16 20:01:28',NULL,'terbuka','siswa'),(2,1,1,'2026-10-18','2026-10-18 19:30:21','2026-10-18 19:57:58','tertutup','siswa'),(3,1,1,'2026-11-18','2026-11-18 10:42:00','2026-11-18 23:42:00','tertutup','siswa'),(4,3,3,'2026-12-01','2026-12-01 00:09:24','2026-12-01 09:09:24','tertutup','siswa'),(5,3,3,'2026-11-17','2026-11-17 07:30:00','2026-11-17 09:00:00','tertutup','siswa'),(6,3,3,'2026-11-24','2026-11-24 07:30:00','2026-11-24 09:00:00','tertutup','siswa'),(7,4,3,'2026-12-01','2026-12-01 00:09:24','2026-12-01 09:09:24','tertutup','siswa'),(8,4,3,'2026-11-21','2026-11-21 07:30:00','2026-11-21 09:00:00','tertutup','siswa'),(9,4,3,'2026-11-28','2026-11-28 07:30:00','2026-11-28 09:00:00','tertutup','siswa'),(10,5,3,'2026-11-19','2026-11-19 07:30:00','2026-11-19 09:00:00','tertutup','siswa'),(11,5,3,'2026-11-26','2026-11-26 07:30:00','2026-11-26 09:00:00','tertutup','siswa'),(12,6,3,'2026-11-22','2026-11-22 07:30:00','2026-11-22 09:00:00','tertutup','siswa'),(13,6,3,'2026-11-29','2026-11-29 07:30:00','2026-11-29 09:00:00','tertutup','siswa'),(14,7,3,'2026-11-23','2026-11-23 07:30:00','2026-11-23 09:00:00','tertutup','siswa'),(15,7,3,'2026-11-27','2026-11-27 07:30:00','2026-11-27 09:00:00','tertutup','siswa'),(16,8,3,'2026-11-25','2026-11-25 07:30:00','2026-11-25 09:00:00','tertutup','siswa'),(17,9,3,'2026-11-20','2026-11-20 07:30:00','2026-11-20 09:00:00','tertutup','siswa'),(18,10,3,'2026-11-18','2026-11-18 07:30:00','2026-11-18 09:00:00','tertutup','siswa'),(19,11,3,'2026-12-01','2026-12-01 00:09:24','2026-12-01 09:09:24','tertutup','siswa'),(20,11,3,'2026-11-26','2026-11-26 07:30:00','2026-11-26 09:00:00','tertutup','siswa'),(21,12,3,'2026-11-30','2026-11-30 07:30:00','2026-11-30 09:00:00','tertutup','siswa'),(22,13,3,'2026-05-15','2026-05-15 07:30:00','2026-05-15 09:00:00','tertutup','siswa'),(23,14,3,'2026-08-03','2026-08-03 07:30:00','2026-08-03 09:00:00','tertutup','siswa'),(24,15,3,'2025-09-07','2025-09-07 07:30:00','2025-09-07 09:00:00','tertutup','siswa'),(25,16,3,'2024-09-22','2024-09-22 07:30:00','2024-09-22 09:00:00','tertutup','siswa'),(26,17,3,'2024-12-31','2024-12-31 07:30:00','2024-12-31 09:00:00','tertutup','siswa'),(27,3,5,'2026-12-07','2026-12-07 21:41:36','2026-12-08 06:41:36','tertutup','siswa'),(28,3,5,'2026-11-23','2026-11-23 07:30:00','2026-11-23 09:00:00','tertutup','siswa'),(29,3,5,'2026-11-30','2026-11-30 07:30:00','2026-11-30 09:00:00','tertutup','siswa'),(30,4,4,'2026-12-07','2026-12-07 21:41:36','2026-12-08 06:41:36','tertutup','siswa'),(31,4,4,'2026-11-27','2026-11-27 07:30:00','2026-11-27 09:00:00','tertutup','siswa'),(32,4,4,'2026-12-04','2026-12-04 07:30:00','2026-12-04 09:00:00','tertutup','siswa'),(33,5,4,'2026-11-25','2026-11-25 07:30:00','2026-11-25 09:00:00','tertutup','siswa'),(34,5,4,'2026-12-02','2026-12-02 07:30:00','2026-12-02 09:00:00','tertutup','siswa'),(35,6,4,'2026-11-28','2026-11-28 07:30:00','2026-11-28 09:00:00','tertutup','siswa'),(36,6,4,'2026-12-05','2026-12-05 07:30:00','2026-12-05 09:00:00','tertutup','siswa'),(37,7,3,'2026-12-07','2026-12-07 21:41:36','2026-12-08 06:41:36','tertutup','siswa'),(38,7,3,'2026-11-29','2026-11-29 07:30:00','2026-11-29 09:00:00','tertutup','siswa'),(39,7,3,'2026-12-03','2026-12-03 07:30:00','2026-12-03 09:00:00','tertutup','siswa'),(40,18,4,'2026-12-07','2026-12-07 21:41:36','2026-12-08 06:41:36','tertutup','siswa'),(41,18,4,'2026-11-30','2026-11-30 07:30:00','2026-11-30 09:00:00','tertutup','siswa'),(42,8,4,'2026-12-01','2026-12-01 07:30:00','2026-12-01 09:00:00','tertutup','siswa'),(43,9,4,'2026-11-26','2026-11-26 07:30:00','2026-11-26 09:00:00','tertutup','siswa'),(44,10,4,'2026-11-24','2026-11-24 07:30:00','2026-11-24 09:00:00','tertutup','siswa'),(45,11,5,'2026-12-07','2026-12-07 21:41:36','2026-12-08 06:41:36','tertutup','siswa'),(46,11,5,'2026-12-02','2026-12-02 07:30:00','2026-12-02 09:00:00','tertutup','siswa'),(47,12,5,'2026-12-06','2026-12-06 07:30:00','2026-12-06 09:00:00','tertutup','siswa'),(48,13,5,'2026-05-21','2026-05-21 07:30:00','2026-05-21 09:00:00','tertutup','siswa'),(49,14,3,'2026-08-09','2026-08-09 07:30:00','2026-08-09 09:00:00','tertutup','siswa'),(50,15,4,'2025-09-13','2025-09-13 07:30:00','2025-09-13 09:00:00','tertutup','siswa'),(51,16,5,'2024-09-28','2024-09-28 07:30:00','2024-09-28 09:00:00','tertutup','siswa'),(52,17,5,'2025-01-06','2025-01-06 07:30:00','2025-01-06 09:00:00','tertutup','siswa'),(53,17,5,'2028-05-27','2028-05-27 00:00:00','2026-12-07 23:01:43','tertutup','manual'),(54,17,5,'2028-02-04','2028-02-04 00:00:00','2026-12-07 23:02:15','tertutup','manual'),(55,17,5,'2029-03-15','2029-03-15 00:00:00','2026-12-07 23:02:30','tertutup','manual'),(56,7,3,'2026-12-23','2026-12-23 22:13:00','2026-12-23 23:54:00','terbuka','manual'),(57,14,3,'2026-12-07','2026-12-07 23:17:00','2026-12-07 23:59:00','tertutup','siswa'),(58,19,3,'2026-12-08','2026-12-08 05:21:37','2026-12-08 14:21:37','tertutup','siswa'),(59,20,3,'2026-12-08','2026-12-08 05:21:37','2026-12-08 14:21:37','tertutup','siswa'),(60,21,3,'2026-12-08','2026-12-08 05:21:37','2026-12-08 14:21:37','tertutup','siswa'),(61,22,4,'2026-12-08','2026-12-08 05:21:37','2026-12-08 14:21:37','tertutup','siswa'),(62,23,4,'2026-12-08','2026-12-08 05:21:37','2026-12-08 14:21:37','tertutup','siswa'),(63,24,4,'2026-12-08','2026-12-08 05:21:37','2026-12-08 14:21:37','tertutup','siswa'),(64,25,5,'2026-12-08','2026-12-08 05:21:37','2026-12-08 14:21:37','tertutup','siswa'),(65,13,5,'2026-12-08','2026-12-08 05:21:37','2026-12-08 14:21:37','tertutup','siswa'),(66,3,5,'2026-12-08','2026-12-08 05:21:37','2026-12-08 14:21:37','tertutup','siswa'),(67,25,5,'2028-02-22','2028-02-22 00:00:00','2026-12-08 06:26:28','tertutup','manual'),(68,25,5,'2028-10-31','2028-10-31 00:00:00','2026-12-08 06:26:49','tertutup','manual'),(69,25,5,'2028-02-08','2028-02-08 00:00:00','2026-12-08 12:53:11','tertutup','manual'),(70,25,5,'2029-04-11','2029-04-11 00:00:00','2026-12-08 13:27:42','tertutup','manual'),(71,25,5,'2029-04-25','2029-04-25 00:00:00','2026-12-11 19:12:22','tertutup','manual'),(72,22,4,'2026-12-11','2026-12-11 19:31:00','2026-12-11 21:31:00','terbuka','siswa'),(73,25,5,'2028-09-11','2028-09-11 00:00:00','2026-12-11 19:36:24','tertutup','manual'),(74,25,5,'2028-06-25','2028-06-25 00:00:00','2026-12-11 19:37:49','tertutup','manual');
 /*!40000 ALTER TABLE `absensi` ENABLE KEYS */;
 UNLOCK TABLES;
 
@@ -64,6 +64,7 @@ CREATE TABLE `admin` (
   `email` varchar(255) DEFAULT NULL,
   `is_active` tinyint(1) NOT NULL DEFAULT 1,
   `deleted_at` datetime DEFAULT NULL,
+  `foto_profil` varchar(255) DEFAULT NULL,
   PRIMARY KEY (`id_admin`),
   UNIQUE KEY `kode_admin` (`kode_admin`),
   UNIQUE KEY `unique_email_admin` (`email`)
@@ -76,7 +77,7 @@ CREATE TABLE `admin` (
 
 LOCK TABLES `admin` WRITE;
 /*!40000 ALTER TABLE `admin` DISABLE KEYS */;
-INSERT INTO `admin` VALUES (1,'ADM001','Administrator LMS','$2y$12$LKEhpTf5yQY4YJDzw4Yl.EpG/pgAfr9fGe2huuSBbSeJEUddgA/a',NULL,0,'2026-12-08 06:21:37'),(2,'7777','admin','$2y$10$mrXsZkzsblWhRCHRP8lAe.8Lf4rIR/AgjZtdliDi/ZTPR92d01Eqy',NULL,0,'2026-12-08 06:21:37'),(4,'7700','Admin Sekolah','$2y$10$c9FLyR69U0pk/yhMoc2UgugkPQTSg0iWCUDsh8OxL8UabdcL4W4.G','admin.sekolah@lms.sch.id',1,NULL);
+INSERT INTO `admin` VALUES (1,'ADM001','Administrator LMS','$2y$12$LKEhpTf5yQY4YJDzw4Yl.EpG/pgAfr9fGe2huuSBbSeJEUddgA/a',NULL,0,'2026-12-08 06:21:37',NULL),(2,'7777','admin','$2y$10$mrXsZkzsblWhRCHRP8lAe.8Lf4rIR/AgjZtdliDi/ZTPR92d01Eqy',NULL,0,'2026-12-08 06:21:37',NULL),(4,'7700','Admin Sekolah','$2y$10$c9FLyR69U0pk/yhMoc2UgugkPQTSg0iWCUDsh8OxL8UabdcL4W4.G','admin.sekolah@lms.sch.id',1,NULL,NULL);
 /*!40000 ALTER TABLE `admin` ENABLE KEYS */;
 UNLOCK TABLES;
 
@@ -100,7 +101,7 @@ CREATE TABLE `admin_audit_logs` (
   KEY `idx_audit_admin` (`id_admin`),
   KEY `idx_audit_created` (`created_at`),
   CONSTRAINT `fk_audit_admin` FOREIGN KEY (`id_admin`) REFERENCES `admin` (`id_admin`) ON DELETE CASCADE ON UPDATE CASCADE
-) ENGINE=InnoDB AUTO_INCREMENT=13 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+) ENGINE=InnoDB AUTO_INCREMENT=23 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 /*!40101 SET character_set_client = @saved_cs_client */;
 
 --
@@ -109,7 +110,7 @@ CREATE TABLE `admin_audit_logs` (
 
 LOCK TABLES `admin_audit_logs` WRITE;
 /*!40000 ALTER TABLE `admin_audit_logs` DISABLE KEYS */;
-INSERT INTO `admin_audit_logs` VALUES (1,4,'SOFT_DELETE_USER','siswa',6,'Soft delete siswa 3301 (Budi Santoso); relasi aktif=79.','::1','2026-12-07 08:57:12'),(2,4,'RESTORE_USER','siswa',6,'Memulihkan akun siswa 3301 (Budi Santoso).','::1','2026-12-07 08:57:12'),(3,4,'SOFT_DELETE_USER','siswa',6,'Soft delete siswa 3301 (Budi Santoso); relasi aktif=101.','::1','2026-12-07 23:01:41'),(4,4,'RESTORE_USER','siswa',6,'Memulihkan akun siswa 3301 (Budi Santoso).','::1','2026-12-07 23:01:41'),(5,4,'SOFT_DELETE_USER','siswa',6,'Soft delete siswa 3301 (Budi Santoso); relasi aktif=101.','::1','2026-12-07 23:02:12'),(6,4,'RESTORE_USER','siswa',6,'Memulihkan akun siswa 3301 (Budi Santoso).','::1','2026-12-07 23:02:12'),(7,4,'SOFT_DELETE_USER','siswa',6,'Soft delete siswa 3301 (Budi Santoso); relasi aktif=101.','::1','2026-12-07 23:02:27'),(8,4,'RESTORE_USER','siswa',6,'Memulihkan akun siswa 3301 (Budi Santoso).','::1','2026-12-07 23:02:27'),(9,4,'SOFT_DELETE_USER','siswa',6,'Soft delete siswa 3301 (Budi Santoso); relasi aktif=95.','::1','2026-12-08 06:26:27'),(10,4,'RESTORE_USER','siswa',6,'Memulihkan akun siswa 3301 (Budi Santoso).','::1','2026-12-08 06:26:28'),(11,4,'SOFT_DELETE_USER','siswa',6,'Soft delete siswa 3301 (Budi Santoso); relasi aktif=95.','::1','2026-12-08 06:26:46'),(12,4,'RESTORE_USER','siswa',6,'Memulihkan akun siswa 3301 (Budi Santoso).','::1','2026-12-08 06:26:47');
+INSERT INTO `admin_audit_logs` VALUES (1,4,'SOFT_DELETE_USER','siswa',6,'Soft delete siswa 3301 (Budi Santoso); relasi aktif=79.','::1','2026-12-07 08:57:12'),(2,4,'RESTORE_USER','siswa',6,'Memulihkan akun siswa 3301 (Budi Santoso).','::1','2026-12-07 08:57:12'),(3,4,'SOFT_DELETE_USER','siswa',6,'Soft delete siswa 3301 (Budi Santoso); relasi aktif=101.','::1','2026-12-07 23:01:41'),(4,4,'RESTORE_USER','siswa',6,'Memulihkan akun siswa 3301 (Budi Santoso).','::1','2026-12-07 23:01:41'),(5,4,'SOFT_DELETE_USER','siswa',6,'Soft delete siswa 3301 (Budi Santoso); relasi aktif=101.','::1','2026-12-07 23:02:12'),(6,4,'RESTORE_USER','siswa',6,'Memulihkan akun siswa 3301 (Budi Santoso).','::1','2026-12-07 23:02:12'),(7,4,'SOFT_DELETE_USER','siswa',6,'Soft delete siswa 3301 (Budi Santoso); relasi aktif=101.','::1','2026-12-07 23:02:27'),(8,4,'RESTORE_USER','siswa',6,'Memulihkan akun siswa 3301 (Budi Santoso).','::1','2026-12-07 23:02:27'),(9,4,'SOFT_DELETE_USER','siswa',6,'Soft delete siswa 3301 (Budi Santoso); relasi aktif=95.','::1','2026-12-08 06:26:27'),(10,4,'RESTORE_USER','siswa',6,'Memulihkan akun siswa 3301 (Budi Santoso).','::1','2026-12-08 06:26:28'),(11,4,'SOFT_DELETE_USER','siswa',6,'Soft delete siswa 3301 (Budi Santoso); relasi aktif=95.','::1','2026-12-08 06:26:46'),(12,4,'RESTORE_USER','siswa',6,'Memulihkan akun siswa 3301 (Budi Santoso).','::1','2026-12-08 06:26:47'),(13,4,'SOFT_DELETE_USER','siswa',6,'Soft delete siswa 3301 (Budi Santoso); relasi aktif=95.','::1','2026-12-08 12:53:07'),(14,4,'RESTORE_USER','siswa',6,'Memulihkan akun siswa 3301 (Budi Santoso).','::1','2026-12-08 12:53:08'),(15,4,'SOFT_DELETE_USER','siswa',6,'Soft delete siswa 3301 (Budi Santoso); relasi aktif=95.','::1','2026-12-08 13:27:28'),(16,4,'RESTORE_USER','siswa',6,'Memulihkan akun siswa 3301 (Budi Santoso).','::1','2026-12-08 13:27:28'),(17,4,'SOFT_DELETE_USER','siswa',6,'Soft delete siswa 3301 (Budi Santoso); relasi aktif=95.','::1','2026-12-11 19:12:16'),(18,4,'RESTORE_USER','siswa',6,'Memulihkan akun siswa 3301 (Budi Santoso).','::1','2026-12-11 19:12:17'),(19,4,'SOFT_DELETE_USER','siswa',6,'Soft delete siswa 3301 (Budi Santoso); relasi aktif=95.','::1','2026-12-11 19:36:18'),(20,4,'RESTORE_USER','siswa',6,'Memulihkan akun siswa 3301 (Budi Santoso).','::1','2026-12-11 19:36:18'),(21,4,'SOFT_DELETE_USER','siswa',6,'Soft delete siswa 3301 (Budi Santoso); relasi aktif=95.','::1','2026-12-11 19:37:45'),(22,4,'RESTORE_USER','siswa',6,'Memulihkan akun siswa 3301 (Budi Santoso).','::1','2026-12-11 19:37:45');
 /*!40000 ALTER TABLE `admin_audit_logs` ENABLE KEYS */;
 UNLOCK TABLES;
 
@@ -169,7 +170,7 @@ CREATE TABLE `kehadiran` (
   KEY `fk_kehadiran_siswa` (`id_siswa`),
   CONSTRAINT `fk_kehadiran_absensi` FOREIGN KEY (`id_absensi`) REFERENCES `absensi` (`id_absensi`) ON DELETE CASCADE ON UPDATE CASCADE,
   CONSTRAINT `fk_kehadiran_siswa` FOREIGN KEY (`id_siswa`) REFERENCES `siswa` (`id_siswa`) ON DELETE CASCADE ON UPDATE CASCADE
-) ENGINE=InnoDB AUTO_INCREMENT=93 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+) ENGINE=InnoDB AUTO_INCREMENT=100 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 /*!40101 SET character_set_client = @saved_cs_client */;
 
 --
@@ -178,7 +179,7 @@ CREATE TABLE `kehadiran` (
 
 LOCK TABLES `kehadiran` WRITE;
 /*!40000 ALTER TABLE `kehadiran` DISABLE KEYS */;
-INSERT INTO `kehadiran` VALUES (1,1,1,'2026-10-16 20:06:58','hadir',NULL,NULL),(2,3,1,'2026-11-18 10:43:42','hadir',NULL,NULL),(3,5,5,'2026-11-17 07:45:00','hadir',NULL,NULL),(4,5,6,'2026-11-17 07:50:00','hadir',NULL,NULL),(5,6,5,'2026-11-24 07:45:00','hadir',NULL,NULL),(6,6,6,'2026-11-24 07:50:00','izin','Lomba Olimpiade Matematika',NULL),(7,8,5,'2026-11-21 07:45:00','hadir',NULL,NULL),(8,8,6,'2026-11-21 07:50:00','hadir',NULL,NULL),(9,9,5,'2026-11-28 07:45:00','izin','[Sakit] Demam ringan, istirahat',NULL),(10,9,6,'2026-11-28 07:50:00','hadir',NULL,NULL),(11,10,5,'2026-11-19 07:45:00','hadir',NULL,NULL),(12,10,6,'2026-11-19 07:50:00','hadir',NULL,NULL),(13,11,5,'2026-11-26 07:45:00','hadir',NULL,NULL),(14,11,6,'2026-11-26 07:50:00','hadir',NULL,NULL),(15,12,5,'2026-11-22 07:45:00','hadir',NULL,NULL),(16,12,6,'2026-11-22 07:50:00','hadir',NULL,NULL),(17,13,5,'2026-11-29 07:45:00','hadir',NULL,NULL),(18,13,6,'2026-11-29 07:50:00','alpa',NULL,NULL),(19,14,5,'2026-11-23 07:45:00','hadir',NULL,NULL),(20,14,6,'2026-11-23 07:50:00','hadir',NULL,NULL),(21,15,5,'2026-11-27 07:45:00','hadir',NULL,NULL),(22,15,6,'2026-11-27 07:50:00','hadir',NULL,NULL),(23,16,5,'2026-11-25 07:45:00','hadir',NULL,NULL),(24,16,6,'2026-11-25 07:50:00','hadir',NULL,NULL),(25,17,5,'2026-11-20 07:45:00','hadir',NULL,NULL),(26,17,6,'2026-11-20 07:50:00','hadir',NULL,NULL),(27,18,5,'2026-11-18 07:45:00','hadir',NULL,NULL),(28,18,6,'2026-11-18 07:50:00','hadir',NULL,NULL),(29,20,5,'2026-11-26 07:45:00','hadir',NULL,NULL),(30,20,6,'2026-11-26 07:50:00','hadir',NULL,NULL),(31,21,5,'2026-11-30 07:45:00','hadir',NULL,NULL),(32,21,6,'2026-11-30 07:50:00','hadir',NULL,NULL),(33,22,5,'2026-05-15 07:45:00','hadir',NULL,NULL),(34,22,6,'2026-05-15 07:50:00','hadir',NULL,NULL),(35,23,5,'2026-08-03 07:45:00','hadir',NULL,NULL),(36,23,6,'2026-08-03 07:50:00','hadir',NULL,NULL),(37,24,5,'2025-09-07 07:45:00','hadir',NULL,NULL),(38,24,6,'2025-09-07 07:50:00','hadir',NULL,NULL),(39,25,5,'2024-09-22 07:45:00','hadir',NULL,NULL),(40,25,6,'2024-09-22 07:50:00','hadir',NULL,NULL),(41,26,5,'2024-12-31 07:45:00','hadir',NULL,NULL),(42,26,6,'2024-12-31 07:50:00','hadir',NULL,NULL),(43,28,5,'2026-11-23 07:45:00','hadir',NULL,NULL),(44,28,6,'2026-11-23 07:50:00','hadir',NULL,NULL),(45,29,5,'2026-11-30 07:45:00','hadir',NULL,NULL),(46,29,6,'2026-11-30 07:50:00','izin','Lomba Olimpiade Matematika',NULL),(47,31,5,'2026-11-27 07:45:00','hadir',NULL,NULL),(48,31,6,'2026-11-27 07:50:00','hadir',NULL,NULL),(49,32,5,'2026-12-04 07:45:00','izin','[Sakit] Demam ringan, istirahat',NULL),(50,32,6,'2026-12-04 07:50:00','hadir',NULL,NULL),(51,33,5,'2026-11-25 07:45:00','hadir',NULL,NULL),(52,33,6,'2026-11-25 07:50:00','hadir',NULL,NULL),(53,34,5,'2026-12-02 07:45:00','hadir',NULL,NULL),(54,34,6,'2026-12-02 07:50:00','hadir',NULL,NULL),(55,35,5,'2026-11-28 07:45:00','hadir',NULL,NULL),(56,35,6,'2026-11-28 07:50:00','hadir',NULL,NULL),(57,36,5,'2026-12-05 07:45:00','hadir',NULL,NULL),(58,36,6,'2026-12-05 07:50:00','alpa',NULL,NULL),(59,38,5,'2026-11-29 07:45:00','hadir',NULL,NULL),(60,38,6,'2026-11-29 07:50:00','hadir',NULL,NULL),(61,39,5,'2026-12-03 07:45:00','hadir',NULL,NULL),(62,39,6,'2026-12-03 07:50:00','hadir',NULL,NULL),(63,41,5,'2026-11-30 07:45:00','hadir',NULL,NULL),(64,41,6,'2026-11-30 07:50:00','izin','Mengikuti kegiatan OSIS tingkat kota',NULL),(65,42,5,'2026-12-01 07:45:00','hadir',NULL,NULL),(66,42,6,'2026-12-01 07:50:00','hadir',NULL,NULL),(67,43,5,'2026-11-26 07:45:00','hadir',NULL,NULL),(68,43,6,'2026-11-26 07:50:00','hadir',NULL,NULL),(69,44,5,'2026-11-24 07:45:00','hadir',NULL,NULL),(70,44,6,'2026-11-24 07:50:00','hadir',NULL,NULL),(71,46,5,'2026-12-02 07:45:00','hadir',NULL,NULL),(72,46,6,'2026-12-02 07:50:00','hadir',NULL,NULL),(73,47,5,'2026-12-06 07:45:00','hadir',NULL,NULL),(74,47,6,'2026-12-06 07:50:00','hadir',NULL,NULL),(75,48,5,'2026-05-21 07:45:00','hadir',NULL,NULL),(76,48,6,'2026-05-21 07:50:00','hadir',NULL,NULL),(77,49,5,'2026-08-09 07:45:00','hadir',NULL,NULL),(78,49,6,'2026-08-09 07:50:00','hadir',NULL,NULL),(79,50,5,'2025-09-13 07:45:00','hadir',NULL,NULL),(80,50,6,'2025-09-13 07:50:00','hadir',NULL,NULL),(81,51,5,'2024-09-28 07:45:00','hadir',NULL,NULL),(82,51,6,'2024-09-28 07:50:00','hadir',NULL,NULL),(83,52,5,'2025-01-06 07:45:00','hadir',NULL,NULL),(84,52,6,'2025-01-06 07:50:00','hadir',NULL,NULL),(85,53,5,'2026-12-07 23:01:43','sakit',NULL,'Demam'),(86,54,5,'2026-12-07 23:02:15','sakit',NULL,'Demam'),(87,55,5,'2026-12-07 23:02:30','sakit',NULL,'Demam'),(88,56,5,'2026-12-07 23:13:17','alpa',NULL,NULL),(89,56,6,'2026-12-07 23:13:17','hadir',NULL,NULL),(90,45,5,'2026-12-07 23:28:38','hadir',NULL,NULL),(91,67,5,'2026-12-08 06:26:28','sakit',NULL,'Demam'),(92,68,5,'2026-12-08 06:26:49','sakit',NULL,'Demam');
+INSERT INTO `kehadiran` VALUES (1,1,1,'2026-10-16 20:06:58','hadir',NULL,NULL),(2,3,1,'2026-11-18 10:43:42','hadir',NULL,NULL),(3,5,5,'2026-11-17 07:45:00','hadir',NULL,NULL),(4,5,6,'2026-11-17 07:50:00','hadir',NULL,NULL),(5,6,5,'2026-11-24 07:45:00','hadir',NULL,NULL),(6,6,6,'2026-11-24 07:50:00','izin','Lomba Olimpiade Matematika',NULL),(7,8,5,'2026-11-21 07:45:00','hadir',NULL,NULL),(8,8,6,'2026-11-21 07:50:00','hadir',NULL,NULL),(9,9,5,'2026-11-28 07:45:00','izin','[Sakit] Demam ringan, istirahat',NULL),(10,9,6,'2026-11-28 07:50:00','hadir',NULL,NULL),(11,10,5,'2026-11-19 07:45:00','hadir',NULL,NULL),(12,10,6,'2026-11-19 07:50:00','hadir',NULL,NULL),(13,11,5,'2026-11-26 07:45:00','hadir',NULL,NULL),(14,11,6,'2026-11-26 07:50:00','hadir',NULL,NULL),(15,12,5,'2026-11-22 07:45:00','hadir',NULL,NULL),(16,12,6,'2026-11-22 07:50:00','hadir',NULL,NULL),(17,13,5,'2026-11-29 07:45:00','hadir',NULL,NULL),(18,13,6,'2026-11-29 07:50:00','alpa',NULL,NULL),(19,14,5,'2026-11-23 07:45:00','hadir',NULL,NULL),(20,14,6,'2026-11-23 07:50:00','hadir',NULL,NULL),(21,15,5,'2026-11-27 07:45:00','hadir',NULL,NULL),(22,15,6,'2026-11-27 07:50:00','hadir',NULL,NULL),(23,16,5,'2026-11-25 07:45:00','hadir',NULL,NULL),(24,16,6,'2026-11-25 07:50:00','hadir',NULL,NULL),(25,17,5,'2026-11-20 07:45:00','hadir',NULL,NULL),(26,17,6,'2026-11-20 07:50:00','hadir',NULL,NULL),(27,18,5,'2026-11-18 07:45:00','hadir',NULL,NULL),(28,18,6,'2026-11-18 07:50:00','hadir',NULL,NULL),(29,20,5,'2026-11-26 07:45:00','hadir',NULL,NULL),(30,20,6,'2026-11-26 07:50:00','hadir',NULL,NULL),(31,21,5,'2026-11-30 07:45:00','hadir',NULL,NULL),(32,21,6,'2026-11-30 07:50:00','hadir',NULL,NULL),(33,22,5,'2026-05-15 07:45:00','hadir',NULL,NULL),(34,22,6,'2026-05-15 07:50:00','hadir',NULL,NULL),(35,23,5,'2026-08-03 07:45:00','hadir',NULL,NULL),(36,23,6,'2026-08-03 07:50:00','hadir',NULL,NULL),(37,24,5,'2025-09-07 07:45:00','hadir',NULL,NULL),(38,24,6,'2025-09-07 07:50:00','hadir',NULL,NULL),(39,25,5,'2024-09-22 07:45:00','hadir',NULL,NULL),(40,25,6,'2024-09-22 07:50:00','hadir',NULL,NULL),(41,26,5,'2024-12-31 07:45:00','hadir',NULL,NULL),(42,26,6,'2024-12-31 07:50:00','hadir',NULL,NULL),(43,28,5,'2026-11-23 07:45:00','hadir',NULL,NULL),(44,28,6,'2026-11-23 07:50:00','hadir',NULL,NULL),(45,29,5,'2026-11-30 07:45:00','hadir',NULL,NULL),(46,29,6,'2026-11-30 07:50:00','izin','Lomba Olimpiade Matematika',NULL),(47,31,5,'2026-11-27 07:45:00','hadir',NULL,NULL),(48,31,6,'2026-11-27 07:50:00','hadir',NULL,NULL),(49,32,5,'2026-12-04 07:45:00','izin','[Sakit] Demam ringan, istirahat',NULL),(50,32,6,'2026-12-04 07:50:00','hadir',NULL,NULL),(51,33,5,'2026-11-25 07:45:00','hadir',NULL,NULL),(52,33,6,'2026-11-25 07:50:00','hadir',NULL,NULL),(53,34,5,'2026-12-02 07:45:00','hadir',NULL,NULL),(54,34,6,'2026-12-02 07:50:00','hadir',NULL,NULL),(55,35,5,'2026-11-28 07:45:00','hadir',NULL,NULL),(56,35,6,'2026-11-28 07:50:00','hadir',NULL,NULL),(57,36,5,'2026-12-05 07:45:00','hadir',NULL,NULL),(58,36,6,'2026-12-05 07:50:00','alpa',NULL,NULL),(59,38,5,'2026-11-29 07:45:00','hadir',NULL,NULL),(60,38,6,'2026-11-29 07:50:00','hadir',NULL,NULL),(61,39,5,'2026-12-03 07:45:00','hadir',NULL,NULL),(62,39,6,'2026-12-03 07:50:00','hadir',NULL,NULL),(63,41,5,'2026-11-30 07:45:00','hadir',NULL,NULL),(64,41,6,'2026-11-30 07:50:00','izin','Mengikuti kegiatan OSIS tingkat kota',NULL),(65,42,5,'2026-12-01 07:45:00','hadir',NULL,NULL),(66,42,6,'2026-12-01 07:50:00','hadir',NULL,NULL),(67,43,5,'2026-11-26 07:45:00','hadir',NULL,NULL),(68,43,6,'2026-11-26 07:50:00','hadir',NULL,NULL),(69,44,5,'2026-11-24 07:45:00','hadir',NULL,NULL),(70,44,6,'2026-11-24 07:50:00','hadir',NULL,NULL),(71,46,5,'2026-12-02 07:45:00','hadir',NULL,NULL),(72,46,6,'2026-12-02 07:50:00','hadir',NULL,NULL),(73,47,5,'2026-12-06 07:45:00','hadir',NULL,NULL),(74,47,6,'2026-12-06 07:50:00','hadir',NULL,NULL),(75,48,5,'2026-05-21 07:45:00','hadir',NULL,NULL),(76,48,6,'2026-05-21 07:50:00','hadir',NULL,NULL),(77,49,5,'2026-08-09 07:45:00','hadir',NULL,NULL),(78,49,6,'2026-08-09 07:50:00','hadir',NULL,NULL),(79,50,5,'2025-09-13 07:45:00','hadir',NULL,NULL),(80,50,6,'2025-09-13 07:50:00','hadir',NULL,NULL),(81,51,5,'2024-09-28 07:45:00','hadir',NULL,NULL),(82,51,6,'2024-09-28 07:50:00','hadir',NULL,NULL),(83,52,5,'2025-01-06 07:45:00','hadir',NULL,NULL),(84,52,6,'2025-01-06 07:50:00','hadir',NULL,NULL),(85,53,5,'2026-12-07 23:01:43','sakit',NULL,'Demam'),(86,54,5,'2026-12-07 23:02:15','sakit',NULL,'Demam'),(87,55,5,'2026-12-07 23:02:30','sakit',NULL,'Demam'),(88,56,5,'2026-12-07 23:13:17','alpa',NULL,NULL),(89,56,6,'2026-12-07 23:13:17','hadir',NULL,NULL),(90,45,5,'2026-12-07 23:28:38','hadir',NULL,NULL),(91,67,5,'2026-12-08 06:26:28','sakit',NULL,'Demam'),(92,68,5,'2026-12-08 06:26:49','sakit',NULL,'Demam'),(93,69,5,'2026-12-08 12:53:11','sakit',NULL,'Demam'),(94,70,5,'2026-12-08 13:27:42','sakit',NULL,'Demam'),(95,71,5,'2026-12-11 19:12:22','sakit',NULL,'Demam'),(96,72,5,'2026-12-11 19:31:50','hadir',NULL,NULL),(97,73,5,'2026-12-11 19:36:24','sakit',NULL,'Demam'),(98,74,5,'2026-12-11 19:37:49','sakit',NULL,'Demam'),(99,72,6,'2026-12-11 19:43:15','izin','malas',NULL);
 /*!40000 ALTER TABLE `kehadiran` ENABLE KEYS */;
 UNLOCK TABLES;
 
@@ -349,7 +350,7 @@ CREATE TABLE `login_attempts` (
   `updated_at` datetime NOT NULL DEFAULT current_timestamp() ON UPDATE current_timestamp(),
   PRIMARY KEY (`id_attempt`),
   UNIQUE KEY `uq_login_attempt_ident_ip` (`identifier`,`ip_address`)
-) ENGINE=InnoDB AUTO_INCREMENT=13 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+) ENGINE=InnoDB AUTO_INCREMENT=18 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 /*!40101 SET character_set_client = @saved_cs_client */;
 
 --
@@ -358,7 +359,7 @@ CREATE TABLE `login_attempts` (
 
 LOCK TABLES `login_attempts` WRITE;
 /*!40000 ALTER TABLE `login_attempts` DISABLE KEYS */;
-INSERT INTO `login_attempts` VALUES (1,'9999','::1',2,NULL,'2026-12-08 06:26:43');
+INSERT INTO `login_attempts` VALUES (1,'9999','::1',2,NULL,'2026-12-11 19:37:41');
 /*!40000 ALTER TABLE `login_attempts` ENABLE KEYS */;
 UNLOCK TABLES;
 
@@ -456,6 +457,38 @@ INSERT INTO `migrations` VALUES (1,'001_tugas_kolom_waktu_mulai.sql',1,'2026-09-
 UNLOCK TABLES;
 
 --
+-- Table structure for table `notifikasi`
+--
+
+DROP TABLE IF EXISTS `notifikasi`;
+/*!40101 SET @saved_cs_client     = @@character_set_client */;
+/*!40101 SET character_set_client = utf8 */;
+CREATE TABLE `notifikasi` (
+  `id_notifikasi` int(11) NOT NULL AUTO_INCREMENT,
+  `role_penerima` enum('admin','pengajar','siswa') NOT NULL,
+  `id_penerima` int(11) NOT NULL,
+  `judul` varchar(180) NOT NULL,
+  `pesan` text NOT NULL,
+  `tipe` varchar(40) NOT NULL DEFAULT 'info',
+  `tautan` varchar(255) DEFAULT NULL,
+  `is_read` tinyint(1) NOT NULL DEFAULT 0,
+  `dibaca_pada` datetime DEFAULT NULL,
+  `created_at` datetime NOT NULL DEFAULT current_timestamp(),
+  PRIMARY KEY (`id_notifikasi`),
+  KEY `idx_notif_penerima` (`role_penerima`,`id_penerima`,`is_read`,`created_at`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+/*!40101 SET character_set_client = @saved_cs_client */;
+
+--
+-- Dumping data for table `notifikasi`
+--
+
+LOCK TABLES `notifikasi` WRITE;
+/*!40000 ALTER TABLE `notifikasi` DISABLE KEYS */;
+/*!40000 ALTER TABLE `notifikasi` ENABLE KEYS */;
+UNLOCK TABLES;
+
+--
 -- Table structure for table `password_change_tokens`
 --
 
@@ -471,7 +504,7 @@ CREATE TABLE `password_change_tokens` (
   PRIMARY KEY (`id`),
   UNIQUE KEY `uq_password_change_token` (`token`),
   KEY `idx_password_change_pengguna` (`role`,`id_pengguna`)
-) ENGINE=InnoDB AUTO_INCREMENT=7 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+) ENGINE=InnoDB AUTO_INCREMENT=10 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 /*!40101 SET character_set_client = @saved_cs_client */;
 
 --
@@ -480,7 +513,7 @@ CREATE TABLE `password_change_tokens` (
 
 LOCK TABLES `password_change_tokens` WRITE;
 /*!40000 ALTER TABLE `password_change_tokens` DISABLE KEYS */;
-INSERT INTO `password_change_tokens` VALUES (6,'siswa',2,'b7fe8b77544bd01a392a771b746ca3b77d3881880966ea379c516acb0ee1c798','2026-11-17 12:46:20');
+INSERT INTO `password_change_tokens` VALUES (9,'pengajar',4,'49586ddee896d7a75535385b07905aa6c05a88c40ef69f7a4720514cb108ebf5','2026-12-11 12:22:06');
 /*!40000 ALTER TABLE `password_change_tokens` ENABLE KEYS */;
 UNLOCK TABLES;
 
@@ -525,6 +558,7 @@ CREATE TABLE `pengajar` (
   `email` varchar(255) DEFAULT NULL,
   `is_active` tinyint(1) NOT NULL DEFAULT 1,
   `deleted_at` datetime DEFAULT NULL,
+  `foto_profil` varchar(255) DEFAULT NULL,
   PRIMARY KEY (`id_pengajar`),
   UNIQUE KEY `kode_pengajar` (`kode_pengajar`),
   UNIQUE KEY `unique_email_pengajar` (`email`)
@@ -537,7 +571,7 @@ CREATE TABLE `pengajar` (
 
 LOCK TABLES `pengajar` WRITE;
 /*!40000 ALTER TABLE `pengajar` DISABLE KEYS */;
-INSERT INTO `pengajar` VALUES (1,'4444','pengajar','$2y$10$F1cEW2EPQLQekyvneuQ79eAKRwNrzc6a0J5LAsUZa7RsPJ/pT64pC',NULL,0,'2026-12-07 22:41:36'),(3,'4400','Ibu Nur (Guru IPA)','$2y$10$cbRqLSoHj3.cOWyOCP/FN.VK7djAzXtd.8PtxZne4QtR0q6nUUds6','ibu.nur@lms.sch.id',1,NULL),(4,'4401','Ibu Nia (Guru IPS)','$2y$10$WJB3Mk6oJpsfdWt89vcuMeNH3wSrRJlgDAcvHjwlw./5UDS6ZXL4G','ibu.nia@lms.sch.id',1,NULL),(5,'4402','Pak Ito (Guru Matematika)','$2y$10$yifdSCJYc1jMd0O0FE5fYu6Qss/1dh9YjHt98H63KHmfP8WdmIF3i','pak.ito@lms.sch.id',1,NULL);
+INSERT INTO `pengajar` VALUES (1,'4444','pengajar','$2y$10$F1cEW2EPQLQekyvneuQ79eAKRwNrzc6a0J5LAsUZa7RsPJ/pT64pC',NULL,0,'2026-12-07 22:41:36',NULL),(3,'4400','Ibu Nur (Guru IPA)','$2y$10$cbRqLSoHj3.cOWyOCP/FN.VK7djAzXtd.8PtxZne4QtR0q6nUUds6','ibu.nur@lms.sch.id',1,NULL,NULL),(4,'4401','Ibu Nia (Guru IPS)','$2y$10$WJB3Mk6oJpsfdWt89vcuMeNH3wSrRJlgDAcvHjwlw./5UDS6ZXL4G','ibu.nia@lms.sch.id',1,NULL,NULL),(5,'4402','Pak Ito (Guru Matematika)','$2y$10$yifdSCJYc1jMd0O0FE5fYu6Qss/1dh9YjHt98H63KHmfP8WdmIF3i','pak.ito@lms.sch.id',1,NULL,NULL);
 /*!40000 ALTER TABLE `pengajar` ENABLE KEYS */;
 UNLOCK TABLES;
 
@@ -612,6 +646,39 @@ INSERT INTO `percobaan_kuis` VALUES (1,5,5,1,'2026-11-25 08:00:00','2026-11-26 0
 UNLOCK TABLES;
 
 --
+-- Table structure for table `rekapan_nilai`
+--
+
+DROP TABLE IF EXISTS `rekapan_nilai`;
+/*!40101 SET @saved_cs_client     = @@character_set_client */;
+/*!40101 SET character_set_client = utf8 */;
+CREATE TABLE `rekapan_nilai` (
+  `id_rekapan` int(11) NOT NULL AUTO_INCREMENT,
+  `id_kelas` int(11) NOT NULL,
+  `id_siswa` int(11) NOT NULL,
+  `id_pengajar` int(11) NOT NULL,
+  `nilai_tugas` decimal(5,2) NOT NULL DEFAULT 0.00,
+  `nilai_kuis` decimal(5,2) NOT NULL DEFAULT 0.00,
+  `nilai_keaktifan` decimal(5,2) NOT NULL DEFAULT 0.00,
+  `nilai_akhir` decimal(5,2) NOT NULL DEFAULT 0.00,
+  `catatan` varchar(255) DEFAULT NULL,
+  `updated_at` datetime NOT NULL DEFAULT current_timestamp() ON UPDATE current_timestamp(),
+  PRIMARY KEY (`id_rekapan`),
+  UNIQUE KEY `uniq_rekap_kelas_siswa` (`id_kelas`,`id_siswa`),
+  KEY `idx_rekap_siswa` (`id_siswa`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+/*!40101 SET character_set_client = @saved_cs_client */;
+
+--
+-- Dumping data for table `rekapan_nilai`
+--
+
+LOCK TABLES `rekapan_nilai` WRITE;
+/*!40000 ALTER TABLE `rekapan_nilai` DISABLE KEYS */;
+/*!40000 ALTER TABLE `rekapan_nilai` ENABLE KEYS */;
+UNLOCK TABLES;
+
+--
 -- Table structure for table `siswa`
 --
 
@@ -626,6 +693,7 @@ CREATE TABLE `siswa` (
   `email` varchar(255) DEFAULT NULL,
   `is_active` tinyint(1) NOT NULL DEFAULT 1,
   `deleted_at` datetime DEFAULT NULL,
+  `foto_profil` varchar(255) DEFAULT NULL,
   PRIMARY KEY (`id_siswa`),
   UNIQUE KEY `kode_siswa` (`kode_siswa`),
   UNIQUE KEY `unique_email_siswa` (`email`)
@@ -638,7 +706,7 @@ CREATE TABLE `siswa` (
 
 LOCK TABLES `siswa` WRITE;
 /*!40000 ALTER TABLE `siswa` DISABLE KEYS */;
-INSERT INTO `siswa` VALUES (1,'3333','siswa','$2y$10$BPA7xi3p1AkyqQ9T6gEa6eym4w0T/m57Wael2LDvCK7K8YLh284Fi',NULL,0,'2026-12-08 06:21:37'),(2,'3311','siswa siswa','$2y$10$3TU7MhSnvQ3vvykGm8U6D.9EiRfD7peXq5zekQgBbbFl.ErSO4PqC','tdoctor854@gmail.com',0,'2026-12-08 06:21:37'),(5,'3300','Akbar','$2y$10$o0xVFZemuWBSWDRuv2wk6OvJnXlJTOcOJUBz3v1CtBo1M7dt.gOUO','maxakbar19@gmail.com',1,NULL),(6,'3301','Budi Santoso','$2y$10$8/Q77r7iirr80iY6MiIux.QAz58r.1GbXjwnn8JeT4IBTciRjlXOW','budisansss@gmail.com',1,NULL),(7,'3302','Citra Lestari','$2y$10$UAp7z3UeS51tF1rsw7Y6i.VVZn2AqTl435DioMMtG5S9sgAqnAzzi','citra.lestari@lms.sch.id',1,NULL);
+INSERT INTO `siswa` VALUES (1,'3333','siswa','$2y$10$BPA7xi3p1AkyqQ9T6gEa6eym4w0T/m57Wael2LDvCK7K8YLh284Fi',NULL,0,'2026-12-08 06:21:37',NULL),(2,'3311','siswa siswa','$2y$10$3TU7MhSnvQ3vvykGm8U6D.9EiRfD7peXq5zekQgBbbFl.ErSO4PqC','tdoctor854@gmail.com',0,'2026-12-08 06:21:37',NULL),(5,'3300','Akbar','$2y$10$o0xVFZemuWBSWDRuv2wk6OvJnXlJTOcOJUBz3v1CtBo1M7dt.gOUO','maxakbar19@gmail.com',1,NULL,NULL),(6,'3301','Budi Santoso','$2y$10$FZzk0XHCk9lmdv.R5PxWg.F2QVceDATOl9FdnUCWnbGhNzkt8d8dK','budisansss@gmail.com',1,NULL,NULL),(7,'3302','Citra Lestari','$2y$10$UAp7z3UeS51tF1rsw7Y6i.VVZn2AqTl435DioMMtG5S9sgAqnAzzi','citra.lestari@lms.sch.id',1,NULL,NULL);
 /*!40000 ALTER TABLE `siswa` ENABLE KEYS */;
 UNLOCK TABLES;
 
@@ -751,4 +819,4 @@ UNLOCK TABLES;
 /*!40101 SET COLLATION_CONNECTION=@OLD_COLLATION_CONNECTION */;
 /*!40111 SET SQL_NOTES=@OLD_SQL_NOTES */;
 
--- Dump completed on 2026-12-08  6:26:49
+-- Dump completed on 2026-12-11 19:46:12

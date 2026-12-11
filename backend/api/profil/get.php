@@ -33,7 +33,7 @@ $db = $database->getConnection();
 
 try {
     $statement = $db->prepare(
-        'SELECT nama, ' . $config['kode'] . ' AS kode, email
+        'SELECT nama, ' . $config['kode'] . ' AS kode, email, foto_profil
            FROM ' . $config['table'] . '
           WHERE ' . $config['primary'] . ' = :id
           LIMIT 1'
@@ -51,6 +51,7 @@ try {
         'kode' => $user['kode'],
         'role' => $role,
         'email' => $user['email'],
+        'foto_profil' => $user['foto_profil'] ?? null,
     ]);
 } catch (Throwable $error) {
     sendServerError($error, 'profil/get');

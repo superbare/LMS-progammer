@@ -151,7 +151,7 @@ GUNA FILE   : Logika bersama halaman admin:
                     "<td>" + escapeHtml(item.nama_tahun_ajaran || "-") + "</td>" +
                     "<td>" + escapeHtml(item.semester || "-") + "</td>" +
                     "<td>" +
-                    '<a href="anggota-kelas.html?id_kelas=' +
+                    '<a href="kelas-anggota.html?id_kelas=' +
                     encodeURIComponent(item.id_kelas) +
                     '">Atur Anggota</a>' +
                     ' | <button type="button" class="btn-atur-tahun"' +
@@ -1028,5 +1028,86 @@ GUNA FILE   : Logika bersama halaman admin:
             }
         });
     }
+
+    // ---------- Atur Anggota Kelas Spesifik (Data Kelas -> Atur Anggota) ----------
+    (function initKelasMembersView() {
+        const params = new URLSearchParams(window.location.search);
+        const idKelas = Number(params.get("id_kelas") || 0);
+        if (idKelas > 0 && window.location.pathname.endsWith("anggota-kelas.html")) {
+            window.location.replace("kelas-anggota.html?id_kelas=" + encodeURIComponent(idKelas));
+            return;
+        }
+        if (!idKelas || !window.location.pathname.endsWith("kelas-anggota.html")) return;
+
+        const panel = document.getElementById("kelasMembersPanel");
+        if (!panel) return;
+
+        function showKmAlert(msg, ok) {
+            const el = document.getElementById("kmAlert");
+            if (!el) return;
+            el.className = "alert " + (ok ? "alert-success" : "alert-danger");
+            el.textContent = msg;
+        }
+
+        async function loadMembers() {
+            try {
+                const res = await apiRequest("../../backend/api/admin/kelas/members.php?id_kelas=" + encodeURIComponent(idKelas), { method: "GET" });
+                const d = res.data || {};
+                const k = d.kelas || {};
+                document.getElementById("kmTitle").textContent = "Atur Anggota: " + (k.nama_kelas || ("Kelas #" + idKelas));
+                document.getElementById("kmSubtitle").textContent = "Mata Pelajaran: " + (k.mata_pelajaran || "-") + " • Jenjang: " + (k.tingkat_kelas || "-");
+
+                const selP = document.getElementById("kmSelectPengajar");
+                selP.innerHTML = '<option value="">-- Pilih Pengajar --</option>' +
+                    (d.available_pengajar || []).map(function (p) { return '<option value="' + p.id_pengajar + '">' + escapeHtml(p.kode_pengajar + ' - ' + p.nama) + '</option>'; }).join("");
+
+                const selS = document.getElementById("kmSelectSiswa");
+                selS.innerHTML = '<option value="">-- Pilih Siswa --</option>' +
+                    (d.available_siswa || []).map(function (s) { return '<option value="' + s.id_siswa + '">' + escapeHtml(s.kode_siswa + ' - ' + s.nama) + '</option>'; }).join("");
+
+                const listP = d.pengajar || [];
+                document.getElementById("kmListPengajar").innerHTML = listP.length
+                    ? '<ul class="list-group list-group-flush">' + listP.map(function (p) {
+                        return '<li class="list-group-item d-flex justify-content-between align-items-center px-0"><span><strong>' + escapeHtml(p.kode_pengajar) + '</strong> - ' + escapeHtml(p.nama) + '</span><button type="button" class="btn btn-outline-danger btn-sm km-rem-p" data-id="' + p.id_pengajar + '">Keluarkan</button></li>';
+                    }).join("") + '</ul>'
+                    : '<div class="alert alert-light border mb-0">Belum ada pengajar yang ditugaskan pada mata pelajaran/kelas ini.</div>';
+
+                const listS = d.siswa || [];
+                document.getElementById("kmListSiswa").innerHTML = listS.length
+                    ? '<ul class="list-group list-group-flush">' + listS.map(function (s) {
+                        return '<li class="list-group-item d-flex justify-content-between align-items-center px-0"><span><strong>' + escapeHtml(s.kode_siswa) + '</strong> - ' + escapeHtml(s.nama) + '</span><button type="button" class="btn btn-outline-danger btn-sm km-rem-s" data-id="' + s.id_siswa + '">Keluarkan</button></li>';
+                    }).join("") + '</ul>'
+                    : '<div class="alert alert-light border mb-0">Belum ada siswa yang terdaftar di dalam kelas ini.</div>';
+            } catch (err) {
+                showKmAlert(err.message || "Gagal memuat anggota kelas.", false);
+            }
+        }
+
+        async function postMemberAction(payload) {
+            try {
+                const res = await apiRequest("../../backend/api/admin/kelas/members.php", { method: "POST", body: payload });
+                showKmAlert(res.message || "Berhasil diperbarui.", true);
+                await loadMembers();
+            } catch (err) {
+                showKmAlert(err.message || "Gagal memperbarui anggota.", false);
+            }
+        }
+
+        panel.addEventListener("click", function (ev) {
+            if (ev.target.id === "kmBtnAddPengajar") {
+                const pid = Number(document.getElementById("kmSelectPengajar").value || 0);
+                if (pid > 0) postMemberAction({ action: "add_pengajar", id_kelas: idKelas, id_pengajar: pid });
+            } else if (ev.target.id === "kmBtnAddSiswa") {
+                const sid = Number(document.getElementById("kmSelectSiswa").value || 0);
+                if (sid > 0) postMemberAction({ action: "add_siswa", id_kelas: idKelas, id_siswa: sid });
+            } else if (ev.target.classList.contains("km-rem-p")) {
+                postMemberAction({ action: "remove_pengajar", id_kelas: idKelas, id_pengajar: Number(ev.target.dataset.id) });
+            } else if (ev.target.classList.contains("km-rem-s")) {
+                postMemberAction({ action: "remove_siswa", id_kelas: idKelas, id_siswa: Number(ev.target.dataset.id) });
+            }
+        });
+
+        loadMembers();
+    })();
 
 })();

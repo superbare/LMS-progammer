@@ -81,6 +81,32 @@ GUNA FILE   : Halaman Absensi Presensi Siswa (frontend/siswa/absensi.html) serta
             const pct = total > 0 ? Math.round((cHadir / total) * 100) : 0;
             rateTextEl.textContent = cHadir + "/" + total + " (" + pct + "%)";
         }
+
+        // Poin/persentase kehadiran per masing-masing mata pelajaran
+        const perMapel = {};
+        rows.forEach(function (r) {
+            const kName = r.nama_kelas || "Lainnya";
+            if (!perMapel[kName]) perMapel[kName] = { hadir: 0, total: 0 };
+            perMapel[kName].total += 1;
+            if (r.status_kehadiran === "hadir") perMapel[kName].hadir += 1;
+        });
+        let perMapelBox = document.getElementById("perMapelAttendanceSummary");
+        if (!perMapelBox && tbody && tbody.closest(".card, .lms-card")) {
+            perMapelBox = document.createElement("div");
+            perMapelBox.id = "perMapelAttendanceSummary";
+            perMapelBox.className = "d-flex flex-wrap gap-2 px-3 py-2 border-bottom bg-light small";
+            tbody.closest("table").parentElement.prepend(perMapelBox);
+        }
+        if (perMapelBox) {
+            const entries = Object.keys(perMapel);
+            perMapelBox.innerHTML = entries.length
+                ? '<span class="fw-semibold text-muted me-1">Kehadiran per Mapel:</span>' + entries.map(function (k) {
+                    const st = perMapel[k];
+                    const p = st.total > 0 ? Math.round((st.hadir / st.total) * 100) : 0;
+                    return '<span class="badge bg-white text-dark border">' + SiswaCommon.escapeHtml(k) + ': <strong>' + st.hadir + '/' + st.total + ' (' + p + '%)</strong></span>';
+                }).join("")
+                : "";
+        }
     }
 
     function formatStatusBadge(item) {

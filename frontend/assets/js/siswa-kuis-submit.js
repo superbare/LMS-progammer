@@ -84,8 +84,16 @@ GUNA FILE   : Hanya mengumpulkan jawaban kuis.
                 msg += " Nilai diperoleh: " + finalScore;
             }
 
+            window.__lmsKuisSubmitted = true;
+            if (window.__lmsKuisTimerInterval) {
+                clearInterval(window.__lmsKuisTimerInterval);
+            }
+
             SiswaCommon.showMessage("kuisMessage", msg, "success");
-            if (btn) btn.disabled = true;
+            if (btn) {
+                btn.textContent = "Selesai Dikerjakan";
+                btn.disabled = true;
+            }
 
             const backLink = document.getElementById("backToKelasLink");
             if (backLink) {

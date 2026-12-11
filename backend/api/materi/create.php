@@ -82,6 +82,15 @@ if ($classId !== false && $title !== '' && $type !== '' && $link !== false) {
         ]);
 
         if ($executed) {
+            require_once "../../functions/notifikasi.php";
+            notifyClassStudents(
+                $db,
+                (int) $classId,
+                "Materi Baru: " . $title,
+                "Pengajar menambahkan materi baru (" . strtoupper($type) . "). Silakan pelajari dan tandai selesai.",
+                "materi",
+                "materi.html?id_kelas=" . (int) $classId
+            );
             http_response_code(201);
             echo json_encode([
                 "success" => true,

@@ -405,6 +405,7 @@ try {
     $_SESSION["nama"] = $user["nama"];
     $_SESSION["email"] = $user["email"] ?? null;
     $_SESSION["kode"] = $user[$config["kode_column"]] ?? $kode;
+    $_SESSION["last_activity"] = time();
 
     /*
     |----------------------------------------------------------------------

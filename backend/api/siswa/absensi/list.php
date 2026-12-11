@@ -93,7 +93,7 @@ try {
         $params[':id_tahun_ajaran'] = (int) $_GET['id_tahun_ajaran'];
     }
 
-    $sql .= ' ORDER BY a.tanggal DESC, a.id_absensi DESC';
+    $sql .= " ORDER BY (a.status = 'terbuka' AND (a.waktu_buka IS NULL OR a.waktu_buka <= NOW()) AND (a.waktu_tutup IS NULL OR a.waktu_tutup >= NOW())) DESC, k.nama_kelas ASC, a.tanggal ASC, a.waktu_buka ASC, a.id_absensi ASC";
 
     $statement = $db->prepare($sql);
     $statement->execute($params);

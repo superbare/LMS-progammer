@@ -62,6 +62,26 @@ GUNA FILE   : Memulai / melanjutkan kuis CBT (frontend/siswa/kuis-kerjakan.html)
 
         tick();
         timerInterval = setInterval(tick, 1000);
+        window.__lmsKuisTimerInterval = timerInterval;
+        window.__lmsKuisSubmitted = false;
+
+        window.addEventListener("beforeunload", function (e) {
+            if (!window.__lmsKuisSubmitted) {
+                e.preventDefault();
+                e.returnValue = "Kuis sedang berlangsung. Kumpulkan jawaban terlebih dahulu sebelum keluar halaman.";
+            }
+        });
+
+        document.addEventListener("click", function (ev) {
+            if (window.__lmsKuisSubmitted) return;
+            const link = ev.target && ev.target.closest("a[href]");
+            if (!link) return;
+            const href = link.getAttribute("href") || "";
+            if (!href || href.startsWith("#")) return;
+            if (!window.confirm("Kuis sedang berlangsung! Kumpulkan jawaban terlebih dahulu sebelum berpindah halaman. Tetap keluar?")) {
+                ev.preventDefault();
+            }
+        });
     }
 
     function updateProgressAndGrid() {

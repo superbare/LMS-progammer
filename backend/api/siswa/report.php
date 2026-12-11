@@ -224,6 +224,15 @@ try {
         $nilaiAkhir = null;
         if (count($item['quiz_scores']) > 0) {
             $nilaiAkhir = (int) round(array_sum($item['quiz_scores']) / count($item['quiz_scores']));
+        }
+        // Gunakan rekapan_nilai dari Pengajar sebagai single source of truth jika tersedia
+        $rkStmt = $db->prepare("SELECT nilai_akhir FROM rekapan_nilai WHERE id_kelas = :k AND id_siswa = :s LIMIT 1");
+        $rkStmt->execute([':k' => (int) $item['id_kelas'], ':s' => $idSiswa]);
+        $rkVal = $rkStmt->fetchColumn();
+        if ($rkVal !== false && $rkVal !== null) {
+            $nilaiAkhir = (int) round((float) $rkVal);
+        }
+        if ($nilaiAkhir !== null) {
             $allSubjectAverages[] = $nilaiAkhir;
         }
         $ketuntasan = getKetuntasanInfo($nilaiAkhir !== null ? (float) $nilaiAkhir : null);
