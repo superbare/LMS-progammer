@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PELITA / EduSiswa — Learning Management System SMA</title>
+    <style>
+        body {
+            margin: 0;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+            background: linear-gradient(135deg, #0b162c 0%, #162b54 100%);
+            color: #f8fafc;
+            padding: 24px;
+        }
+        .card {
+            max-width: 560px;
+            width: 100%;
+            background: rgba(15, 23, 42, 0.85);
+            border: 1px solid rgba(148, 163, 184, 0.25);
+            border-radius: 16px;
+            padding: 32px;
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.35);
+        }
+        h1 { margin: 0 0 8px; font-size: 24px; }
+        p { color: #cbd5e1; line-height: 1.6; font-size: 14px; }
+        .notice {
+            background: rgba(245, 158, 11, 0.14);
+            border-left: 4px solid #f59e0b;
+            padding: 12px 14px;
+            border-radius: 8px;
+            color: #fde68a;
+            font-size: 13px;
+            margin: 18px 0;
+        }
+        .actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 20px; }
+        .btn {
+            display: inline-block;
+            padding: 10px 18px;
+            border-radius: 8px;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 14px;
+        }
+        .btn-primary { background: #2563eb; color: #fff; }
+        .btn-outline { border: 1px solid #64748b; color: #e2e8f0; }
+    </style>
+</head>
+<body>
+    <div class="card">
+        <h1>PELITA / EduSiswa &mdash; LMS SMA</h1>
+        <p>Sistem Informasi Pembelajaran (Admin, Pengajar, dan Siswa) berbasis <strong>PHP 8</strong> dan <strong>MySQL</strong>.</p>
+        <div class="notice">
+            <strong>Catatan Lingkungan:</strong> GitHub Pages (<code>*.github.io</code>) hanya melayani berkas statis dan tidak mengeksekusi PHP/MySQL. Untuk login &amp; fitur database penuh, jalankan aplikasi ini melalui <strong>Hosting PHP/MySQL</strong> atau <strong>XAMPP Localhost</strong>.
+        </div>
+        <div class="actions">
+            <a href="frontend/login.html" class="btn btn-primary">Buka Halaman Login UI</a>
+            <a href="https://github.com/superbare/LMS-progammer" class="btn btn-outline">Lihat Repositori GitHub</a>
+        </div>
+    </div>
+    <script>
+        if (window.location.hostname.indexOf("github.io") === -1) {
+            window.location.replace("frontend/login.html");
+        }
+    </script>
+</body>
+</html>
