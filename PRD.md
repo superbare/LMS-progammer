@@ -2,6 +2,7 @@
 
 ## 1. Ringkasan Produk
 **LMS PELITA / EduSiswa** adalah platform Learning Management System terpadu untuk jenjang SMA yang menghubungkan **Admin**, **Pengajar**, dan **Siswa** dalam satu basis data MySQL (`lmsdb`).
+- **URL Live Hosting:** [http://lmspelita.rf.gd](http://lmspelita.rf.gd)
 
 ## 2. Peran & Fitur Utama (Final)
 ### A. Autentikasi, Keamanan & Notifikasi Global

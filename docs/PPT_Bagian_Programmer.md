@@ -25,6 +25,7 @@
 
 ## Slide 4: Alur Demo End-to-End (Admin -> Pengajar -> Siswa)
 **Pembicara:** Afif & Devan (Programmer — Demo Sistem)
+- **Live Hosting:** `http://lmspelita.rf.gd`
 - **Admin (`7700`):** Kelola Tahun Ajaran, `Data Kelas -> Atur Anggota` (`kelas-anggota.html`), & Edit/Hapus Foto Profil.
 - **Pengajar (`4400`):** Unggah Materi/Tugas (picu Notifikasi), Buka Absensi Mandiri, Input Rekapan Nilai, Edit/Hapus Foto Profil.
 - **Siswa (`3300`):** Dashboard 4 Box Interaktif, Kuis (Timer & Proteksi Keluar), Absensi Mandiri, Rekapan, & Edit/Hapus Foto Profil.
