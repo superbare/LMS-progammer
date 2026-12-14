@@ -1,14 +1,17 @@
 <?php
 
-header("Content-Type: application/json; charset=UTF-8");
+require_once __DIR__ . '/../../config/database.php';
+require_once __DIR__ . '/../../functions/response.php';
+require_once __DIR__ . '/../../functions/auth.php';
 
-require_once "../../config/database.php";
-require_once "../../functions/auth.php";
-require_once "../../functions/response.php";
+initApi('GET');
 
 $session = requireLogin();
 $role = (string) $session['role'];
 $userId = (int) $session['id'];
+
+$database = new Database();
+$pdo = $database->getConnection();
 
 try {
     $stmt = $pdo->prepare(
@@ -28,10 +31,10 @@ try {
     $cntStmt->execute([':role' => $role, ':uid' => $userId]);
     $unreadCount = (int) $cntStmt->fetchColumn();
 
-    sendSuccess([
+    sendSuccess('Daftar notifikasi berhasil diambil.', [
         'notifications' => $items,
         'unread_count'  => $unreadCount,
     ]);
 } catch (Throwable $e) {
-    sendError('Gagal memuat notifikasi.', 500);
+    sendServerError($e, 'notifikasi/list');
 }

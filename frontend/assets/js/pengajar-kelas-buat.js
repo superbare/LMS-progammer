@@ -37,9 +37,7 @@ GUNA FILE   : Form buat materi / tugas / kuis (frontend/pengajar/kelas-buat.html
     const idKelas = parsedIdKelas > 0 ? parsedIdKelas : null;
     const jenis = params.get("jenis");
 
-    const backUrl = idKelas
-        ? "kelas-detail.html?id_kelas=" + encodeURIComponent(idKelas) + "&tab=aktivitas"
-        : "dashboard.html";
+    const backUrl = "dashboard.html";
 
     document.getElementById("backToKelasLink").href = backUrl;
 

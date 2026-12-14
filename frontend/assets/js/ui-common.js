@@ -10,12 +10,93 @@ GUNA FILE   : Handler UI murni (tanpa mengubah logika API PM) untuk komponen
 (function () {
     "use strict";
 
-    // 1. Mobile Sidebar Drawer (#menuToggle & #appSidebar)
+    // 1. Sidebar Toggle Lintas Device (Desktop Collapse + Mobile Drawer)
     var menuToggle = document.getElementById("menuToggle");
     var appSidebar = document.getElementById("appSidebar");
-    if (menuToggle && appSidebar) {
-        menuToggle.addEventListener("click", function () {
-            appSidebar.classList.toggle("open");
+    if (menuToggle && appSidebar && !menuToggle.dataset.lmsSidebarInit) {
+        menuToggle.dataset.lmsSidebarInit = "1";
+        var SIDEBAR_STORAGE_KEY = "lms_sidebar_collapsed";
+        var isMobileView = function () {
+            return window.innerWidth <= 991.98;
+        };
+
+        var backdrop = document.getElementById("sidebarBackdrop") ||
+            document.getElementById("sidebarOverlay") ||
+            document.querySelector(".lms-sidebar-global-backdrop");
+        if (!backdrop) {
+            backdrop = document.createElement("div");
+            backdrop.className = "lms-sidebar-global-backdrop";
+            document.body.appendChild(backdrop);
+        }
+
+        var syncSidebarAria = function () {
+            if (isMobileView()) {
+                var openNow = appSidebar.classList.contains("open");
+                menuToggle.setAttribute("aria-expanded", openNow ? "true" : "false");
+                menuToggle.setAttribute("title", openNow ? "Tutup Sidebar" : "Buka Sidebar");
+            } else {
+                var collapsed = document.body.classList.contains("lms-sidebar-collapsed");
+                menuToggle.setAttribute("aria-expanded", collapsed ? "false" : "true");
+                menuToggle.setAttribute("title", collapsed ? "Buka Sidebar" : "Tutup Sidebar");
+            }
+        };
+
+        var closeMobileSidebar = function () {
+            appSidebar.classList.remove("open");
+            document.body.classList.remove("lms-sidebar-open");
+            backdrop.classList.remove("show");
+            syncSidebarAria();
+        };
+
+        // Pulihkan preferensi buka/tutup sidebar desktop
+        try {
+            if (!isMobileView() && localStorage.getItem(SIDEBAR_STORAGE_KEY) === "1") {
+                document.body.classList.add("lms-sidebar-collapsed");
+            }
+        } catch (e) {}
+        syncSidebarAria();
+
+        menuToggle.addEventListener("click", function (ev) {
+            ev.preventDefault();
+            if (isMobileView()) {
+                var willOpen = !appSidebar.classList.contains("open");
+                appSidebar.classList.toggle("open", willOpen);
+                document.body.classList.toggle("lms-sidebar-open", willOpen);
+                backdrop.classList.toggle("show", willOpen);
+            } else {
+                var willCollapse = !document.body.classList.contains("lms-sidebar-collapsed");
+                document.body.classList.toggle("lms-sidebar-collapsed", willCollapse);
+                try {
+                    localStorage.setItem(SIDEBAR_STORAGE_KEY, willCollapse ? "1" : "0");
+                } catch (e) {}
+            }
+            syncSidebarAria();
+        });
+
+        backdrop.addEventListener("click", closeMobileSidebar);
+
+        appSidebar.querySelectorAll(".lms-sidebar-link").forEach(function (link) {
+            link.addEventListener("click", function () {
+                if (isMobileView()) closeMobileSidebar();
+            });
+        });
+
+        document.addEventListener("keydown", function (ev) {
+            if (ev.key === "Escape" && isMobileView() && appSidebar.classList.contains("open")) {
+                closeMobileSidebar();
+            }
+        });
+
+        window.addEventListener("resize", function () {
+            if (!isMobileView()) {
+                closeMobileSidebar();
+                try {
+                    if (localStorage.getItem(SIDEBAR_STORAGE_KEY) === "1") {
+                        document.body.classList.add("lms-sidebar-collapsed");
+                    }
+                } catch (e) {}
+            }
+            syncSidebarAria();
         });
     }
 
@@ -192,11 +273,16 @@ GUNA FILE   : Handler UI murni (tanpa mengubah logika API PM) untuk komponen
     var sectionTabelSiswa = document.getElementById("sectionTabelSiswa");
     var sectionTabelPengajar = document.getElementById("sectionTabelPengajar");
     if (tabPenggunaSemua && tabPenggunaSiswa && tabPenggunaPengajar && sectionTabelSiswa && sectionTabelPengajar) {
+        var tabPenggunaRecovery = document.getElementById("tabPenggunaRecovery");
         function setPenggunaTab(activeBtn, showSiswa, showPengajar) {
             [tabPenggunaSemua, tabPenggunaSiswa, tabPenggunaPengajar].forEach(function (b) {
                 b.classList.remove("btn-primary");
                 b.classList.add("btn-outline-secondary");
             });
+            if (tabPenggunaRecovery) {
+                tabPenggunaRecovery.classList.remove("btn-warning", "text-dark", "shadow-sm");
+                tabPenggunaRecovery.classList.add("btn-outline-warning");
+            }
             activeBtn.classList.remove("btn-outline-secondary");
             activeBtn.classList.add("btn-primary");
             sectionTabelSiswa.classList.toggle("d-none", !showSiswa);

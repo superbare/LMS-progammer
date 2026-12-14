@@ -1671,3 +1671,214 @@ form button[type="submit"]:hover,
     border-color: #dc2626;
     box-shadow: 0 2px 6px rgba(220, 38, 38, 0.25);
 }
+
+/* ==========================================================================
+   SIDEBAR COLLAPSIBLE LINTAS DEVICE & DESAIN RESPONSIF GLOBAL (SEMUA DEVICE)
+   ========================================================================== */
+html,
+body {
+    max-width: 100%;
+    overflow-x: hidden;
+}
+
+.lms-app-wrapper,
+.lms-main-content {
+    min-width: 0;
+    max-width: 100%;
+}
+
+/* Tombol Hamburger Sidebar: Selalu tampil di Desktop, Tablet, & Mobile */
+body .lms-menu-toggle {
+    display: inline-flex !important;
+    align-items: center;
+    justify-content: center;
+    width: 38px;
+    height: 38px;
+    padding: 0 !important;
+    border-radius: 9px;
+    border: 1px solid #e2e8f0 !important;
+    background: #ffffff !important;
+    color: #0f172a !important;
+    cursor: pointer;
+    flex-shrink: 0;
+    transition: background-color 0.15s ease, border-color 0.15s ease;
+}
+
+body .lms-menu-toggle:hover {
+    background: #f1f5f9 !important;
+    border-color: #cbd5e1 !important;
+}
+
+body .lms-sidebar {
+    transition: transform 0.25s ease, width 0.25s ease, min-width 0.25s ease, opacity 0.2s ease !important;
+}
+
+/* Desktop (>= 992px): Tutup / Buka Sidebar */
+@media (min-width: 992px) {
+    body.lms-sidebar-collapsed .lms-sidebar {
+        width: 0 !important;
+        min-width: 0 !important;
+        max-width: 0 !important;
+        padding: 0 !important;
+        margin: 0 !important;
+        border: 0 !important;
+        box-shadow: none !important;
+        overflow: hidden !important;
+        opacity: 0 !important;
+        pointer-events: none !important;
+    }
+}
+
+.lms-sidebar-global-backdrop {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(15, 23, 42, 0.55);
+    z-index: 1045;
+    backdrop-filter: blur(1px);
+}
+
+.lms-sidebar-global-backdrop.show {
+    display: block;
+}
+
+/* Tablet & Mobile (<= 991.98px): Drawer Sidebar + Layout Adaptif */
+@media (max-width: 991.98px) {
+    body .lms-sidebar {
+        position: fixed !important;
+        top: 0 !important;
+        left: 0 !important;
+        bottom: 0 !important;
+        width: 260px !important;
+        min-width: 260px !important;
+        height: 100vh !important;
+        height: 100dvh !important;
+        z-index: 1055 !important;
+        transform: translateX(-100%) !important;
+    }
+
+    body.lms-sidebar-open .lms-sidebar,
+    body .lms-sidebar.open {
+        transform: translateX(0) !important;
+    }
+
+    body.lms-sidebar-open {
+        overflow: hidden;
+    }
+
+    body .lms-topbar {
+        padding: 0 1rem !important;
+        gap: 10px;
+    }
+
+    body .lms-topbar-meta {
+        font-size: 0.8rem;
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        max-width: 48vw;
+    }
+
+    body .lms-body-area {
+        padding: 1.25rem !important;
+    }
+
+    .lms-table-wrapper,
+    .table-responsive,
+    .table-scroll {
+        width: 100%;
+        max-width: 100%;
+        overflow-x: auto !important;
+        -webkit-overflow-scrolling: touch;
+    }
+
+    .lms-card-header,
+    .lms-card-header > div {
+        flex-wrap: wrap !important;
+        gap: 0.65rem;
+    }
+
+    .dropdown-menu {
+        max-width: calc(100vw - 24px) !important;
+    }
+}
+
+/* Smartphone (<= 575.98px) */
+@media (max-width: 575.98px) {
+    body .lms-body-area {
+        padding: 0.9rem !important;
+    }
+
+    body .lms-topbar-left {
+        gap: 10px !important;
+        min-width: 0;
+    }
+
+    body .lms-topbar-right {
+        gap: 10px !important;
+    }
+
+    body .lms-topbar-meta {
+        max-width: 40vw;
+        font-size: 0.75rem;
+    }
+
+    body .lms-stats-grid {
+        grid-template-columns: 1fr !important;
+        gap: 0.85rem;
+    }
+
+    body .lms-greeting-section {
+        flex-direction: column;
+        align-items: stretch;
+        gap: 0.75rem;
+        margin-bottom: 1.25rem;
+    }
+
+    body .lms-date-badge {
+        width: 100%;
+    }
+
+    body .lms-filter-bar {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    body .lms-search-input-group,
+    body .lms-filter-select,
+    body .lms-btn-cari {
+        width: 100%;
+        min-width: 0 !important;
+    }
+
+    body .lms-form-container {
+        padding: 1.15rem !important;
+    }
+
+    body .lms-form-actions {
+        flex-direction: column-reverse;
+        align-items: stretch;
+    }
+
+    body .lms-form-actions button,
+    body .lms-form-actions a {
+        width: 100%;
+    }
+
+    body .lms-profile-hero {
+        flex-direction: column;
+        text-align: center;
+        align-items: center;
+        padding: 1.25rem !important;
+    }
+
+    body .lms-profile-meta-details {
+        justify-content: center;
+    }
+
+    body .lms-profile-nav-tabs {
+        overflow-x: auto;
+        white-space: nowrap;
+        gap: 12px;
+    }
+}

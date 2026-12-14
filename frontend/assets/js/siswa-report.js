@@ -57,10 +57,20 @@ GUNA FILE   : Halaman Rekap Capaian Belajar Siswa (frontend/siswa/report.html).
                     ? ('<div class="text-muted fw-normal" style="font-size: 0.74rem;">TA ' + SiswaCommon.escapeHtml(r.nama_tahun_ajaran) +
                        (r.semester ? (" • " + SiswaCommon.escapeHtml(r.semester)) : "") + "</div>")
                     : "";
+                const detailParts = [];
+                if (r.nilai_tugas !== null && r.nilai_tugas !== undefined) detailParts.push("Tugas: " + r.nilai_tugas);
+                if (r.nilai_kuis !== null && r.nilai_kuis !== undefined) detailParts.push("Kuis: " + r.nilai_kuis);
+                if (r.nilai_keaktifan !== null && r.nilai_keaktifan !== undefined) detailParts.push("Keaktifan: " + r.nilai_keaktifan);
+                const rincianHtml = detailParts.length > 0
+                    ? ('<div class="text-muted fw-normal" style="font-size: 0.73rem;">' + SiswaCommon.escapeHtml(detailParts.join(" • ")) + "</div>")
+                    : "";
+                const catatanHtml = r.catatan
+                    ? ('<div class="text-primary fw-normal mt-1" style="font-size: 0.74rem;">Catatan: ' + SiswaCommon.escapeHtml(r.catatan) + "</div>")
+                    : "";
 
                 return (
                     "<tr>" +
-                    '<td class="fw-semibold text-dark">' + SiswaCommon.escapeHtml(r.nama_kelas) + metaSmall + "</td>" +
+                    '<td class="fw-semibold text-dark">' + SiswaCommon.escapeHtml(r.nama_kelas) + metaSmall + rincianHtml + catatanHtml + "</td>" +
                     '<td class="text-center text-muted small">' + Number(r.kkm || 75) + "</td>" +
                     '<td class="text-center fw-bold">' + SiswaCommon.escapeHtml(nilaiText) + "</td>" +
                     '<td class="text-end"><span class="badge-target" ' + styleAttr + ">" +

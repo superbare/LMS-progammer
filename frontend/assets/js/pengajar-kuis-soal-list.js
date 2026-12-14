@@ -34,7 +34,11 @@ GUNA FILE   : Hanya menampilkan daftar soal satu kuis.
 
         try {
             const result = await apiRequest(API_LIST, { method: "GET" });
-            const rows = result.data || [];
+            const payload = result && result.data ? result.data : [];
+            const rows = Array.isArray(payload)
+                ? payload
+                : (Array.isArray(payload.soal) ? payload.soal : []);
+            const globalDapatEdit = Array.isArray(payload) ? true : (payload.dapat_diedit !== false);
 
             if (rows.length === 0) {
                 tbody.innerHTML = "<tr><td colspan=\"6\">Belum ada soal. Tambah di form atas.</td></tr>";
@@ -46,7 +50,7 @@ GUNA FILE   : Hanya menampilkan daftar soal satu kuis.
                 const potong = (item.soal || "").length > 80
                     ? (item.soal || "").slice(0, 80) + "…"
                     : (item.soal || "");
-                const dapatEdit = item.dapat_diedit !== false;
+                const dapatEdit = globalDapatEdit && (item.dapat_diedit !== false);
 
                 const aksi = dapatEdit
                     ? '<button type="button" class="btn-hapus-soal" data-id="' +

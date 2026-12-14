@@ -1,17 +1,10 @@
-# Letakkan file ini di: backend/uploads/.htaccess
-#
-# Tujuan: folder ini HANYA untuk menyimpan file statis (pdf, gambar, dokumen, dll).
-# File di sini tidak boleh bisa dieksekusi sebagai script apapun,
-# supaya kalau ada orang berhasil upload file .php (menyamar sebagai .pdf misalnya),
-# file itu tetap tidak bisa dijalankan oleh Apache.
-
-# Blokir eksekusi PHP dan variannya
-<FilesMatch "\.(php|php\d|phtml|pht|phar)$">
-    Require all denied
+# Blokir eksekusi PHP dan variannya di folder upload (aman untuk Apache 2.2/2.4 & shared hosting)
+<FilesMatch "\.(php|php\d|phtml|pht|phar|cgi|pl|py|sh)$">
+    <IfModule mod_authz_core.c>
+        Require all denied
+    </IfModule>
+    <IfModule !mod_authz_core.c>
+        Order allow,deny
+        Deny from all
+    </IfModule>
 </FilesMatch>
-
-# Cegah listing isi folder saat diakses langsung lewat browser
-Options -Indexes
-
-# Nonaktifkan eksekusi CGI/script lain juga (jaga-jaga)
-RemoveHandler .cgi .pl .py .sh

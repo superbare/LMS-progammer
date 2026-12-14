@@ -12,7 +12,7 @@ GUNA FILE   : Halaman Rekap Capaian Nilai & Kehadiran Siswa untuk Pengajar.
     <meta name="robots" content="noindex, nofollow">
     <title>Rekap Capaian Nilai - Pengajar LMS</title>
     <link rel="stylesheet" href="../assets/bootstrap/css/bootstrap.min.css">
-    <link rel="stylesheet" href="../assets/css/kelas-detail.css?v=6">
+    <link rel="stylesheet" href="../assets/css/kelas-detail.css?v=7">
 </head>
 <body data-role="pengajar">
 
@@ -135,6 +135,56 @@ GUNA FILE   : Halaman Rekap Capaian Nilai & Kehadiran Siswa untuk Pengajar.
         </div>
     </div>
 
+    <!-- Modal Input Rekap Nilai Siswa -->
+    <div class="modal fade" id="modalInputRekap" tabindex="-1" aria-labelledby="modalInputRekapLabel" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content border-0 shadow-lg" style="border-radius: 14px;">
+                <div class="modal-header border-bottom">
+                    <div>
+                        <h5 class="modal-title fw-bold mb-0" id="modalInputRekapLabel">Input Rekap Nilai Siswa</h5>
+                        <small class="text-muted" id="rekapNamaSiswaLabel">-</small>
+                    </div>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Tutup"></button>
+                </div>
+                <form id="formInputRekap" novalidate>
+                    <div class="modal-body">
+                        <div id="rekapModalAlert" class="alert alert-danger d-none py-2 small" role="alert"></div>
+                        <input type="hidden" id="rekapIdSiswa" value="">
+
+                        <div class="row g-3 mb-3">
+                            <div class="col-4">
+                                <label for="rekapNilaiTugas" class="form-label fw-semibold small">Nilai Tugas <span class="text-danger">*</span></label>
+                                <input type="number" id="rekapNilaiTugas" class="form-control" min="0" max="100" step="0.01" inputmode="decimal" placeholder="0 - 100" required>
+                            </div>
+                            <div class="col-4">
+                                <label for="rekapNilaiKuis" class="form-label fw-semibold small">Nilai Kuis <span class="text-danger">*</span></label>
+                                <input type="number" id="rekapNilaiKuis" class="form-control" min="0" max="100" step="0.01" inputmode="decimal" placeholder="0 - 100" required>
+                            </div>
+                            <div class="col-4">
+                                <label for="rekapNilaiKeaktifan" class="form-label fw-semibold small">Keaktifan <span class="text-danger">*</span></label>
+                                <input type="number" id="rekapNilaiKeaktifan" class="form-control" min="0" max="100" step="0.01" inputmode="decimal" placeholder="0 - 100" required>
+                            </div>
+                        </div>
+                        <p class="text-muted mb-3" style="font-size: 0.78rem;">
+                            Kolom nilai <strong>wajib diisi angka (0–100)</strong>. Perkiraan Nilai Akhir (35% Tugas + 45% Kuis + 20% Keaktifan):
+                            <strong class="text-primary" id="rekapPreviewAkhir">-</strong>
+                        </p>
+
+                        <div class="mb-1">
+                            <label for="rekapCatatan" class="form-label fw-semibold small">Keterangan / Catatan Pengajar (Teks)</label>
+                            <textarea id="rekapCatatan" class="form-control" rows="2" maxlength="255" placeholder="Contoh: Aktif berdiskusi dan tugas dikumpulkan tepat waktu"></textarea>
+                            <small class="text-muted" style="font-size: 0.75rem;">Opsional. Jika diisi, wajib berupa kalimat/teks (tidak boleh hanya angka).</small>
+                        </div>
+                    </div>
+                    <div class="modal-footer border-top">
+                        <button type="button" class="btn btn-light fw-semibold" data-bs-dismiss="modal">Batal</button>
+                        <button type="submit" class="btn btn-primary fw-semibold px-4" id="btnSimpanRekap">Simpan Nilai</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
     <div class="lms-modal-backdrop" id="logoutModalBackdrop">
         <div class="lms-modal-card">
             <h3 class="lms-modal-title">Konfirmasi Keluar</h3>
@@ -147,10 +197,10 @@ GUNA FILE   : Halaman Rekap Capaian Nilai & Kehadiran Siswa untuk Pengajar.
     </div>
 
     <script src="../assets/bootstrap/js/bootstrap.bundle.min.js"></script>
-    <script src="../assets/js/api.js"></script>
-    <script src="../assets/js/auth.js"></script>
-    <script src="../assets/js/pengajar-common.js"></script>
-    <script src="../assets/js/pengajar-report.js"></script>
-    <script src="../assets/js/ui-common.js"></script>
+    <script src="../assets/js/api.js?v=7"></script>
+    <script src="../assets/js/auth.js?v=7"></script>
+    <script src="../assets/js/pengajar-common.js?v=7"></script>
+    <script src="../assets/js/pengajar-report.js?v=7"></script>
+    <script src="../assets/js/ui-common.js?v=7"></script>
 </body>
 </html>

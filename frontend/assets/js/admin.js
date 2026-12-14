@@ -385,7 +385,28 @@ GUNA FILE   : Logika bersama halaman admin:
         const tabPengajar = document.getElementById("tabPenggunaPengajar");
 
         if (tabRecovery && secRecovery) {
+            const resetRegularTabs = function () {
+                [tabSemua, tabSiswa, tabPengajar].forEach(function (b) {
+                    if (!b) return;
+                    b.classList.remove("btn-primary");
+                    b.classList.add("btn-outline-secondary");
+                });
+            };
+            const setRecoveryActive = function (isActive) {
+                if (isActive) {
+                    tabRecovery.classList.remove("btn-outline-warning");
+                    tabRecovery.classList.add("btn-warning", "text-dark", "shadow-sm");
+                    tabRecovery.setAttribute("aria-selected", "true");
+                } else {
+                    tabRecovery.classList.remove("btn-warning", "text-dark", "shadow-sm");
+                    tabRecovery.classList.add("btn-outline-warning");
+                    tabRecovery.setAttribute("aria-selected", "false");
+                }
+            };
+
             tabRecovery.addEventListener("click", function () {
+                resetRegularTabs();
+                setRecoveryActive(true);
                 if (secSiswa) secSiswa.classList.add("d-none");
                 if (secPengajar) secPengajar.classList.add("d-none");
                 secRecovery.classList.remove("d-none");
@@ -394,6 +415,7 @@ GUNA FILE   : Logika bersama halaman admin:
             [tabSemua, tabSiswa, tabPengajar].forEach(function (btn) {
                 if (!btn) return;
                 btn.addEventListener("click", function () {
+                    setRecoveryActive(false);
                     secRecovery.classList.add("d-none");
                 });
             });

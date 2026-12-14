@@ -10,8 +10,11 @@ function initApi(string $allowedMethod): void
     header("Content-Type: application/json; charset=UTF-8");
     header("X-Content-Type-Options: nosniff");
     header("Cache-Control: no-store");
-    $origin = $_SERVER['HTTP_ORIGIN'] ?? 'http://localhost';
+    $scheme = (!empty($_SERVER['HTTPS']) && $_SERVER['HTTPS'] !== 'off') ? 'https' : 'http';
+    $host = $_SERVER['HTTP_HOST'] ?? 'localhost';
+    $origin = $_SERVER['HTTP_ORIGIN'] ?? ($scheme . '://' . $host);
     header("Access-Control-Allow-Origin: $origin");
+    header("Vary: Origin");
     header("Access-Control-Allow-Credentials: true");
     header("Access-Control-Allow-Methods: POST, GET, OPTIONS");
     header("Access-Control-Allow-Headers: Content-Type, Accept");

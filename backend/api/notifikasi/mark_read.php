@@ -1,18 +1,14 @@
 <?php
 
-header("Content-Type: application/json; charset=UTF-8");
+require_once __DIR__ . '/../../config/database.php';
+require_once __DIR__ . '/../../functions/response.php';
+require_once __DIR__ . '/../../functions/auth.php';
 
-require_once "../../config/database.php";
-require_once "../../functions/auth.php";
-require_once "../../functions/response.php";
+initApi('POST');
 
 $session = requireLogin();
 $role = (string) $session['role'];
 $userId = (int) $session['id'];
-
-if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
-    sendError('Method harus POST.', 405);
-}
 
 $input = json_decode(file_get_contents('php://input'), true);
 if (!is_array($input)) {
@@ -21,6 +17,9 @@ if (!is_array($input)) {
 
 $markAll = !empty($input['all']);
 $idNotif = isset($input['id_notifikasi']) ? (int) $input['id_notifikasi'] : 0;
+
+$database = new Database();
+$pdo = $database->getConnection();
 
 try {
     if ($markAll) {
@@ -47,9 +46,9 @@ try {
     );
     $cntStmt->execute([':role' => $role, ':uid' => $userId]);
 
-    sendSuccess([
+    sendSuccess('Notifikasi ditandai sudah dibaca.', [
         'unread_count' => (int) $cntStmt->fetchColumn(),
-    ], 'Notifikasi ditandai sudah dibaca.');
+    ]);
 } catch (Throwable $e) {
-    sendError('Gagal memperbarui status notifikasi.', 500);
+    sendServerError($e, 'notifikasi/mark_read');
 }

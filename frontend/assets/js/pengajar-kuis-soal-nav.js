@@ -13,12 +13,6 @@ GUNA FILE   : Mengatur tautan "kembali" di halaman kelola soal kuis
 
     const link = document.getElementById("backToKelasLink");
     if (!link) return;
-
-    const params = new URLSearchParams(window.location.search);
-    const idKelas = parseInt(params.get("id_kelas"), 10);
-
-    if (idKelas > 0) {
-               link.href = "kelas-detail.html?id_kelas=" + encodeURIComponent(idKelas) + "&tab=aktivitas";
-        link.textContent = "Kembali ke kelas";
-    }
+    link.href = "dashboard.html";
+    link.textContent = "Kembali ke Dashboard";
 })();

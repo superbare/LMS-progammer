@@ -94,15 +94,19 @@ $executed = $stmt->execute([
 ]);
 
         if ($executed) {
-            require_once "../../functions/notifikasi.php";
-            notifyClassStudents(
-                $db,
-                (int) $id_kelas,
-                "Tugas Baru: " . $judul,
-                "Tugas baru telah diterbitkan dengan tenggat " . $deadline . ". Segera periksa dan kumpulkan.",
-                "tugas",
-                "tugas.html?id_kelas=" . (int) $id_kelas
-            );
+            try {
+                require_once "../../functions/notifikasi.php";
+                notifyClassStudents(
+                    $db,
+                    (int) $classId,
+                    "Tugas Baru: " . $title,
+                    "Tugas baru telah diterbitkan dengan tenggat " . $deadline . ". Segera periksa dan kumpulkan.",
+                    "tugas",
+                    "tugas.html?id_kelas=" . (int) $classId
+                );
+            } catch (Throwable $notifErr) {
+                error_log("[LMS][TugasCreate][Notif] " . $notifErr->getMessage());
+            }
             http_response_code(201);
             echo json_encode(["success" => true, "message" => "Tugas berhasil dibuat dan status diset terbuka."]);
         } else {

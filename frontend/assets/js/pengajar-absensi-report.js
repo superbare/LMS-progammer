@@ -164,8 +164,11 @@ GUNA FILE   : Halaman report absensi pengajar (frontend/pengajar/absensi-report.
             return;
         }
 
-        document.getElementById("backToKelasLink").href =
-            "kelas-detail.html?id_kelas=" + encodeURIComponent(idKelas) + "&tab=absensi";
+        const backLink = document.getElementById("backToKelasLink");
+        if (backLink) {
+            backLink.href = "dashboard.html";
+            backLink.textContent = "← Kembali ke Dashboard";
+        }
 
         const exportBtn = document.getElementById("btnExportAbsensiCsv");
         if (exportBtn) {

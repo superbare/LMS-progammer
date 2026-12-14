@@ -226,11 +226,16 @@ try {
             $nilaiAkhir = (int) round(array_sum($item['quiz_scores']) / count($item['quiz_scores']));
         }
         // Gunakan rekapan_nilai dari Pengajar sebagai single source of truth jika tersedia
-        $rkStmt = $db->prepare("SELECT nilai_akhir FROM rekapan_nilai WHERE id_kelas = :k AND id_siswa = :s LIMIT 1");
+        $rkStmt = $db->prepare(
+            "SELECT nilai_tugas, nilai_kuis, nilai_keaktifan, nilai_akhir, catatan
+               FROM rekapan_nilai
+              WHERE id_kelas = :k AND id_siswa = :s
+              LIMIT 1"
+        );
         $rkStmt->execute([':k' => (int) $item['id_kelas'], ':s' => $idSiswa]);
-        $rkVal = $rkStmt->fetchColumn();
-        if ($rkVal !== false && $rkVal !== null) {
-            $nilaiAkhir = (int) round((float) $rkVal);
+        $rkRow = $rkStmt->fetch(PDO::FETCH_ASSOC);
+        if ($rkRow && $rkRow['nilai_akhir'] !== null) {
+            $nilaiAkhir = (int) round((float) $rkRow['nilai_akhir']);
         }
         if ($nilaiAkhir !== null) {
             $allSubjectAverages[] = $nilaiAkhir;
@@ -244,6 +249,10 @@ try {
             'semester'          => $item['semester'],
             'kkm'               => REPORT_KKM_SMA,
             'nilai'             => $nilaiAkhir,
+            'nilai_tugas'       => $rkRow && $rkRow['nilai_tugas'] !== null ? (float) $rkRow['nilai_tugas'] : null,
+            'nilai_kuis'        => $rkRow && $rkRow['nilai_kuis'] !== null ? (float) $rkRow['nilai_kuis'] : null,
+            'nilai_keaktifan'   => $rkRow && $rkRow['nilai_keaktifan'] !== null ? (float) $rkRow['nilai_keaktifan'] : null,
+            'catatan'           => $rkRow ? $rkRow['catatan'] : null,
             'status_ketuntasan' => $ketuntasan['label'],
             'variant'           => $ketuntasan['variant'],
             'tugas_selesai'     => $item['tugas_selesai'],

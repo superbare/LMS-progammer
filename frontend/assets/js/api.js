@@ -21,6 +21,19 @@ function resolveApiBaseUrl() {
 
 const API_BASE_URL = resolveApiBaseUrl();
 
+function resolveBackendApiUrl(url) {
+    if (typeof url !== "string") return url;
+    const apiPathIndex = url.indexOf("/backend/api/");
+    if (apiPathIndex !== -1 && API_BASE_URL !== "") {
+        return `${API_BASE_URL}${url.substring(apiPathIndex)}`;
+    }
+    return url;
+}
+
+if (typeof window !== "undefined") {
+    window.resolveBackendApiUrl = resolveBackendApiUrl;
+}
+
 /**
  * Melakukan request ke API backend.
  * @param {string} url        Path relatif ke endpoint, contoh: "../../backend/api/auth/login.php"
@@ -28,10 +41,7 @@ const API_BASE_URL = resolveApiBaseUrl();
  * @returns {Promise<object>} Response JSON dari server
  */
 async function apiRequest(url, options = {}) {
-    const apiPathIndex = url.indexOf("/backend/api/");
-    const apiUrl = (apiPathIndex !== -1 && API_BASE_URL !== "")
-        ? `${API_BASE_URL}${url.substring(apiPathIndex)}`
-        : url;
+    const apiUrl = resolveBackendApiUrl(url);
 
     const config = {
         method: options.method || "GET",
@@ -54,11 +64,12 @@ async function apiRequest(url, options = {}) {
         throw new Error("Tidak dapat terhubung ke server. Periksa koneksi Anda.");
     }
 
+    const rawText = await response.text();
     let data;
     try {
-        data = await response.json();
+        data = rawText ? JSON.parse(rawText) : {};
     } catch (parseError) {
-        throw new Error("Respons server tidak valid.");
+        throw new Error("Respons server tidak valid (bukan JSON). Coba muat ulang halaman.");
     }
 
     if (!response.ok) {

@@ -72,7 +72,7 @@ try {
     $cntKuis  = (int) $db->query("SELECT COUNT(*) FROM kuis WHERE id_kelas = {$idKelas} AND status = 'terbit'")->fetchColumn();
     $cntAbsen = (int) $db->query("SELECT COUNT(*) FROM absensi WHERE id_kelas = {$idKelas}")->fetchColumn();
 
-    // Ambil seluruh siswa aktif di kelas ini beserta rekap tugas, kuis, & absensi
+    // Ambil seluruh siswa aktif di kelas ini beserta rekap tugas, kuis, absensi & rekapan_nilai
     $stmtSiswa = $db->prepare(
         "SELECT
             s.id_siswa,
@@ -81,9 +81,15 @@ try {
             (SELECT COUNT(*) FROM pengumpulan_tugas pt INNER JOIN tugas t ON t.id_tugas = pt.id_tugas WHERE t.id_kelas = :k1 AND pt.id_siswa = s.id_siswa) AS tugas_dikumpul,
             (SELECT COUNT(*) FROM percobaan_kuis pk INNER JOIN kuis ku ON ku.id_kuis = pk.id_kuis WHERE ku.id_kelas = :k2 AND pk.id_siswa = s.id_siswa AND pk.status = 'selesai') AS kuis_selesai,
             (SELECT ROUND(AVG(pk.nilai_total), 1) FROM percobaan_kuis pk INNER JOIN kuis ku ON ku.id_kuis = pk.id_kuis WHERE ku.id_kelas = :k3 AND pk.id_siswa = s.id_siswa AND pk.status = 'selesai' AND pk.nilai_total IS NOT NULL) AS rata_kuis,
-            (SELECT COUNT(*) FROM kehadiran kh INNER JOIN absensi a ON a.id_absensi = kh.id_absensi WHERE a.id_kelas = :k4 AND kh.id_siswa = s.id_siswa AND kh.status = 'hadir') AS jumlah_hadir
+            (SELECT COUNT(*) FROM kehadiran kh INNER JOIN absensi a ON a.id_absensi = kh.id_absensi WHERE a.id_kelas = :k4 AND kh.id_siswa = s.id_siswa AND kh.status = 'hadir') AS jumlah_hadir,
+            rn.nilai_tugas AS rek_tugas,
+            rn.nilai_kuis AS rek_kuis,
+            rn.nilai_keaktifan AS rek_keaktifan,
+            rn.nilai_akhir AS rek_akhir,
+            rn.catatan AS rek_catatan
          FROM kelas_siswa ks
          INNER JOIN siswa s ON s.id_siswa = ks.id_siswa AND s.is_active = 1
+         LEFT JOIN rekapan_nilai rn ON rn.id_kelas = ks.id_kelas AND rn.id_siswa = s.id_siswa
          WHERE ks.id_kelas = :k5
          ORDER BY s.nama ASC"
     );
@@ -104,12 +110,14 @@ try {
 
     foreach ($stmtSiswa->fetchAll(PDO::FETCH_ASSOC) as $r) {
         $rataKuis = $r['rata_kuis'] !== null ? (float) $r['rata_kuis'] : null;
+        $rekAkhir = $r['rek_akhir'] !== null ? (float) $r['rek_akhir'] : null;
+        $nilaiEfektif = $rekAkhir !== null ? round($rekAkhir, 1) : $rataKuis;
         $hadirPct = $cntAbsen > 0 ? round(((int) $r['jumlah_hadir'] / $cntAbsen) * 100) : 0;
 
-        if ($rataKuis !== null) {
-            $sumNilai += $rataKuis;
+        if ($nilaiEfektif !== null) {
+            $sumNilai += $nilaiEfektif;
             $countNilai++;
-            if ($rataKuis >= $kkm) {
+            if ($nilaiEfektif >= $kkm) {
                 $tuntas++;
                 $status = 'Tuntas';
             } else {
@@ -128,7 +136,11 @@ try {
             'tugas_total'       => $cntTugas,
             'kuis_selesai'      => (int) $r['kuis_selesai'],
             'kuis_total'        => $cntKuis,
-            'rata_nilai'        => $rataKuis,
+            'rata_nilai'        => $nilaiEfektif,
+            'nilai_tugas'       => $r['rek_tugas'] !== null ? (float) $r['rek_tugas'] : null,
+            'nilai_kuis'        => $r['rek_kuis'] !== null ? (float) $r['rek_kuis'] : $rataKuis,
+            'nilai_keaktifan'   => $r['rek_keaktifan'] !== null ? (float) $r['rek_keaktifan'] : null,
+            'catatan'           => $r['rek_catatan'],
             'kehadiran_persen'  => $hadirPct,
             'kkm'               => $kkm,
             'status_ketuntasan' => $status,

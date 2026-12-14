@@ -27,12 +27,8 @@ function sendForgotPasswordEmail(
     $safeName = htmlspecialchars($namaAkun, ENT_QUOTES, 'UTF-8');
     $safeRole = htmlspecialchars($role, ENT_QUOTES, 'UTF-8');
 
-    $mail = createSmtpMailer($mailConfig);
-    $mail->addAddress($recipientEmail);
-
-    $mail->isHTML(true);
-    $mail->Subject = 'Reset Password Akun LMS';
-    $mail->Body = "Halo,<br><br>"
+    $subject = 'Reset Password Akun LMS';
+    $htmlBody = "Halo,<br><br>"
         . "Kami menerima permintaan lupa password untuk akun LMS <b>{$safeName}</b> ({$safeRole}).<br><br>"
         . "Klik tautan berikut untuk membuat password baru:<br>"
         . "<p><a href=\"{$safeUrl}\">Atur ulang password</a></p>"
@@ -41,9 +37,9 @@ function sendForgotPasswordEmail(
         . "Tautan bersifat rahasia, hanya bisa dipakai satu kali, dan berlaku selama <b>{$validMinutes} menit</b>.<br><br>"
         . "Jika Anda tidak merasa memintanya, abaikan email ini dan password Anda tidak akan berubah.<br><br>"
         . "Salam,<br>Tim Administrator LMS";
-    $mail->AltBody = "Reset password akun LMS {$namaAkun} ({$role}) lewat tautan ini:\n{$resetUrl}\n"
+    $altBody = "Reset password akun LMS {$namaAkun} ({$role}) lewat tautan ini:\n{$resetUrl}\n"
         . "Berlaku {$validMinutes} menit dan hanya bisa dipakai sekali. "
         . "Jika Anda tidak memintanya, abaikan email ini.";
 
-    $mail->send();
+    sendEmailMessage($mailConfig, $recipientEmail, $subject, $htmlBody, $altBody);
 }

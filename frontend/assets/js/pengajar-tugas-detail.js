@@ -56,8 +56,11 @@ GUNA FILE   : Detail satu tugas (frontend/pengajar/tugas-detail.html).
     }
 
     function render(tugas) {
-        document.getElementById("backToKelasLink").href =
-            "kelas-detail.html?id_kelas=" + encodeURIComponent(tugas.id_kelas) + "&tab=aktivitas";
+        const backLink = document.getElementById("backToKelasLink");
+        if (backLink) {
+            backLink.href = "dashboard.html";
+            backLink.textContent = "← Kembali ke Dashboard";
+        }
 
         document.getElementById("dJudul").textContent = tugas.judul;
         document.getElementById("dKelas").textContent = tugas.nama_kelas || "-";

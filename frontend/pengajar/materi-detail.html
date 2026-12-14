@@ -3,7 +3,7 @@
 LOKASI FILE : frontend/pengajar/materi-detail.html
 GUNA FILE   : Halaman detail satu materi (pengajar). Dibuka dari card materi di
               kelas-detail.html: materi-detail.html?id_materi=1&id_kelas=2
-              Logika: assets/js/pengajar-materi-detail.js
+              Logika: assets/js/pengajar-materi-detail.js?v=7
 ================================================================================
 -->
 <!DOCTYPE html>
@@ -18,8 +18,8 @@ GUNA FILE   : Halaman detail satu materi (pengajar). Dibuka dari card materi di
     <link rel="stylesheet" href="../assets/bootstrap/css/bootstrap.min.css">
 
     <!-- Custom CSS Master Layout Pengajar -->
-    <link rel="stylesheet" href="../assets/css/kelas-detail.css?v=6">
-    <link rel="stylesheet" href="../assets/css/kelas-feed.css">
+    <link rel="stylesheet" href="../assets/css/kelas-detail.css?v=7">
+    <link rel="stylesheet" href="../assets/css/kelas-feed.css?v=7">
 </head>
 <body data-role="pengajar">
 
@@ -176,7 +176,10 @@ GUNA FILE   : Halaman detail satu materi (pengajar). Dibuka dari card materi di
                         <h1 class="lms-page-title mb-1">Detail Materi</h1>
                         <p class="lms-page-subtitle">Informasi rincian dan lampiran bahan pembelajaran kelas</p>
                     </div>
-                    <a id="backToKelasLink" href="dashboard.html" class="btn btn-outline-primary btn-sm fw-semibold px-3 py-2" style="border-radius: 8px;">&larr; Kembali ke Kelas</a>
+                    <div class="d-flex flex-wrap gap-2">
+                        <a href="materi.html" class="btn btn-outline-secondary btn-sm fw-semibold px-3 py-2" style="border-radius: 8px;">&larr; Daftar Materi</a>
+                        <a id="backToKelasLink" href="dashboard.html" class="btn btn-outline-primary btn-sm fw-semibold px-3 py-2" style="border-radius: 8px;">&larr; Kembali ke Dashboard</a>
+                    </div>
                 </div>
 
                 <div id="pageMessage" class="message mb-3" role="alert" aria-live="polite" hidden></div>
@@ -217,11 +220,11 @@ GUNA FILE   : Halaman detail satu materi (pengajar). Dibuka dari card materi di
     </div>
 
     <script src="../assets/bootstrap/js/bootstrap.bundle.min.js"></script>
-    <script src="../assets/js/api.js"></script>
-    <script src="../assets/js/auth.js"></script>
-    <script src="../assets/js/pengajar-common.js"></script>
-    <script src="../assets/js/pengajar-kelas-download.js"></script>
-    <script src="../assets/js/pengajar-materi-detail.js"></script>
-    <script src="../assets/js/ui-common.js"></script>
+    <script src="../assets/js/api.js?v=7"></script>
+    <script src="../assets/js/auth.js?v=7"></script>
+    <script src="../assets/js/pengajar-common.js?v=7"></script>
+    <script src="../assets/js/pengajar-kelas-download.js?v=7"></script>
+    <script src="../assets/js/pengajar-materi-detail.js?v=7"></script>
+    <script src="../assets/js/ui-common.js?v=7"></script>
 </body>
 </html>

@@ -304,11 +304,11 @@ GUNA FILE   : Logika halaman profil terpadu untuk ketiga peran:
         }
         const resolvedUrl = fotoUrl + (fotoUrl.indexOf("?") === -1 ? "?t=" : "&t=") + Date.now();
 
-        // Hero avatar: pertahankan camera badge bila ada
+        // Hero avatar: pertahankan camera badge bila ada tanpa memotong badge
         document.querySelectorAll(".lms-profile-avatar-large").forEach(function (box) {
             const badge = box.querySelector(".lms-profile-camera-badge");
             box.style.position = "relative";
-            box.style.overflow = "hidden";
+            box.style.overflow = "visible";
             Array.from(box.children).forEach(function (ch) {
                 if (ch !== badge) ch.remove();
             });
@@ -503,24 +503,19 @@ GUNA FILE   : Logika halaman profil terpadu untuk ketiga peran:
             return;
         }
 
-        // 3. Admin (tidak punya kartu Foto Profil di kanan): tampilkan tombol Ganti/Edit & Hapus Foto bersih di info block
+        // 3. Admin (tanpa kotak/tombol Ubah Foto): ganti foto langsung lewat klik avatar atau ikon kamera biru
         const infoBlock = document.querySelector(".lms-profile-info-block");
-        let btnGantiFoto = document.getElementById("btnGantiFotoProfil");
-        if (!btnGantiFoto && infoBlock) {
-            btnGantiFoto = document.createElement("button");
-            btnGantiFoto.type = "button";
-            btnGantiFoto.id = "btnGantiFotoProfil";
-            btnGantiFoto.className = "btn btn-sm btn-outline-light mt-3 px-3 fw-semibold";
-            btnGantiFoto.textContent = "Ubah / Unggah Foto Profil";
-            infoBlock.appendChild(btnGantiFoto);
-            ensureDeleteBtn(btnGantiFoto, "btn-outline-danger mt-3 ms-2 px-3 fw-semibold");
-        }
-        if (btnGantiFoto) {
-            btnGantiFoto.addEventListener("click", function () {
-                fileInput.click();
-            });
+        if (infoBlock && !document.getElementById("btnHapusFotoProfil")) {
+            const delLink = document.createElement("button");
+            delLink.type = "button";
+            delLink.id = "btnHapusFotoProfil";
+            delLink.className = "btn btn-link btn-sm text-danger p-0 mt-2 d-none text-decoration-none fw-semibold";
+            delLink.textContent = "Hapus Foto Profil";
+            delLink.addEventListener("click", deleteFotoProfil);
+            infoBlock.appendChild(delLink);
         }
         avatarBox.style.cursor = "pointer";
+        avatarBox.title = "Klik foto untuk mengganti foto profil";
         avatarBox.addEventListener("click", function () {
             fileInput.click();
         });

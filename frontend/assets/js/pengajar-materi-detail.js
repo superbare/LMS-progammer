@@ -34,8 +34,11 @@ GUNA FILE   : Detail satu materi (frontend/pengajar/materi-detail.html).
     }
 
     function render(materi) {
-        document.getElementById("backToKelasLink").href =
-            "kelas-detail.html?id_kelas=" + encodeURIComponent(materi.id_kelas) + "&tab=aktivitas";
+        const backLink = document.getElementById("backToKelasLink");
+        if (backLink) {
+            backLink.href = "dashboard.html";
+            backLink.textContent = "← Kembali ke Dashboard";
+        }
 
         document.getElementById("dJudul").textContent = materi.judul;
         document.getElementById("dKelas").textContent = materi.nama_kelas || "-";

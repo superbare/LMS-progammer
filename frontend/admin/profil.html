@@ -22,7 +22,7 @@ GUNA FILE   : Halaman profil Admin LMS.
     <link rel="stylesheet" href="../assets/bootstrap/css/bootstrap.min.css">
 
     <!-- Master CSS Desktop Web (Figma LMS) -->
-    <link rel="stylesheet" href="../assets/css/kelas-detail.css?v=6">
+    <link rel="stylesheet" href="../assets/css/kelas-detail.css?v=7">
 </head>
 <body data-role="admin">
 
@@ -192,11 +192,17 @@ GUNA FILE   : Halaman profil Admin LMS.
 
                 <!-- Hero Banner Profil Admin -->
                 <div class="lms-profile-hero mb-4">
-                    <div class="lms-profile-avatar-large">
+                    <div class="lms-profile-avatar-large" style="position: relative; cursor: pointer;" title="Klik untuk ganti foto profil">
                         <svg width="50" height="50" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                             <path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/>
                             <circle cx="12" cy="7" r="4"/>
                         </svg>
+                        <span class="lms-profile-camera-badge" title="Ganti Foto Profil">
+                            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/>
+                                <circle cx="12" cy="13" r="4"/>
+                            </svg>
+                        </span>
                     </div>
 
                     <div class="lms-profile-info-block">
@@ -319,12 +325,12 @@ GUNA FILE   : Halaman profil Admin LMS.
     <!-- Scripts Logika Profil -->
         <script src="../assets/bootstrap/js/bootstrap.bundle.min.js"></script>
 
-<script src="../assets/js/api.js"></script>
-    <script src="../assets/js/auth.js"></script>
-    <script src="../assets/js/profil.js"></script>
-    <script src="../assets/js/profil-password.js"></script>
-    <script src="../assets/js_style/admin-profil-style.js"></script>
-    <script src="../assets/js/ui-common.js"></script>
+<script src="../assets/js/api.js?v=7"></script>
+    <script src="../assets/js/auth.js?v=7"></script>
+    <script src="../assets/js/profil.js?v=7"></script>
+    <script src="../assets/js/profil-password.js?v=7"></script>
+    <script src="../assets/js_style/admin-profil-style.js?v=7"></script>
+    <script src="../assets/js/ui-common.js?v=7"></script>
 
 </body>
 </html>

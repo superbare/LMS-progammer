@@ -20,12 +20,8 @@ function sendPasswordChangeEmail(string $recipientEmail, string $changeToken, in
     $changeUrl = $mailConfig['app_url'] . '/ganti-password.html?token=' . rawurlencode($changeToken);
     $safeUrl = htmlspecialchars($changeUrl, ENT_QUOTES, 'UTF-8');
 
-    $mail = createSmtpMailer($mailConfig);
-    $mail->addAddress($recipientEmail);
-
-    $mail->isHTML(true);
-    $mail->Subject = 'Ganti Password Akun LMS';
-    $mail->Body = "Halo,<br><br>"
+    $subject = 'Ganti Password Akun LMS';
+    $htmlBody = "Halo,<br><br>"
         . "Kami menerima permintaan untuk mengganti password akun LMS Anda dari halaman profil.<br><br>"
         . "Klik tautan berikut untuk membuat password baru:<br>"
         . "<p><a href=\"{$safeUrl}\">Ganti password</a></p>"
@@ -35,9 +31,9 @@ function sendPasswordChangeEmail(string $recipientEmail, string $changeToken, in
         . "Jika Anda tidak merasa memintanya, abaikan email ini dan password Anda tidak akan berubah. "
         . "Sebaiknya segera periksa keamanan akun Anda.<br><br>"
         . "Salam,<br>Tim Administrator LMS";
-    $mail->AltBody = "Ganti password akun LMS Anda lewat tautan ini:\n{$changeUrl}\n"
+    $altBody = "Ganti password akun LMS Anda lewat tautan ini:\n{$changeUrl}\n"
         . "Berlaku {$validMinutes} menit dan hanya bisa dipakai sekali. "
         . "Jika Anda tidak memintanya, abaikan email ini.";
 
-    $mail->send();
+    sendEmailMessage($mailConfig, $recipientEmail, $subject, $htmlBody, $altBody);
 }

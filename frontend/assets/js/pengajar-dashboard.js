@@ -174,7 +174,7 @@ GUNA FILE   : Hanya untuk dashboard pengajar (frontend/pengajar/dashboard.html).
                     "<td>" + (index + 1) + "</td>" +
                     "<td>" + PengajarCommon.escapeHtml(item.nama_kelas) + "</td>" +
                     "<td>" + PengajarCommon.escapeHtml(item.jumlah_siswa) + "</td>" +
-                    "<td><a class=\"btn btn-sm btn-primary fw-semibold\" style=\"border-radius: 8px;\" href=\"kelas-detail.html?id_kelas=" + encodeURIComponent(item.id_kelas) +
+                    "<td><a class=\"btn btn-sm btn-primary fw-semibold\" style=\"border-radius: 8px;\" href=\"materi.html?id_kelas=" + encodeURIComponent(item.id_kelas) +
                     "\">Buka Kelas &rarr;</a></td>" +
                     "</tr>"
                 );

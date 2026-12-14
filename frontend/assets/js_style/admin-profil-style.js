@@ -61,61 +61,8 @@ document.addEventListener("DOMContentLoaded", function () {
 
 
     // =========================================================
-    // 2. SIDEBAR MOBILE
+    // 2. SIDEBAR (Dikelola terpusat oleh ui-common.js agar tidak bentrok)
     // =========================================================
-
-    const toggleBtn = document.getElementById("menuToggle");
-    const sidebar = document.getElementById("appSidebar");
-    const sidebarOverlay = document.getElementById("sidebarOverlay");
-
-    function bukaSidebar() {
-        if (!sidebar) return;
-
-        sidebar.classList.add("open");
-
-        if (sidebarOverlay) {
-            sidebarOverlay.classList.add("show");
-        }
-
-        if (toggleBtn) {
-            toggleBtn.setAttribute("aria-expanded", "true");
-        }
-    }
-
-    function tutupSidebar() {
-        if (!sidebar) return;
-
-        sidebar.classList.remove("open");
-
-        if (sidebarOverlay) {
-            sidebarOverlay.classList.remove("show");
-        }
-
-        if (toggleBtn) {
-            toggleBtn.setAttribute("aria-expanded", "false");
-        }
-    }
-
-    if (toggleBtn && sidebar) {
-        toggleBtn.addEventListener("click", function () {
-            if (sidebar.classList.contains("open")) {
-                tutupSidebar();
-            } else {
-                bukaSidebar();
-            }
-        });
-    }
-
-    if (sidebarOverlay) {
-        sidebarOverlay.addEventListener("click", tutupSidebar);
-    }
-
-    // Tutup sidebar setelah pengguna memilih menu.
-    if (sidebar) {
-        sidebar.querySelectorAll(".lms-sidebar-link").forEach(function (link) {
-            link.addEventListener("click", tutupSidebar);
-        });
-    }
 
     // Tutup sidebar jika tombol Escape ditekan.
     document.addEventListener("keydown", function (event) {
