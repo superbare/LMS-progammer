@@ -18,7 +18,10 @@ GUNA FILE   : Logika halaman Rekap Capaian Nilai & Kehadiran Siswa Pengajar.
 
     let currentRowsMap = {};
 
-    function parseValidScore(rawStr, label) {
+    function parseValidScore(rawStr, label, inputEl) {
+        if (inputEl && inputEl.validity && inputEl.validity.badInput) {
+            return { ok: false, message: label + " wajib diisi berupa angka valid (0–100), bukan teks." };
+        }
         const cleaned = String(rawStr === null || rawStr === undefined ? "" : rawStr).trim().replace(",", ".");
         if (cleaned === "" || !/^\d+(?:\.\d+)?$/.test(cleaned)) {
             return { ok: false, message: label + " wajib diisi berupa angka valid (0–100), bukan teks." };
@@ -32,7 +35,7 @@ GUNA FILE   : Logika halaman Rekap Capaian Nilai & Kehadiran Siswa Pengajar.
 
     async function loadReport(idKelas) {
         if (!tbody) return;
-        tbody.innerHTML = '<tr><td colspan="8" class="text-center py-4 text-muted">Memuat rekap capaian...</td></tr>';
+        tbody.innerHTML = '<tr><td colspan="9" class="text-center py-4 text-muted">Memuat rekap capaian...</td></tr>';
         PengajarCommon.hideMessage("reportMessage");
 
         const url = API_REPORT + (idKelas ? ("?id_kelas=" + encodeURIComponent(idKelas)) : "");
@@ -62,7 +65,7 @@ GUNA FILE   : Logika halaman Rekap Capaian Nilai & Kehadiran Siswa Pengajar.
             }
 
             if (rows.length === 0) {
-                tbody.innerHTML = '<tr><td colspan="8" class="text-center py-4 text-muted">Belum ada siswa terdaftar pada kelas ini.</td></tr>';
+                tbody.innerHTML = '<tr><td colspan="9" class="text-center py-4 text-muted">Belum ada siswa terdaftar pada kelas ini.</td></tr>';
                 return;
             }
 
@@ -88,13 +91,13 @@ GUNA FILE   : Logika halaman Rekap Capaian Nilai & Kehadiran Siswa Pengajar.
                     '<td class="text-center">' + s.kuis_selesai + " / " + s.kuis_total + "</td>" +
                     '<td class="text-center">' + s.kehadiran_persen + "%</td>" +
                     '<td class="text-center fw-bold">' + PengajarCommon.escapeHtml(nilaiTxt) + "</td>" +
-                    '<td class="text-center">' + badge +
-                    ' <button type="button" class="btn btn-outline-primary btn-sm ms-1 btn-input-rekap" data-siswa="' + s.id_siswa + '">Input Rekap</button></td>' +
+                    '<td class="text-center">' + badge + "</td>" +
+                    '<td class="text-center text-nowrap no-print"><button type="button" class="btn btn-outline-primary btn-sm btn-input-rekap" data-siswa="' + s.id_siswa + '">Input Rekap</button></td>' +
                     "</tr>"
                 );
             }).join("");
         } catch (err) {
-            tbody.innerHTML = '<tr><td colspan="8" class="text-center py-4 text-danger">Gagal memuat rekap capaian.</td></tr>';
+            tbody.innerHTML = '<tr><td colspan="9" class="text-center py-4 text-danger">Gagal memuat rekap capaian.</td></tr>';
             PengajarCommon.showMessage("reportMessage", err.message || "Gagal mengambil rekap capaian.", "error");
         }
     }
@@ -129,9 +132,9 @@ GUNA FILE   : Logika halaman Rekap Capaian Nilai & Kehadiran Siswa Pengajar.
         const btnSimpan = document.getElementById("btnSimpanRekap");
 
         function updatePreview() {
-            const t = parseValidScore(inputTugas.value, "Tugas");
-            const k = parseValidScore(inputKuis.value, "Kuis");
-            const a = parseValidScore(inputKeaktifan.value, "Keaktifan");
+            const t = parseValidScore(inputTugas.value, "Tugas", inputTugas);
+            const k = parseValidScore(inputKuis.value, "Kuis", inputKuis);
+            const a = parseValidScore(inputKeaktifan.value, "Keaktifan", inputKeaktifan);
             if (t.ok && k.ok && a.ok) {
                 const akhir = Math.round(((t.value * 0.35) + (k.value * 0.45) + (a.value * 0.20)) * 100) / 100;
                 previewEl.textContent = String(akhir);
@@ -186,11 +189,17 @@ GUNA FILE   : Logika halaman Rekap Capaian Nilai & Kehadiran Siswa Pengajar.
 
                 const idKelas = Number(filterEl && filterEl.value ? filterEl.value : 0);
                 const idSiswa = Number(idSiswaEl.value || 0);
-                if (!idKelas || !idSiswa) return;
+                if (!idKelas || !idSiswa) {
+                    if (alertEl) {
+                        alertEl.textContent = "Kelas atau siswa tidak valid. Silakan muat ulang halaman.";
+                        alertEl.classList.remove("d-none");
+                    }
+                    return;
+                }
 
-                const t = parseValidScore(inputTugas.value, "Nilai Tugas");
-                const k = parseValidScore(inputKuis.value, "Nilai Kuis");
-                const a = parseValidScore(inputKeaktifan.value, "Nilai Keaktifan");
+                const t = parseValidScore(inputTugas.value, "Nilai Tugas", inputTugas);
+                const k = parseValidScore(inputKuis.value, "Nilai Kuis", inputKuis);
+                const a = parseValidScore(inputKeaktifan.value, "Nilai Keaktifan", inputKeaktifan);
                 const errCheck = [t, k, a].find(function (x) { return !x.ok; });
                 if (errCheck) {
                     if (alertEl) {

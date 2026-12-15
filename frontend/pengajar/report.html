@@ -12,7 +12,7 @@ GUNA FILE   : Halaman Rekap Capaian Nilai & Kehadiran Siswa untuk Pengajar.
     <meta name="robots" content="noindex, nofollow">
     <title>Rekap Capaian Nilai - Pengajar LMS</title>
     <link rel="stylesheet" href="../assets/bootstrap/css/bootstrap.min.css">
-    <link rel="stylesheet" href="../assets/css/kelas-detail.css?v=7">
+    <link rel="stylesheet" href="../assets/css/kelas-detail.css?v=8">
 </head>
 <body data-role="pengajar">
 
@@ -61,7 +61,33 @@ GUNA FILE   : Halaman Rekap Capaian Nilai & Kehadiran Siswa untuk Pengajar.
                     <span class="lms-topbar-meta">Rekap Capaian Nilai &bull; Portal Pengajar LMS</span>
                 </div>
                 <div class="lms-topbar-right">
-                    <button type="button" id="btnCetakRapor" class="btn btn-sm btn-outline-primary fw-semibold" style="border-radius: 8px;">Cetak Rekap</button>
+                    <button type="button" id="btnCetakRapor" class="btn btn-sm btn-outline-primary fw-semibold no-print" style="border-radius: 8px;">Cetak Rekap</button>
+                    <div class="dropdown lms-topbar-dropdown">
+                        <button class="lms-topbar-btn position-relative" type="button" id="notifDropdown" data-bs-toggle="dropdown" aria-expanded="false" title="Notifikasi">
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/>
+                                <path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/>
+                            </svg>
+                        </button>
+                        <ul class="dropdown-menu dropdown-menu-end shadow border-0 py-2" aria-labelledby="notifDropdown" style="width: 280px;">
+                            <li class="px-3 py-2 border-bottom fw-bold small text-dark">Notifikasi Portal</li>
+                            <li class="px-3 py-2 small text-muted">Belum ada notifikasi baru.</li>
+                        </ul>
+                    </div>
+                    <div class="dropdown lms-topbar-dropdown">
+                        <button class="lms-topbar-avatar border-0 p-0 bg-transparent" type="button" id="userDropdown" data-bs-toggle="dropdown" aria-expanded="false" title="Menu Akun">
+                            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/>
+                                <circle cx="12" cy="7" r="4"/>
+                            </svg>
+                        </button>
+                        <ul class="dropdown-menu dropdown-menu-end shadow border-0 py-2" aria-labelledby="userDropdown" style="min-width: 190px;">
+                            <li><a class="dropdown-item py-2 small" href="profil.html">Profil Saya</a></li>
+                            <li><a class="dropdown-item py-2 small" href="dashboard.html">Dashboard</a></li>
+                            <li class="border-top my-1"></li>
+                            <li><button type="button" class="dropdown-item text-danger py-2 small" id="topbarLogoutTrigger">Keluar</button></li>
+                        </ul>
+                    </div>
                 </div>
             </header>
 
@@ -123,10 +149,11 @@ GUNA FILE   : Halaman Rekap Capaian Nilai & Kehadiran Siswa untuk Pengajar.
                                     <th class="text-center">Kehadiran</th>
                                     <th class="text-center">Rata-rata Nilai</th>
                                     <th class="text-center">Status (KKM 75)</th>
+                                    <th class="text-center no-print">Aksi</th>
                                 </tr>
                             </thead>
                             <tbody id="reportTableBody">
-                                <tr><td colspan="8" class="text-center py-4 text-muted">Memuat data rekap capaian...</td></tr>
+                                <tr><td colspan="9" class="text-center py-4 text-muted">Memuat data rekap capaian...</td></tr>
                             </tbody>
                         </table>
                     </div>
@@ -152,15 +179,15 @@ GUNA FILE   : Halaman Rekap Capaian Nilai & Kehadiran Siswa untuk Pengajar.
                         <input type="hidden" id="rekapIdSiswa" value="">
 
                         <div class="row g-3 mb-3">
-                            <div class="col-4">
+                            <div class="col-12 col-sm-4">
                                 <label for="rekapNilaiTugas" class="form-label fw-semibold small">Nilai Tugas <span class="text-danger">*</span></label>
                                 <input type="number" id="rekapNilaiTugas" class="form-control" min="0" max="100" step="0.01" inputmode="decimal" placeholder="0 - 100" required>
                             </div>
-                            <div class="col-4">
+                            <div class="col-12 col-sm-4">
                                 <label for="rekapNilaiKuis" class="form-label fw-semibold small">Nilai Kuis <span class="text-danger">*</span></label>
                                 <input type="number" id="rekapNilaiKuis" class="form-control" min="0" max="100" step="0.01" inputmode="decimal" placeholder="0 - 100" required>
                             </div>
-                            <div class="col-4">
+                            <div class="col-12 col-sm-4">
                                 <label for="rekapNilaiKeaktifan" class="form-label fw-semibold small">Keaktifan <span class="text-danger">*</span></label>
                                 <input type="number" id="rekapNilaiKeaktifan" class="form-control" min="0" max="100" step="0.01" inputmode="decimal" placeholder="0 - 100" required>
                             </div>
@@ -197,10 +224,10 @@ GUNA FILE   : Halaman Rekap Capaian Nilai & Kehadiran Siswa untuk Pengajar.
     </div>
 
     <script src="../assets/bootstrap/js/bootstrap.bundle.min.js"></script>
-    <script src="../assets/js/api.js?v=7"></script>
-    <script src="../assets/js/auth.js?v=7"></script>
-    <script src="../assets/js/pengajar-common.js?v=7"></script>
-    <script src="../assets/js/pengajar-report.js?v=7"></script>
-    <script src="../assets/js/ui-common.js?v=7"></script>
+    <script src="../assets/js/api.js?v=8"></script>
+    <script src="../assets/js/auth.js?v=8"></script>
+    <script src="../assets/js/pengajar-common.js?v=8"></script>
+    <script src="../assets/js/pengajar-report.js?v=8"></script>
+    <script src="../assets/js/ui-common.js?v=8"></script>
 </body>
 </html>

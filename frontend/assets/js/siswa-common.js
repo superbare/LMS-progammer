@@ -27,12 +27,16 @@ const SiswaCommon = (function () {
 
         const topbarEmailEl = document.getElementById("topbarUserEmail");
         if (topbarEmailEl) topbarEmailEl.textContent = email;
+
+        if (typeof window.applyLmsAvatarUI === "function" && Object.prototype.hasOwnProperty.call(user, "foto_profil")) {
+            window.applyLmsAvatarUI(user.foto_profil || null);
+        }
     }
 
     async function hydrateUserAndNotifications(cachedUser) {
         if (typeof apiRequest !== "function") return;
 
-        // 1. Sinkronkan profil asli dari session PHP database (id, nama, email, kode, role)
+        // 1. Sinkronkan profil asli dari session PHP database (id, nama, email, kode, role, foto_profil)
         try {
             const res = await apiRequest("../../backend/api/profil/get.php", { method: "GET" });
             if (res && res.data) {
@@ -46,10 +50,13 @@ const SiswaCommon = (function () {
                     role: "siswa",
                     nama: res.data.nama || cachedUser.nama,
                     email: res.data.email || null,
-                    kode: res.data.kode || cachedUser.kode || null
+                    kode: res.data.kode || cachedUser.kode || null,
+                    foto_profil: res.data.foto_profil || null
                 };
                 try {
-                    sessionStorage.setItem("lms_user", JSON.stringify(updated));
+                    const serialized = JSON.stringify(updated);
+                    sessionStorage.setItem("lms_user", serialized);
+                    localStorage.setItem("lms_user", serialized);
                 } catch (e) {
                     // abaikan error kuota storage
                 }

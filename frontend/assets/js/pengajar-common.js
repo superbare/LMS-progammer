@@ -24,6 +24,9 @@ const PengajarCommon = (function () {
         if (welcomeEl) {
             welcomeEl.textContent = user.nama || "Pengajar";
         }
+        if (typeof window.applyLmsAvatarUI === "function" && Object.prototype.hasOwnProperty.call(user, "foto_profil")) {
+            window.applyLmsAvatarUI(user.foto_profil || null);
+        }
     }
 
     async function hydrateTeacherProfile(cachedUser) {
@@ -41,10 +44,13 @@ const PengajarCommon = (function () {
                     nama: res.data.nama || cachedUser.nama,
                     email: res.data.email || null,
                     kode: res.data.kode || cachedUser.kode || null,
+                    foto_profil: res.data.foto_profil || null,
                     role: "pengajar"
                 };
                 try {
-                    sessionStorage.setItem("lms_user", JSON.stringify(updated));
+                    const serialized = JSON.stringify(updated);
+                    sessionStorage.setItem("lms_user", serialized);
+                    localStorage.setItem("lms_user", serialized);
                 } catch (e) {
                     // abaikan
                 }

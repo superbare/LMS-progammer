@@ -294,6 +294,20 @@ GUNA FILE   : Logika halaman profil terpadu untuk ketiga peran:
             previewImg.style.display = "none";
         }
         if (previewDefault) previewDefault.style.display = "block";
+        if (typeof window.syncLmsUserCache === "function") {
+            window.syncLmsUserCache({ foto_profil: null });
+        } else {
+            try {
+                const raw = sessionStorage.getItem("lms_user") || localStorage.getItem("lms_user");
+                if (raw) {
+                    const parsed = JSON.parse(raw);
+                    parsed.foto_profil = null;
+                    const updatedStr = JSON.stringify(parsed);
+                    sessionStorage.setItem("lms_user", updatedStr);
+                    localStorage.setItem("lms_user", updatedStr);
+                }
+            } catch (e) {}
+        }
         toggleDeleteFotoButton(false);
     }
 
@@ -302,7 +316,24 @@ GUNA FILE   : Logika halaman profil terpadu untuk ketiga peran:
             resetFotoProfilUI();
             return;
         }
-        const resolvedUrl = fotoUrl + (fotoUrl.indexOf("?") === -1 ? "?t=" : "&t=") + Date.now();
+        if (typeof window.syncLmsUserCache === "function") {
+            window.syncLmsUserCache({ foto_profil: fotoUrl });
+        } else {
+            try {
+                const raw = sessionStorage.getItem("lms_user") || localStorage.getItem("lms_user");
+                if (raw) {
+                    const parsed = JSON.parse(raw);
+                    parsed.foto_profil = fotoUrl;
+                    const updatedStr = JSON.stringify(parsed);
+                    sessionStorage.setItem("lms_user", updatedStr);
+                    localStorage.setItem("lms_user", updatedStr);
+                }
+            } catch (e) {}
+        }
+        const baseUrl = (typeof window.resolveLmsFotoUrl === "function")
+            ? window.resolveLmsFotoUrl(fotoUrl)
+            : fotoUrl;
+        const resolvedUrl = baseUrl + (baseUrl.indexOf("?") === -1 ? "?t=" : "&t=") + Date.now();
 
         // Hero avatar: pertahankan camera badge bila ada tanpa memotong badge
         document.querySelectorAll(".lms-profile-avatar-large").forEach(function (box) {
@@ -348,8 +379,9 @@ GUNA FILE   : Logika halaman profil terpadu untuk ketiga peran:
 
     async function uploadFotoFile(file) {
         if (!file) return null;
-        const validTypes = ["image/jpeg", "image/png", "image/webp"];
-        if (validTypes.indexOf(file.type) === -1) {
+        const validTypes = ["image/jpeg", "image/jpg", "image/png", "image/webp"];
+        const hasValidExt = /\.(jpe?g|png|webp)$/i.test(file.name || "");
+        if ((file.type && validTypes.indexOf(file.type) === -1) || (!file.type && !hasValidExt)) {
             showMessage("Format foto harus JPG, PNG, atau WEBP.", "error");
             return null;
         }

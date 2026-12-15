@@ -359,38 +359,90 @@ GUNA FILE   : Handler UI murni (tanpa mengubah logika API PM) untuk komponen
         });
     }
 
-    // 6. Siswa: Modal Ubah Foto Profil (profil.html)
-    var inputFotoProfil = document.getElementById("inputFotoProfil");
-    var avatarPreviewImg = document.getElementById("avatarPreviewImg");
-    var avatarPreviewDefault = document.getElementById("avatarPreviewDefault");
-    var btnSimpanFoto = document.getElementById("btnSimpanFoto");
-    var avatarContainer = document.querySelector(".lms-siswa-avatar-wrap");
+    // 6. Sinkronisasi Foto Profil & Data Pengguna di Sidebar/Topbar Lintas Halaman (Admin, Pengajar, Siswa)
+    var DEFAULT_AVATAR_SVG = '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>';
 
-    if (inputFotoProfil && avatarPreviewImg) {
-        inputFotoProfil.addEventListener("change", function () {
-            var file = inputFotoProfil.files && inputFotoProfil.files[0];
-            if (!file) return;
-            var reader = new FileReader();
-            reader.onload = function (ev) {
-                avatarPreviewImg.src = ev.target.result;
-                avatarPreviewImg.style.display = "block";
-                if (avatarPreviewDefault) avatarPreviewDefault.style.display = "none";
-            };
-            reader.readAsDataURL(file);
+    function resolveLmsFotoUrl(fotoUrl) {
+        if (!fotoUrl || typeof fotoUrl !== "string") return "";
+        var trimmed = fotoUrl.trim();
+        if (!trimmed) return "";
+        if (/^(https?:|data:|blob:)/i.test(trimmed)) return trimmed;
+        var idx = trimmed.indexOf("/backend/uploads/");
+        if (idx !== -1 && typeof API_BASE_URL === "string" && API_BASE_URL !== "") {
+            return API_BASE_URL + trimmed.substring(idx);
+        }
+        return trimmed;
+    }
+
+    function applyLmsAvatarUI(fotoUrl) {
+        var resolved = resolveLmsFotoUrl(fotoUrl);
+        document.querySelectorAll(".lms-sidebar-avatar, .lms-topbar-avatar").forEach(function (box) {
+            if (!resolved) {
+                box.innerHTML = DEFAULT_AVATAR_SVG;
+                return;
+            }
+            var existingImg = box.querySelector("img[data-lms-foto]");
+            if (existingImg && existingImg.getAttribute("data-lms-foto") === resolved) {
+                return;
+            }
+            box.style.overflow = "hidden";
+            box.innerHTML = "";
+            var img = document.createElement("img");
+            img.src = resolved;
+            img.alt = "Foto Profil";
+            img.setAttribute("data-lms-foto", resolved);
+            img.style.cssText = "width:100%;height:100%;object-fit:cover;border-radius:50%;display:block;";
+            img.addEventListener("error", function () {
+                box.innerHTML = DEFAULT_AVATAR_SVG;
+            });
+            box.appendChild(img);
         });
     }
 
-    if (btnSimpanFoto && avatarPreviewImg && avatarContainer) {
-        btnSimpanFoto.addEventListener("click", function () {
-            if (avatarPreviewImg.src) {
-                var img = document.createElement("img");
-                img.src = avatarPreviewImg.src;
-                img.alt = "Foto Profil";
-                img.className = "w-100 h-100 object-fit-cover rounded-circle";
-                avatarContainer.innerHTML = "";
-                avatarContainer.appendChild(img);
+    function syncLmsUserCache(patch) {
+        if (!patch || typeof patch !== "object") return;
+        try {
+            var base = (typeof getCurrentUser === "function" ? getCurrentUser() : null) || {};
+            var next = Object.assign({}, base, patch);
+            var raw = JSON.stringify(next);
+            sessionStorage.setItem("lms_user", raw);
+            localStorage.setItem("lms_user", raw);
+        } catch (e) {
+            // abaikan kuota storage
+        }
+    }
+
+    window.resolveLmsFotoUrl = resolveLmsFotoUrl;
+    window.applyLmsAvatarUI = applyLmsAvatarUI;
+    window.syncLmsUserCache = syncLmsUserCache;
+
+    if (typeof getCurrentUser === "function") {
+        var cachedAuthUser = getCurrentUser();
+        if (cachedAuthUser && cachedAuthUser.foto_profil) {
+            applyLmsAvatarUI(cachedAuthUser.foto_profil);
+        }
+        var hasChromeAvatars = document.querySelector(".lms-sidebar-avatar, .lms-topbar-avatar");
+        if (cachedAuthUser && cachedAuthUser.role && hasChromeAvatars && typeof apiRequest === "function") {
+            if (!window.__lmsProfilSyncPromise) {
+                window.__lmsProfilSyncPromise = apiRequest("../../backend/api/profil/get.php", { method: "GET" })
+                    .then(function (res) {
+                        if (res && res.data) {
+                            var foto = res.data.foto_profil || null;
+                            syncLmsUserCache({
+                                id: res.data.id || cachedAuthUser.id,
+                                nama: res.data.nama || cachedAuthUser.nama,
+                                email: res.data.email || null,
+                                kode: res.data.kode || cachedAuthUser.kode || null,
+                                role: res.data.role || cachedAuthUser.role,
+                                foto_profil: foto
+                            });
+                            applyLmsAvatarUI(foto);
+                        }
+                        return res;
+                    })
+                    .catch(function () { return null; });
             }
-        });
+        }
     }
 
     // 7. Sinkronisasi Nama & Email Pengguna Asli di Halaman Tanpa siswa-common.js (mis. profil / ubah-password)

@@ -132,7 +132,8 @@ GUNA FILE   :
                     role: role,
                     nama: result.session.nama,
                     email: result.session.email || null,
-                    kode: result.session.kode || null
+                    kode: result.session.kode || null,
+                    foto_profil: result.session.foto_profil || null
                 });
                 sessionStorage.setItem("lms_user", userObj);
                 try { localStorage.setItem("lms_user", userObj); } catch (e) {}

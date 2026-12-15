@@ -405,6 +405,7 @@ try {
     $_SESSION["nama"] = $user["nama"];
     $_SESSION["email"] = $user["email"] ?? null;
     $_SESSION["kode"] = $user[$config["kode_column"]] ?? $kode;
+    $_SESSION["foto_profil"] = $user["foto_profil"] ?? null;
     $_SESSION["last_activity"] = time();
 
     /*
@@ -421,7 +422,8 @@ try {
             "role" => $role,
             "nama" => $user["nama"],
             "email" => $user["email"] ?? null,
-            "kode" => $user[$config["kode_column"]] ?? $kode
+            "kode" => $user[$config["kode_column"]] ?? $kode,
+            "foto_profil" => $user["foto_profil"] ?? null
         ]
     ]);
 
